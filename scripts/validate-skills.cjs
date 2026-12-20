@@ -274,6 +274,18 @@ function validateManifests(root) {
     }
   }
 
+  if (pkg) {
+    for (const required of [
+      '.claude-plugin/plugin.json',
+      '.claude-plugin/marketplace.json',
+      '.codex-plugin/plugin.json',
+    ]) {
+      if (!fs.existsSync(path.join(root, required))) {
+        errors.push(`${required}: missing`);
+      }
+    }
+  }
+
   const plugin = readJson('.claude-plugin/plugin.json');
   requireFields('.claude-plugin/plugin.json', plugin, ['name', 'version', 'description', 'skills']);
   const marketplace = readJson('.claude-plugin/marketplace.json');

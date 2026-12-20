@@ -1,0 +1,18 @@
+{
+  "name": "edict-skill",
+  "version": "0.1.0",
+  "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
+  "author": {
+    "name": "edict-skill contributors"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "edict-skill",
+    "shortDescription": "Compile, preview, execute and verify coding requests as grounded directives.",
+    "longDescription": "edict-skill turns a multi-action, vague or risky coding request into one short directive grounded in repository facts, previews it for approval, then verifies the result with scripts.",
+    "developerName": "edict-skill contributors",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

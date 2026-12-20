@@ -1,0 +1,16 @@
+{
+  "name": "edict-skill",
+  "description": "Development marketplace for the edict-skill prompt compiler.",
+  "owner": {
+    "name": "edict-skill contributors"
+  },
+  "plugins": [
+    {
+      "name": "edict-skill",
+      "version": "0.1.0",
+      "description": "Compile, preview, execute and verify coding requests as grounded directives.",
+      "source": "./",
+      "license": "MIT"
+    }
+  ]
+}

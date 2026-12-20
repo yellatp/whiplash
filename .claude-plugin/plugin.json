@@ -1,0 +1,12 @@
+{
+  "name": "edict-skill",
+  "version": "0.1.0",
+  "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
+  "author": {
+    "name": "edict-skill contributors"
+  },
+  "license": "MIT",
+  "keywords": ["skills", "prompt-compiler", "verification", "coding-agents"],
+  "skills": "./skills",
+  "commands": "./commands"
+}

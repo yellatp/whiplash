@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Unit tests
+        run: npm test
+      - name: Validate skills
+        run: node scripts/validate-skills.cjs
+      - name: Lint tone on repository
+        run: node scripts/lint-tone.cjs
+      - name: Tone fixture soft must fail
+        run: |
+          if node scripts/lint-tone.cjs evals/tone/soft.md > /dev/null 2>&1; then
+            echo "soft fixture passed but must fail"
+            exit 1
+          fi
+      - name: Tone fixture rude must fail
+        run: |
+          if node scripts/lint-tone.cjs evals/tone/rude.md > /dev/null 2>&1; then
+            echo "rude fixture passed but must fail"
+            exit 1
+          fi
+      - name: Tone fixture hard must pass
+        run: node scripts/lint-tone.cjs evals/tone/hard.md

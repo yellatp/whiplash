@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:forge-kit:flow-spec:1",
+  "title": "forge-kit flow spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "studio", "created_at", "selections"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "studio": {"const": "flow"},
+    "created_at": {"type": "string", "minLength": 1},
+    "selections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screens", "transitions", "features", "roles"],
+      "properties": {
+        "screens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "type", "blocks"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "name": {"type": "string", "minLength": 1},
+              "type": {"enum": ["start", "screen", "end", "error", "empty"]},
+              "blocks": {"type": "array", "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "trigger", "condition"],
+            "properties": {
+              "from": {"type": "string", "minLength": 1},
+              "to": {"type": "string", "minLength": 1},
+              "trigger": {"type": "string"},
+              "condition": {"type": "string"}
+            }
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "priority", "phase", "screens"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1},
+              "priority": {"enum": ["must", "should", "could", "not now"]},
+              "phase": {"type": "string"},
+              "screens": {"type": "array", "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "reach"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "name": {"type": "string", "minLength": 1},
+              "reach": {"type": "array", "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

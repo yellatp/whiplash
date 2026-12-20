@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:forge-kit:data-spec:1",
+  "title": "forge-kit data spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "studio", "created_at", "selections"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "studio": {"const": "data"},
+    "created_at": {"type": "string", "minLength": 1},
+    "selections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage",
+        "entities",
+        "relations",
+        "accessPatterns",
+        "apiStyle",
+        "nonFunctional",
+        "recommendation"
+      ],
+      "properties": {
+        "storage": {
+          "enum": ["relational", "document", "key-value", "graph", "time-series", "search-index", "object-storage", "cache", "queue"]
+        },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "fields"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "name": {"type": "string", "minLength": 1},
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "type", "required", "unique", "pii"],
+                  "properties": {
+                    "name": {"type": "string", "minLength": 1},
+                    "type": {"enum": ["uuid", "text", "integer", "decimal", "boolean", "timestamp", "json"]},
+                    "required": {"type": "boolean"},
+                    "unique": {"type": "boolean"},
+                    "pii": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "kind", "owning"],
+            "properties": {
+              "from": {"type": "string", "minLength": 1},
+              "to": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["one-to-one", "one-to-many", "many-to-many"]},
+              "owning": {"enum": ["from", "to"]}
+            }
+          }
+        },
+        "accessPatterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind", "frequency"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["read", "write"]},
+              "frequency": {"enum": ["high", "medium", "low"]}
+            }
+          }
+        },
+        "apiStyle": {"enum": ["REST", "GraphQL", "RPC", "events"]},
+        "nonFunctional": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["consistency", "scale", "retention", "backup", "multiTenancy", "authModel", "caching", "fileStorage", "migration"],
+          "properties": {
+            "consistency": {"enum": ["strong", "eventual"]},
+            "scale": {"type": "string", "minLength": 1},
+            "retention": {"type": "string", "minLength": 1},
+            "backup": {"type": "string", "minLength": 1},
+            "multiTenancy": {"enum": ["single", "multi"]},
+            "authModel": {"enum": ["sessions", "tokens", "OAuth"]},
+            "caching": {"type": "string", "minLength": 1},
+            "fileStorage": {"type": "string", "minLength": 1},
+            "migration": {"type": "string", "minLength": 1}
+          }
+        },
+        "recommendation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["storage", "rule_id", "rationale", "heuristic", "matched_patterns"],
+          "properties": {
+            "storage": {"type": "string", "minLength": 1},
+            "rule_id": {"type": "string", "minLength": 1},
+            "rationale": {"type": "string", "minLength": 1},
+            "heuristic": {"const": true},
+            "matched_patterns": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

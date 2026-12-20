@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "studio": "analytics",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "vendor_neutral": true,
+  "selections": {
+    "questions": [],
+    "events": [
+      {
+        "id": "order_created",
+        "name": "Order created",
+        "description": "Fires after an order is stored successfully.",
+        "trigger_screen": "detail",
+        "properties": [],
+        "pii": true,
+        "consent_required": false
+      }
+    ],
+    "dashboards": [
+      {"id": "orders-kpi", "metric": "Orders", "chart_type": "pie", "placement": "top", "refresh": "hourly"}
+    ],
+    "placement": "popup",
+    "placement_rationale": "",
+    "privacy": {
+      "consent_gating": false,
+      "pii_minimization": true,
+      "raw_identifiers_allowed": false,
+      "consent_required": false
+    }
+  }
+}

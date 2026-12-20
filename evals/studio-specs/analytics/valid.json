@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "studio": "analytics",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "vendor_neutral": true,
+  "selections": {
+    "questions": [
+      {"id": "q-orders", "question": "How many orders are created per day?", "decision": "Drive the operations dashboard KPI."},
+      {"id": "q-funnel", "question": "Where do users drop off before creating an order?", "decision": "Choose funnel events and screen triggers."}
+    ],
+    "events": [
+      {
+        "id": "order_created",
+        "name": "Order created",
+        "description": "Fires after an order is stored successfully.",
+        "trigger_screen": "detail",
+        "entity": "order",
+        "properties": [
+          {"name": "order_id", "type": "string", "pii": false, "consent_required": false},
+          {"name": "total", "type": "number", "pii": false, "consent_required": false}
+        ],
+        "pii": false,
+        "consent_required": false
+      }
+    ],
+    "dashboards": [
+      {"id": "orders-kpi", "metric": "Orders created per day", "chart_type": "kpi", "placement": "top", "refresh": "hourly"},
+      {"id": "orders-trend", "metric": "Orders created over time", "chart_type": "line", "placement": "dedicated", "refresh": "hourly"}
+    ],
+    "placement": "dedicated-page",
+    "placement_rationale": "Operational metrics are reviewed in one place, so a dedicated page keeps the main flow uncluttered.",
+    "privacy": {
+      "consent_gating": true,
+      "pii_minimization": true,
+      "raw_identifiers_allowed": false,
+      "consent_required": true
+    }
+  }
+}

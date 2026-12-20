@@ -84,9 +84,12 @@ function loadSpecs(root) {
     const errors = [];
     if (validate) {
       try {
-        const schemaPath = path.resolve(
-          __dirname, '..', '..', '..', 'studios', studio, 'schema', schemaFile
-        );
+        const schemaCandidates = [
+          path.resolve(__dirname, '..', '..', '..', 'studios', studio, 'schema', schemaFile),
+          path.resolve(__dirname, '..', '..', '..', 'schemas', schemaFile),
+        ];
+        const schemaPath = schemaCandidates.find((candidate) => fs.existsSync(candidate));
+        if (!schemaPath) throw new Error(`schema not found: ${schemaFile}`);
         const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
         errors.push(...validate(schema, data));
       } catch (error) {

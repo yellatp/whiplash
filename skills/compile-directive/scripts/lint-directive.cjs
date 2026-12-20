@@ -278,7 +278,7 @@ function lint(directive, context, raw, schema, options) {
 
   if (!schema) {
     try {
-      schema = loadDirectiveSchema(directive.schema_version);
+      schema = loadSchema();
     } catch (error) {
       failures.push(`directive schema: ${error.message}`);
     }
@@ -293,8 +293,8 @@ function lint(directive, context, raw, schema, options) {
   if (keys[0] !== 'schema_version') {
     failures.push('schema_version must be the first field');
   }
-  if (![1, 2].includes(directive.schema_version)) {
-    failures.push('schema_version must be 1 or 2');
+  if (directive.schema_version !== 1) {
+    failures.push('schema_version must be 1');
   }
   for (const field of REQUIRED_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(directive, field)) {
@@ -495,17 +495,10 @@ function resolvePointer(doc, pointer) {
   return { found: true, value: current };
 }
 
-function loadDirectiveSchema(version) {
-  const file =
-    version === 2 ? 'directive.schema.json' : version === 1 ? 'directive.v1.schema.json' : null;
-  if (!file) {
-    throw new Error(`unsupported directive schema_version: ${JSON.stringify(version)}`);
-  }
-  return JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'schemas', file), 'utf8'));
-}
-
 function loadSchema() {
-  return loadDirectiveSchema(2);
+  return JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, '..', 'schemas', 'directive.schema.json'), 'utf8')
+  );
 }
 
 function loadSpecDocuments(context, contextPath) {
@@ -602,7 +595,7 @@ if (require.main === module) {
 module.exports = {
   lint,
   validateSchema,
-  loadDirectiveSchema,
+  loadSchema,
   resolvePointer,
   parseSpecRef,
   loadSpecDocuments,

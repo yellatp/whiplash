@@ -99,7 +99,7 @@ test('advise prints plan, questions and not measured estimates before an audit',
   try {
     fs.mkdirSync(path.join(dir, '.forge-kit'), { recursive: true });
     const directive = {
-      schema_version: 2,
+      schema_version: 1,
       directive_id: '20261220-audit-security',
       title: 'Audit security',
       project_id: 'p1',

@@ -64,8 +64,8 @@ test('documentation covers brand, scope, vocabulary sources and catalog', () => 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.match(readme, /forge-kit/);
   assert.match(readme, /Forged in real builds\. Lean by design\./);
-  assert.match(readme, /Implemented in v0\.2/);
-  assert.match(readme, /Roadmap \(not implemented in v0\.2\)/);
+  assert.match(readme, /What the repository ships/);
+  assert.match(readme, /SCOPE\.md/);
   assert.match(readme, /not browser-tested/i);
   assert.match(readme, /not yet run/i);
   const vocab = fs.readFileSync(path.join(ROOT, 'docs', 'design-vocabulary-sources.md'), 'utf8');

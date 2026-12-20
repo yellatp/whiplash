@@ -1,6 +1,6 @@
 # Naming decision
 
-## v0.2 brand: forge-kit
+## Brand: forge-kit
 
 `brand.json` declares:
 
@@ -51,8 +51,7 @@ plugin manifests, README, command namespace and `brand.json`.
 | `skills/diagnose-bug` | model-invoked |
 | `skills/test-in-browser` | model-invoked |
 
-The v0.1 folder names are retired; `docs/rename-inventory.md` lists where they
-appeared and `CHANGELOG.md` records the history.
+Earlier folder names are recorded in `docs/rename-inventory.md`.
 
 Command namespace examples: `/forge-kit:compile-directive`,
 `/forge-kit:preview-directive`, `/forge-kit:show-last-directive`,

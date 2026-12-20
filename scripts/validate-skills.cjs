@@ -218,8 +218,7 @@ function validateCoreExtras(root) {
     }
   }
   for (const [schemaName, expected] of [
-    ['directive.schema.json', 2],
-    ['directive.v1.schema.json', 1],
+    ['directive.schema.json', 1],
     ['report.schema.json', 1],
   ]) {
     const schemaPath = path.join(core, 'schemas', schemaName);

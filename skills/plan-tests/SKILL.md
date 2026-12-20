@@ -49,7 +49,7 @@ covers.
    ```
 
 6. **Check the matrix.** Run `node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html`
-   and confirm planned tests appear in the Tests column. Checkpoint: no
+   and confirm the test plan appears in the Tests column. Checkpoint: no
    acceptance criterion is unmapped.
 7. **Stop.** Return the plan path and the highest-risk uncovered behavior.
 

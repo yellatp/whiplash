@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "forge-kit directive (schema version 2)",
+  "title": "forge-kit directive",
   "description": "One compiled work order. schema_version is first in the serialized object.",
   "type": "object",
   "additionalProperties": false,
@@ -26,7 +26,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 2
+      "const": 1
     },
     "directive_id": {
       "type": "string",

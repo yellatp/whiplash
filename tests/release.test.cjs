@@ -22,13 +22,11 @@ test('all manifests share the package.json version', () => {
   }
 });
 
-test('CHANGELOG starts with the current version and date', () => {
-  const pkg = readJson('package.json');
+test('CHANGELOG has one Unreleased section and no version headings', () => {
   const text = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8');
-  const firstHeading = text.split(/\r?\n/).find((line) => line.startsWith('## '));
-  assert.ok(firstHeading, 'no version heading');
-  assert.ok(firstHeading.includes(pkg.version), firstHeading);
-  assert.match(firstHeading, /\d{4}-\d{2}-\d{2}/);
+  const headings = text.split(/\r?\n/).filter((line) => line.startsWith('## '));
+  assert.deepEqual(headings, ['## Unreleased']);
+  assert.doesNotMatch(text, /version\s+0\.\d/i);
 });
 
 test('package.json test script lists every test file', () => {
@@ -78,7 +76,7 @@ test('NOTICE and reference notes list the same reference links', () => {
 test('README does not claim measured eval results', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.match(readme, /not yet run/i);
-  assert.match(readme, /Implemented in v0\.2/);
-  assert.match(readme, /Roadmap \(not implemented in v0\.2\)/);
+  assert.match(readme, /What the repository ships/);
+  assert.match(readme, /SCOPE\.md/);
   assert.doesNotMatch(readme, /\b\d+% (?:pass|success|improvement)/i);
 });

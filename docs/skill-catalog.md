@@ -1,6 +1,6 @@
 # Skill catalog and reference inventory
 
-Generated from reading every `SKILL.md` under `./references/`. Scores are 1 (yes) or 0 (no) on four criteria: fits the forge-kit purpose, small enough (SKILL.md at or under 200 lines), license allows borrowing, and not already covered by v0.2 skills. Repository-level licenses and commits are in `docs/reference-manifest.json`.
+Generated from reading every `SKILL.md` under `./references/`. Scores are 1 (yes) or 0 (no) on four criteria: fits the forge-kit purpose, small enough (SKILL.md at or under 200 lines), license allows borrowing, and not already covered by current skills. Repository-level licenses and commits are in `docs/reference-manifest.json`.
 
 ## Inventory by repository
 

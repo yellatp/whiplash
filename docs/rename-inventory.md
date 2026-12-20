@@ -1,6 +1,6 @@
-﻿# Rename inventory (v0.1 -> v0.2)
+﻿# Rename inventory
 
-Generated during Phase A preflight. Lists every file outside ./references/ and .git/ that contains an old brand token (edict-skill*, edict, dictator case-insensitive). CHANGELOG.md is expected to keep its history.
+Generated during preflight. Lists every file outside ./references/ and .git/ that contains an old brand token (edict-skill*, edict, dictator case-insensitive). CHANGELOG.md is expected to keep its history.
 
 | File | Old tokens found |
 |---|---|

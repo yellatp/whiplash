@@ -1,9 +1,9 @@
 # Design and recorded assumptions
 
-This file records how forge-kit v0.2 works and every decision made where the
+This file records how forge-kit works and every decision made where the
 prompt, the build guide or the references left something open.
 
-## Pipeline (v0.1 core, renamed in v0.2)
+## Pipeline
 
 ```text
 //raw bypass
@@ -23,14 +23,14 @@ prompt, the build guide or the references left something open.
 Scripts are Node 18+ zero-dependency `.cjs` files across Windows, macOS and
 Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 
-## Brand and skill naming (v0.2)
+## Brand and skill naming
 
 - `brand.json`: name `forge-kit`, tagline `Forged in real builds. Lean by
   design.`, `specs_dir: .forge-kit/specs`, `state_dir: .forge-kit`.
 - Availability: npm and PyPI available; GitHub user `forge-kit` taken; repo
   `forge-kit/forge-kit` available. Nothing was registered or published.
 - Skill folders describe outcomes: `compile-directive`, `preview-directive`,
-  `show-last-directive`, `setup-project`, plus the new v0.2 skills. No brand
+  `show-last-directive`, `setup-project`, plus the other skills. No brand
   prefix and no `-skill` suffix.
 - The brand appears in manifests, README, command namespace
   (`/forge-kit:<skill>` where the host supports namespacing) and `brand.json`.
@@ -58,7 +58,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 - `//raw` strips the token and one following space and passes the remainder
   through verbatim.
 
-## Studio architecture (v0.2)
+## Studio architecture
 
 - One build script `scripts/build-studio.cjs` inlines `studios/shared/shell.html`,
   sorted `shared/core/*.js`, sorted `shared/ui/*.js`, merged `catalog/*.json`
@@ -119,17 +119,16 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 - `gather-context.cjs` always adds `specs: {ui, flow, data, analytics}`; each
   entry is `null` or `{path, schema_version, sha256, summary, valid, errors?}`.
   Path is relative to the repository root.
-- Directive schema version is 2 (`schema_version` first). Optional
+- Directive schema uses `schema_version: 1` first. Optional
   `spec_refs` (called SPEC_REFS in prose) holds JSON Pointers in the form
   `<spec>#<pointer>`, for example `ui-spec#/tokens/color/primary`. Aliases
   accept `ui`, `ui-spec`, `ui-spec.json` (same for flow, data, analytics).
-- `lint-directive.cjs` loads version 1 or 2 schema by `schema_version`, resolves
+- `lint-directive.cjs` loads `directive.schema.json`, requires `schema_version: 1`, resolves
   every `spec_refs` pointer (RFC 6901 unescaping), fails on broken pointers or
   missing specs, and includes loaded spec documents in the grounding haystack so
   spec values count as a source for paths and commands.
-- Version 1 directives validate against `schemas/directive.v1.schema.json` and
-  remain readable by lint, verify and advise. Directives with unknown versions
-  fail. Report schema stays version 1.
+- Directives with any other `schema_version` fail. Report schema also uses
+  `schema_version: 1`.
 - Builder role cites relevant spec fields in ACTIONS and `spec_refs`, does not
   contradict a spec, emits `BLOCKED: CONFLICT <spec field> vs <request>. Confirm
   which governs.` on conflict, and includes
@@ -222,7 +221,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 - `spec_refs` is lowercase snake_case in directive JSON to match existing field
   names; the prompt calls it SPEC_REFS in prose. Docs use both forms.
 - State store remains a zero-dependency JSON file (`~/.forge-kit/state.json`)
-  rather than SQLite, from the v0.1 Node 18 decision.
+  rather than SQLite, because Node 18 has no built-in SQLite and shipped scripts stay zero-dependency.
 - Conflict blocking and browser checks are workflow/agent rules; no script
   attempts semantic spec contradiction detection or bundled browser automation.
 - Pi extension and Codex/OpenCode manifests follow fields read from references

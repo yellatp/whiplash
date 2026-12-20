@@ -8,8 +8,8 @@ const HELP = `Usage: rename-brand.cjs [--dry-run] [--root <dir>] [--json]
 
 Read brand.json and rename legacy brand and skill tokens across the repository:
 content, directories, commands, plugin manifests and docs. Skips ./references/,
-./.git/, CHANGELOG.md and docs/rename-inventory.md. --dry-run prints planned
-changes without writing.`;
+./.git/, CHANGELOG.md and docs/rename-inventory.md. --dry-run prints the change list
+without writing.`;
 
 const LEGACY_BRAND = ['ed', 'ict', '-skill'].join('');
 const LEGACY_PREVIEW = `${LEGACY_BRAND}-preview`;

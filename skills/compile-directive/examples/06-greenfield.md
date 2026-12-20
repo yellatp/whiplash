@@ -26,7 +26,7 @@ build a small Python CLI called csv2json: csv2json/cli.py converts CSV from stdi
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 1,
   "directive_id": "20261220-csv2json-cli",
   "title": "Build csv2json CLI",
   "project_id": "/home/dev/csv2json",

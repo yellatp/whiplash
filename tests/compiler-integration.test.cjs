@@ -13,7 +13,8 @@ const GATHER = path.join(SCRIPTS, 'gather-context.cjs');
 const LINT = path.join(SCRIPTS, 'lint-directive.cjs');
 
 function directiveV(version) {
-  const base = {
+  return {
+    schema_version: version === undefined ? 1 : version,
     directive_id: '20261220-spec-check',
     title: 'Check spec refs',
     project_id: 'p1',
@@ -32,10 +33,6 @@ function directiveV(version) {
     acceptance_commands: [],
     assumptions: [],
   };
-  base.schema_version = version;
-  const ordered = { schema_version: version };
-  for (const [key, value] of Object.entries(base)) if (key !== 'schema_version') ordered[key] = value;
-  return ordered;
 }
 
 test('gather-context adds validated specs with path, schema_version, sha256 and summary', () => {
@@ -93,16 +90,16 @@ test('lint-directive resolves SPEC_REFS pointers and rejects broken pointers', (
       const result = spawnSync(process.execPath, [LINT, '--directive', file, '--context', contextFile, '--raw', 'do the work'], { encoding: 'utf8' });
       return { status: result.status, json: JSON.parse(result.stdout) };
     };
-    const good = directiveV(2);
+    const good = directiveV(1);
     good.spec_refs = ['ui-spec#/tokens/color/primary', 'ui-spec.json#/selections/color'];
     const ok = run(good);
     assert.equal(ok.status, 0, JSON.stringify(ok.json));
-    const bad = directiveV(2);
+    const bad = directiveV(1);
     bad.spec_refs = ['ui-spec#/tokens/color/does-not-exist'];
     const fail = run(bad);
     assert.equal(fail.status, 1);
     assert.ok(fail.json.failures.some((item) => item.includes('SPEC_REFS pointer does not resolve')));
-    const missingSpec = directiveV(2);
+    const missingSpec = directiveV(1);
     missingSpec.spec_refs = ['flow-spec#/selections/screens'];
     const fail2 = run(missingSpec);
     assert.equal(fail2.status, 1);
@@ -126,7 +123,7 @@ test('spec values count as a grounding source for paths', () => {
     };
     const contextFile = path.join(dir, '.forge-kit', 'context.json');
     fs.writeFileSync(contextFile, JSON.stringify(context));
-    const directive = directiveV(2);
+    const directive = directiveV(1);
     directive.scope_in = ['src/from-spec.ts'];
     directive.actions = ['INSPECT src/from-spec.ts'];
     directive.spec_refs = ['ui-spec#/tokens/file'];
@@ -139,7 +136,7 @@ test('spec values count as a grounding source for paths', () => {
   }
 });
 
-test('v1 directives remain readable while v2 is current and v3 is rejected', () => {
+test('unsupported directive schema_version is rejected', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-spec-ver-'));
   try {
     const context = { project_id: 'p1', root: dir, specs: { ui: null, flow: null, data: null, analytics: null } };
@@ -152,10 +149,11 @@ test('v1 directives remain readable while v2 is current and v3 is rejected', () 
       return { status: result.status, json: JSON.parse(result.stdout) };
     };
     assert.equal(run(directiveV(1)).status, 0);
-    assert.equal(run(directiveV(2)).status, 0);
-    const v3 = run(directiveV(3));
-    assert.equal(v3.status, 1);
-    assert.ok(v3.json.failures.some((item) => item.includes('schema_version')));
+    const badDirective = directiveV(1);
+    badDirective.schema_version = 2;
+    const bad = run(badDirective);
+    assert.equal(bad.status, 1);
+    assert.ok(bad.json.failures.some((item) => item.includes('schema_version')));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -170,5 +168,5 @@ test('compiler docs define spec citations, conflict blocking and UI token accept
     assert.match(text, /check-tokens\.cjs/);
   }
   assert.match(contract, /spec_refs/);
-  assert.match(contract, /directive\.v1\.schema\.json/);
+  assert.match(contract, /schema_version`: always/);
 });

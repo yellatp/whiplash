@@ -20,7 +20,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
   wrappers instead of 26 skills; no shared-reference copy/sync step; no
   hand-rolled YAML/CommonMark parser, only the strict frontmatter subset the
   validator needs.
-- Borrows (v0.2): `interview-me` -> `clarify-requirements` and
+- Borrows: `interview-me` -> `clarify-requirements` and
   `documentation-and-adrs` -> `write-adr` as catalog-selected extra skills.
 - Different: deterministic routing and tone checks run in CI; LLM-graded
   behavior evals are not part of CI.
@@ -59,7 +59,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
   edits existing files idempotently.
 - Borrows: writing-for-agents levers (front-load the trigger, one trigger per
   branch, checkable step completion, prune no-ops, one source of truth).
-- Borrows (v0.2): `productivity/handoff` -> `write-handoff` as a
+- Borrows: `productivity/handoff` -> `write-handoff` as a
   catalog-selected extra skill.
 - Different: one layout and one frontmatter convention are used; per-host
   duplicate policy files are not created. Evidence and gates live in scripts,
@@ -167,7 +167,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: deterministic context with provenance, scoped to the active working
   set, delivered in a small step-specific payload.
 - Different: one context JSON per compile is the whole delivery; there is no
-  spec graph, fingerprint cache or lifecycle protocol in v0.1.
+  spec graph, fingerprint cache or lifecycle protocol ships.
 
 ## specdd — https://github.com/specdd/specdd (Apache-2.0)
 
@@ -199,15 +199,15 @@ code was copied. Ideas only were adapted; no text or code was copied.
   blocking versus advisory checks, a single owner of transitions, and retry
   budgets.
 - Different: gates are standalone scripts over `.forge-kit/` files, not an MCP
-  runtime; snapshot rollback is not implemented in v0.1.
+  runtime; snapshot rollback is not part of this project.
 
 ## pi-subagents — https://github.com/tintinweb/pi-subagents (MIT)
 
 - What it does: a Pi extension for sub-agents with markdown agent files,
   frontmatter authority, background/foreground spawns and a nesting depth cap
   (`README.md`, `src/custom-agents.ts`, `src/nested-tools.ts`).
-- Borrows: markdown agent definitions, the depth-cap concept (documented as
-  roadmap), and gate-by-command verification.
+- Borrows: markdown agent definitions, the depth-cap concept (documented as a
+  rule), and gate-by-command verification.
 - Different: no spawning runtime ships; roles are instruction files the host
   agent reads, and the depth cap is a documented rule (depth 2), not code.
 
@@ -223,5 +223,5 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Different: no LICENSE file exists anywhere in the repository, so nothing was
   borrowed. Triage tiers, worktrees and the human-approval stop are
   independently specified by the build guide.
-- Different: forge-kit records human-approval in the preview step and roadmap;
-  worktree creation is a documented command, not automated in v0.1.
+- Different: forge-kit records human-approval in the preview step;
+  worktree creation is a documented command, not automated.

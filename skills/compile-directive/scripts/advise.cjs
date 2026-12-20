@@ -3,7 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { validateSchema, loadDirectiveSchema } = require('./lint-directive.cjs');
+const { validateSchema, loadSchema } = require('./lint-directive.cjs');
 
 const HELP = `Usage: advise.cjs [--root <dir>] [--directive <file>]
 
@@ -122,7 +122,7 @@ function main() {
   }
   let schema;
   try {
-    schema = loadDirectiveSchema(directive && directive.schema_version);
+    schema = loadSchema();
   } catch (error) {
     process.stderr.write(`invalid directive: ${error.message}\n`);
     return 2;

@@ -22,7 +22,7 @@ function git(cwd, args) {
 
 function makeDirective() {
   return {
-    schema_version: 2,
+    schema_version: 1,
     directive_id: 'reg-1',
     title: 'Fix value',
     project_id: 'p1',

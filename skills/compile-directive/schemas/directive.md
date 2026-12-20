@@ -9,7 +9,7 @@ user text; anything else is an assumption or `BLOCKED`.
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 1,
   "directive_id": "20261220-fix-checkout-total",
   "title": "Fix checkout total rounding",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",
@@ -44,8 +44,7 @@ user text; anything else is an assumption or `BLOCKED`.
 
 ## Field rules
 
-- `schema_version`: `2` for this format. Version 1 directives remain readable
-  against `directive.v1.schema.json`.
+- `schema_version`: always `1`.
 - `directive_id`: unique slug, normally `<date>-<short-title>`.
 - `role`: `investigator`, `builder` or `qa`. Authority follows the role:
   investigator is `read_only`, builder is `scoped_write`, qa is `test_only`.

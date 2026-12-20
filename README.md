@@ -112,7 +112,7 @@ Then:
 - `gather-context.cjs` validates each spec and adds `specs` entries to context
   JSON with path, schema version, SHA-256 and summary.
 - `compile-directive.cjs` (through the skill) cites spec fields in `spec_refs`
-  (directive schema version 2; version 1 still reads), rejects broken pointers
+  (directive schema with optional `spec_refs`), rejects broken pointers
   with `lint-directive.cjs`, and emits `BLOCKED: CONFLICT` when a request
   contradicts a spec.
 - `node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <file>`
@@ -144,14 +144,14 @@ node scripts/lint-tone.cjs
 node scripts/build-studio.cjs --check
 ```
 
-## Implemented in v0.2
+## What the repository ships
 
 - Brand `forge-kit` in `brand.json`; skill folders named by outcome with no
   brand prefix; `scripts/rename-brand.cjs` with dry-run; old-name test.
-- All v0.1 compiler pieces renamed: `compile-directive`, `preview-directive`,
-  `show-last-directive`, `setup-project`; directive schema version 2 with
-  optional `spec_refs` and a v1 reader; `verify.cjs` regression evidence check
-  (test fails at `base_ref`, passes after the fix); credential scan; baseline.
+- Compiler skills: `compile-directive`, `preview-directive`,
+  `show-last-directive`, `setup-project`; directive schema with optional
+  `spec_refs`; `verify.cjs` regression evidence check (test fails at
+  `base_ref`, passes after the fix); credential scan; baseline.
 - Three offline catalog-driven studios (`ui`, `flow`, `data`) built by one
   deterministic `scripts/build-studio.cjs`, shared shell, shared core modules
   (state, validation, tokens, models, preview, spec) and shared UI. Visual
@@ -192,19 +192,9 @@ node scripts/build-studio.cjs --check
   `docs/design-vocabulary-sources.md`; reference manifest with commits and
   verified licenses.
 
-## Roadmap (not implemented in v0.2)
+## Refusals
 
-- Ministries, councils, chiefs of staff, memory tiers, or a runtime daemon.
-- Extra agent roles beyond investigator, builder and qa.
-- Parallel investigators, multi-repo orchestration, automatic worktree
-  management, enforced nesting depth caps in code.
-- Cost dashboards and numeric estimates without measured runs.
-- Snapshot rollback, versioned templates, an MCP chain runtime.
-- Analytics provider SDK integration, network calls or spec upload.
-- Automatic accumulation of specs or lessons; specs are explicit user inputs.
-- A local server for the studios (they are single offline HTML files).
-- Generated production code from the studios; the builder role writes code.
-- Publishing to npm, PyPI or GitHub.
+`SCOPE.md` lists what this project refuses and why. Read `SCOPE.md` before proposing a new skill, script, role or status.
 
 ## Browser testing status
 
@@ -305,8 +295,8 @@ MDN. No source text is copied.
 
 Brand availability checks on 2026-12-20: npm `forge-kit` available, PyPI
 `forge-kit` available, GitHub user `forge-kit` taken, repo `forge-kit/forge-kit`
-available. Details are in `docs/naming.md`. The retired v0.1 names are recorded
-only in `CHANGELOG.md` and `docs/rename-inventory.md`.
+available. Details are in `docs/naming.md`. Earlier names are recorded in
+`docs/rename-inventory.md`.
 
 ## Repository layout
 

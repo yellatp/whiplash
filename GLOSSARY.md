@@ -94,5 +94,5 @@ reported, never auto-fixed.
 ## catalog skill
 
 A skill selected from `docs/skill-catalog.md` after scoring every reference
-skill on fit, size, license and coverage. v0.2 adds three:
+skill on fit, size, license and coverage. The catalog adds three:
 `clarify-requirements`, `write-adr` and `write-handoff`.

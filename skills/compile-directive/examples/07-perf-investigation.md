@@ -30,7 +30,7 @@ why is /api/search slow? find out before changing anything
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 1,
   "directive_id": "20261220-profile-api-search",
   "title": "Diagnose slow /api/search",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

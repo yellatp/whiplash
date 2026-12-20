@@ -16,7 +16,7 @@ const SCHEMA = JSON.parse(
 
 function baseDirective() {
   return {
-    schema_version: 2,
+    schema_version: 1,
     directive_id: '20261220-test',
     title: 'Fix app bug',
     project_id: 'abc123',

@@ -30,7 +30,7 @@ find out why checkout is slow and fix it
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 1,
   "directive_id": "20261220-investigate-checkout-slow",
   "title": "Investigate slow checkout",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",
@@ -86,7 +86,7 @@ exists.
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 1,
   "directive_id": "20261220-fix-checkout-slow",
   "title": "Remove quadratic total recomputation",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

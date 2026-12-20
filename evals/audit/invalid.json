@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "mode": "security",
+  "findings": [
+    {
+      "id": "SEC-001",
+      "severity": "catastrophic",
+      "location": "/etc/passwd",
+      "evidence": "",
+      "impact": "Unknown.",
+      "verdict": "verified",
+      "source": "agent"
+    }
+  ]
+}

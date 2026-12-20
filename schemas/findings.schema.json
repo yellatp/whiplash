@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:forge-kit:findings:1",
+  "title": "forge-kit audit findings",
+  "description": "Findings are leads, not proof. Each carries a source label and a verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "findings"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "mode": {"enum": ["security", "accessibility", "performance", "dependencies-and-build", "code-quality", "guidance"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "location", "evidence", "impact", "fix", "verdict", "source"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+          "location": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "impact": {"type": "string", "minLength": 1},
+          "fix": {"type": "string", "minLength": 1},
+          "verdict": {"enum": ["unverified", "verified", "refuted"]},
+          "source": {"enum": ["script", "agent", "human"]},
+          "verified_by": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "mode": "security",
+  "findings": [
+    {
+      "id": "SEC-001",
+      "severity": "high",
+      "location": "src/auth/session.js:42",
+      "evidence": "Session token is written to the log at src/auth/session.js:42.",
+      "impact": "Anyone with log access can reuse a valid session token.",
+      "fix": "Remove the token from the log line and log a request id instead.",
+      "verdict": "unverified",
+      "source": "agent"
+    }
+  ]
+}

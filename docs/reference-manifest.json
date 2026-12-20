@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T09:00:35Z",
+  "note": "cloned_at is the UTC verification timestamp. Existing shallow clones were refreshed with git pull --ff-only; commit_sha is the inspected HEAD.",
+  "references": [
+    {
+      "name": "agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "commit_sha": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "commit_sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "mattpocock-skills",
+      "url": "https://github.com/mattpocock/skills",
+      "commit_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "cloudflare-security-audit",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "commit_sha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "anthropics-skills",
+      "url": "https://github.com/anthropics/skills",
+      "commit_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license_spdx": "Apache-2.0",
+      "license_file_path": "skills/skill-creator/LICENSE.txt",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true,
+      "license_notes": "No top-level LICENSE. 18 skill folders carry Apache-2.0 LICENSE.txt (including skill-creator); doc-coauthoring, spec/ and template/ have no LICENSE file and are treated as not borrowable. Borrow only high-level ideas from Apache-2.0 folders."
+    },
+    {
+      "name": "cue-skills",
+      "url": "https://github.com/luvdtu/cue-skills",
+      "commit_sha": "ecf858f0d1a9e49b13704bb4aae449f661e580bc",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "prompt-preflight",
+      "url": "https://github.com/AnotherSamWithADream/prompt-preflight",
+      "commit_sha": "ef93e4e0571cb71f2b5e1fb6e7dcd87b35a93a75",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "prompt-forge",
+      "url": "https://github.com/hyuce/prompt-forge",
+      "commit_sha": "6c44829a95cf7fb324e15482353a5720b006248e",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "prompt-improver",
+      "url": "https://github.com/owenob1/prompt-improver",
+      "commit_sha": "7e8b8e09fa3fd219644f01d025bf79b3e0376379",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "specd",
+      "url": "https://github.com/specd-sdd/specd",
+      "commit_sha": "332f28744bbcadcc08b3a2af423fd4288e650805",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "specdd",
+      "url": "https://github.com/specdd/specdd",
+      "commit_sha": "7f7fe774d5942d08fa149c31cd0da5626bf33055",
+      "license_spdx": "Apache-2.0",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "commit_sha": "ef49c03881f773da55019f50bc41156a6334ec43",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "claude-prompts-mcp",
+      "url": "https://github.com/minipuft/claude-prompts-mcp",
+      "commit_sha": "5597a71e96904fdb99071e2499b20d3f27ee211d",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "pi-subagents",
+      "url": "https://github.com/tintinweb/pi-subagents",
+      "commit_sha": "3516ad06d28baf89ebf087a56aeb33a43b7e9976",
+      "license_spdx": "MIT",
+      "license_file_path": "LICENSE",
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": true
+    },
+    {
+      "name": "agents-concerto",
+      "url": "https://github.com/moruno21/agents-concerto",
+      "commit_sha": "7bfa131e435cac961327679e23fb3380d94ea301",
+      "license_spdx": "NOASSERTION",
+      "license_file_path": null,
+      "cloned_at": "2026-12-20T09:00:35Z",
+      "borrow_allowed": false,
+      "license_notes": "No LICENSE file found anywhere in the repository. Observed only; borrow nothing."
+    }
+  ]
+}

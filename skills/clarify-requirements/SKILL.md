@@ -1,6 +1,6 @@
 ---
 name: clarify-requirements
-description: Ask focused questions until a vague request becomes testable: goal, scope, out of scope, success check and unknowns. Use when the user wants to flesh out requirements before a compile or design choice. Do not use to compile a directive, write code or run a full interview for a clear request.
+description: Ask focused questions until a vague request becomes testable - goal, scope, out of scope, success check and unknowns. Use when the user wants to flesh out requirements before a compile or design choice. Do not use to compile a directive, write code or run a full interview for a clear request.
 disable-model-invocation: true
 ---
 

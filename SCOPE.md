@@ -1,41 +1,61 @@
 # Scope
 
-Every exclusion states a reason. Rules without reasons invite argument.
+This project does one job: it turns a messy coding request into a hard, verifiable directive, then proves the work is done. Every line below follows from that job. Every exclusion states its reason, because a rule without a reason invites argument.
 
-## v0.1 exclusions that remain
+## In scope
 
-- Extra agent roles beyond investigator, builder and qa. Reason: roles are added only when evals show a task type the builder fails.
-- Ministries, councils and chiefs of staff. Reason: multi-agent ceremony is not proven to beat the three-role core.
-- A runtime daemon. Reason: the skill layer needs resumability, not a service to operate.
-- Memory tiers and lesson promotion. Reason: specs are explicit user-authored inputs, not agent memory.
-- Parallel investigators. Reason: consolidation overhead outweighs benefit before evals measure it.
-- Cost dashboards and unmeasured estimates. Reason: no measured runs exist, and invented numbers mislead.
-- Telemetry and network calls from shipped scripts. Reason: offline use is a feature and auditability requires no hidden egress.
-- Publish and push. Reason: release actions stay with the owner.
-- Snapshot rollback. Reason: git history and the baseline cover recovery without a second snapshot store.
-- Agent spawning in `advise.cjs`. Reason: advice asks the human first and starts nothing.
-- Automatic worktree management. Reason: the worktree command stays explicit so the human controls checkouts.
-- Unmeasured eval claims. Reason: only measured runs may be reported as results.
-- LLM-judged criteria labeled as script-verified. Reason: labels must name the actual source: script, agent or human.
-- License-incompatible borrowing. Reason: unlicensed or incompatible code cannot be reused in an MIT repository.
-- Scope creep on a request. Reason: scope is a contract checked by `verify.cjs`.
+Build and maintain these. Nothing else.
 
-## v0.2 additions now in scope
+- **Compile requests into directives:** `compile-directive`, `preview-directive`, `show-last-directive`, `setup-project`. Reason: the directive is the contract the agent works under, and the human reads it before anything runs.
+- **Verify completion with scripts:** `verify.cjs`, `lint-directive.cjs`, `gate.cjs`. Reason: an agent's claim of success is not proof.
+- **Three roles:** `investigator` (read-only), `builder` (scoped write), `qa` (test-only). Reason: each role has one authority level, and the boundaries stay clear.
+- **Design studios:** `design-ui-studio`, `design-flow-studio`, `design-data-studio`, with JSON specs under `.forge-kit/specs/`. Reason: the user chooses structure and style before code exists.
+- **Blueprint viewer:** `view-blueprint` and `scripts/check-blueprint.cjs`. Reason: the whole application is visible across layers, with gaps listed, before work starts.
+- **Spec references in directives:** `SPEC_REFS` and `scripts/check-tokens.cjs`. Reason: generated work follows the user's chosen specs, and conflicts block the request.
+- **Analytics embedding:** `embed-analytics` with its schema and validator. Reason: analytics UI and event instrumentation need a tracked plan and consent rules.
+- **Auditing:** `audit-project` with its findings schema and fail-closed gate. Reason: findings need independent verification and a gate that rejects malformed results.
+- **Testing:** `plan-tests`, `write-tests-first`, `diagnose-bug`, `test-in-browser`. Reason: verification quality depends on a test plan, red-before-green evidence, and reproducible diagnosis.
+- **Skill routing:** `choose-skill` and `docs/skill-catalog.md`. Reason: users need one place that maps a situation to the right skill and says why.
+- **Ground directives in repo facts:** `gather-context.cjs` and `advise.cjs`. Reason: no guessed paths or commands, and the plan is shown to the human before any multi-agent audit.
+- **Manage mission state and scope:** `state.cjs`, `check-scope.cjs`, and `docs/scope-log.md`. Reason: a mission resumes where it stopped, and scope changes only through a recorded approval.
+- **Keep the repository honest:** `lint-tone.cjs`, `lint-terms.cjs`, `validate-skills.cjs`, and `GLOSSARY.md`. Reason: the voice stays firm, and every term in a prompt exists in this project.
 
-- Design studios (`design-ui-studio`, `design-flow-studio`, `design-data-studio`) and their JSON specs under `.forge-kit/specs/`. Reason: the user chooses structure and style before code is generated.
-- Blueprint viewer (`view-blueprint`) and `scripts/check-blueprint.cjs` gap report. Reason: the whole application is visible across layers before work starts.
-- `embed-analytics` with `analytics-spec.schema.json` and validator. Reason: analytics UI and event instrumentation need a tracked plan and consent rules.
-- `audit-project` with `findings.schema.json` and `gate.cjs`. Reason: audit findings need a fail-closed gate and independent verification.
-- Testing skills (`plan-tests`, `write-tests-first`, `diagnose-bug`, `test-in-browser`). Reason: verification quality depends on test plans, red-before-green evidence and reproducible diagnosis.
-- Skill router `choose-skill` and `docs/skill-catalog.md`. Reason: users need one place that maps a situation to the right skill and states why.
-- `SPEC_REFS` in directive schema version 2 with a v1 reader. Reason: directives must cite the user's chosen spec fields and reject conflicts.
-- Token check `scripts/check-tokens.cjs`. Reason: UI acceptance needs a deterministic comparison of CSS tokens with the UI spec.
+## Out of scope
 
-## Still out of scope
+Refuse these. Do not build them. Do not accept them as side effects of another change.
 
-- A local server or daemon for the studios. Reason: each studio is a single offline HTML file opened directly, so no daemon runs and no network call is needed.
-- Generated production code from the studios. Reason: studios produce specs; the builder role turns specs into code.
-- Analytics provider SDK integration or network calls. Reason: provider choice and keys belong to the user, and shipped scripts stay offline.
-- Uploading specs anywhere. Reason: specs stay local under `.forge-kit/specs/`.
-- Automatic accumulation of specs or lessons. Reason: specs are explicit user-authored inputs, not agent memory.
-- Lesson promotion or memory tiers for catalog skills. Reason: memory belongs to the excluded roadmap and would require a store this project does not ship.
+### Architecture
+
+- **Extra agent roles.** Reason: add a role only when evals show a task type the builder fails.
+- **A runtime daemon or local server.** Reason: the skill needs resumable state, not a service to operate. Studios open as single offline HTML files.
+- **Parallel agent fan-out.** Reason: the consolidation cost is unmeasured, and unmeasured complexity does not ship.
+- **Agent memory, lesson promotion, or automatic spec accumulation.** Reason: specs are explicit, user-authored inputs. The agent does not remember or learn on its own.
+- **Snapshot rollback.** Reason: git history and the baseline already cover recovery.
+- **Production code generated by studios.** Reason: studios produce specs. The builder role turns specs into code.
+
+### Honesty
+
+- **Cost dashboards and unmeasured estimates.** Reason: no measured runs exist, and invented numbers mislead. `advise.cjs` reports `not measured`.
+- **Eval results that were not measured.** Reason: only real runs may be reported as results.
+- **LLM-judged criteria labeled as script-verified.** Reason: every label names its real source: script, agent, or human.
+
+### Safety
+
+- **Telemetry and network calls from shipped scripts and studios.** Reason: offline use is a feature, and auditability requires no hidden egress.
+- **Analytics provider SDK integration.** Reason: provider choice and keys belong to the user.
+- **Uploading specs anywhere.** Reason: specs stay local under `.forge-kit/specs/`.
+- **Publishing and pushing.** Reason: release actions stay with the owner.
+- **Agent spawning in `advise.cjs`.** Reason: advice asks the human first and starts nothing.
+- **Automatic worktree creation or cleanup.** Reason: checkouts are the human's decision, so the worktree command stays an explicit step.
+
+### Licensing
+
+- **License-incompatible borrowing.** Reason: unlicensed or incompatible code cannot enter an MIT repository. Record every borrowed idea in `NOTICE.md`.
+
+### Requests
+
+- **Scope creep on a request.** Reason: scope is a contract, and `verify.cjs` checks it.
+
+## Changing this file
+
+Propose the change. State the reason. Wait for approval. Do not edit scope as a side effect of a build.

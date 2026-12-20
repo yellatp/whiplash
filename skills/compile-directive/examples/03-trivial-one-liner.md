@@ -26,7 +26,7 @@ rename getUserName to getUsername in src/user.ts
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-rename-get-username",
   "title": "Rename getUserName to getUsername",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

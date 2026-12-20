@@ -31,7 +31,7 @@ drop the legacy_orders table with a reversible migration at migrations/004_drop_
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-drop-legacy-orders",
   "title": "Drop legacy_orders with reversible migration",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

@@ -31,7 +31,7 @@ add dark mode to the settings page and also fix the lint errors in the sidebar, 
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-dark-mode-lint-readme",
   "title": "Add settings dark mode, clear sidebar lint errors, update README",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

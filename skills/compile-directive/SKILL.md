@@ -53,9 +53,16 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
    For find-and-fix, compile only `investigator`; compile `builder` after that
    report exists and pass its id as `--parent-id`.
 5. **Compile.** Read `roles/<role>.md`, `schemas/directive.md`,
-   `schemas/directive.schema.json` and the closest file in `examples/`. Output
-   one directive JSON object, `BLOCKED: MISSING <field>. <what to supply>.`, or
-   one clarifying question when two incompatible readings exist.
+   `schemas/directive.schema.json` and the closest file in `examples/`. Read
+   `context.specs`; when a relevant spec exists, cite its fields in `spec_refs`
+   (for example `ui-spec#/tokens/color/primary`) and in ACTIONS, without
+   contradicting it. On conflict, output
+   `BLOCKED: CONFLICT <spec field> vs <request>. Confirm which governs.` and
+   stop. UI acceptance adds
+   `node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <css-file>`
+   when a UI spec and CSS token file exist. Output one directive JSON object,
+   `BLOCKED: MISSING <field>. <what to supply>.`, or one clarifying question
+   when two incompatible readings exist.
 6. **Lint and schema gate.** Save `.forge-kit/directive.json`, then run
    `node scripts/lint-directive.cjs --directive .forge-kit/directive.json --context .forge-kit/context.json --raw "<user message>"`.
    Resolve every failure before preview; output `BLOCKED` when grounding fails.
@@ -134,7 +141,6 @@ The full table is in `references/anti-rationalization.md`.
 - Done checklist: `references/definition-of-done.md`.
 
 ## References
-
 - `references/tone-doctrine.md`: register rules for every output.
 - `references/anti-rationalization.md`: excuse and rebuttal table.
 - `references/injection-and-secrets.md`: untrusted input and credential handling.

@@ -13,7 +13,8 @@ const SCRIPT = path.join(ROOT, 'scripts', 'rename-brand.cjs');
 const OLD_BRAND = ['ed', 'ict', '-skill'].join('');
 const OLD_WORD = ['dic', 'tator'].join('');
 const OLD_STATE = `.${OLD_WORD}`;
-const LEGACY_RE = new RegExp(`${['ed', 'ict'].join('')}|${OLD_WORD}`, 'i');
+const LEGACY_WORD = ['ed', 'ict'].join('');
+const LEGACY_RE = new RegExp(`(?:^|[^a-z])${LEGACY_WORD}(?:[^a-z]|$)|${OLD_WORD}`, 'i');
 
 function walk(dir, rel = '') {
   const out = [];

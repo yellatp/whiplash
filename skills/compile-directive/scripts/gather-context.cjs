@@ -22,6 +22,89 @@ function sh(args, cwd) {
   return (result.stdout || '').trim();
 }
 
+function summarizeSpec(studio, data) {
+  const s = (data && data.selections) || {};
+  if (studio === 'ui') {
+    return `UI spec: artDirection=${s.artDirection || '?'}, color=${s.color || '?'}, typography=${s.typography || '?'}`;
+  }
+  if (studio === 'flow') {
+    return `Flow spec: ${(s.screens || []).length} screens, ${(s.transitions || []).length} transitions, ${(s.features || []).length} features, ${(s.roles || []).length} roles`;
+  }
+  if (studio === 'data') {
+    return `Data spec: storage=${s.storage || '?'}, ${(s.entities || []).length} entities, ${(s.accessPatterns || []).length} access patterns, apiStyle=${s.apiStyle || '?'}`;
+  }
+  return `Analytics spec: ${(s.events || []).length} events, ${(s.dashboards || []).length} dashboards, placement=${s.placement || '?'}`;
+}
+
+function loadSpecs(root) {
+  const result = { ui: null, flow: null, data: null, analytics: null };
+  let validate = null;
+  try {
+    const core = path.resolve(__dirname, '..', '..', '..', 'studios', 'shared', 'core', 'validate.js');
+    validate = require(core).validateSchema;
+  } catch (_) {
+    validate = null;
+  }
+  let specsDir = '.forge-kit/specs';
+  try {
+    const brand = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'brand.json'), 'utf8')
+    );
+    if (brand.specs_dir) specsDir = brand.specs_dir;
+  } catch (_) {
+    // Default specs directory when brand.json is unavailable.
+  }
+  const defs = [
+    ['ui', 'ui-spec.json', 'ui-spec.schema.json'],
+    ['flow', 'flow-spec.json', 'flow-spec.schema.json'],
+    ['data', 'data-spec.json', 'data-spec.schema.json'],
+    ['analytics', 'analytics-spec.json', 'analytics-spec.schema.json'],
+  ];
+  const crypto = require('node:crypto');
+  for (const [studio, filename, schemaFile] of defs) {
+    const file = path.join(root, specsDir, filename);
+    if (!fs.existsSync(file)) continue;
+    const bytes = fs.readFileSync(file);
+    const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+    const relPath = path.relative(root, file).split(path.sep).join('/');
+    let data;
+    try {
+      data = JSON.parse(bytes.toString('utf8'));
+    } catch (error) {
+      result[studio] = {
+        path: relPath,
+        schema_version: null,
+        sha256,
+        summary: `Invalid ${studio} spec: ${error.message}`,
+        valid: false,
+        errors: [error.message],
+      };
+      continue;
+    }
+    const errors = [];
+    if (validate) {
+      try {
+        const schemaPath = path.resolve(
+          __dirname, '..', '..', '..', 'studios', studio, 'schema', schemaFile
+        );
+        const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+        errors.push(...validate(schema, data));
+      } catch (error) {
+        errors.push(`schema check unavailable: ${error.message}`);
+      }
+    }
+    result[studio] = {
+      path: relPath,
+      schema_version: data && data.schema_version !== undefined ? data.schema_version : null,
+      sha256,
+      summary: errors.length === 0 ? summarizeSpec(studio, data) : `Invalid ${studio} spec: ${errors.length} schema error(s)`,
+      valid: errors.length === 0,
+    };
+    if (errors.length > 0) result[studio].errors = errors;
+  }
+  return result;
+}
+
 function gather(prompt, start) {
   const startDir = path.resolve(start || process.cwd());
   const top = sh(['git', 'rev-parse', '--show-toplevel'], startDir);
@@ -104,6 +187,7 @@ function gather(prompt, start) {
     commands: { test: testCmd, build: buildCmd, lint: lintCmd },
     has_ci: exists('.github/workflows') || exists('.gitlab-ci.yml'),
     top_level: topLevel,
+    specs: loadSpecs(root),
   };
 
   if (prompt !== undefined && prompt !== null) {

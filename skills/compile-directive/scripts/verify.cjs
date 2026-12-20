@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { validateSchema } = require('./lint-directive.cjs');
+const { validateSchema, loadDirectiveSchema } = require('./lint-directive.cjs');
 
 const HELP = `Usage: verify.cjs [--root <dir>] [--directive <file>] [--report <file>] [--baseline <file>] [--update-baseline]
 
@@ -152,6 +152,14 @@ function verify(options) {
     schema = loadSchema();
   } catch (error) {
     return { pass: false, failures: [`cannot read report schema: ${error.message}`] };
+  }
+  try {
+    const directiveSchema = loadDirectiveSchema(directive.schema_version);
+    for (const error of validateSchema(directiveSchema, directive)) {
+      failures.push(`directive schema: ${error}`);
+    }
+  } catch (error) {
+    failures.push(`directive schema: ${error.message}`);
   }
 
   if (!report || typeof report !== 'object' || Array.isArray(report)) {

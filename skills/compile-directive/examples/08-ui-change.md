@@ -30,7 +30,7 @@ make the settings page buttons bigger on mobile and add spacing between the form
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-mobile-settings-spacing",
   "title": "Enlarge mobile settings buttons and space form rows",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

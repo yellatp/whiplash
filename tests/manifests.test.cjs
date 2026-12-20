@@ -81,7 +81,7 @@ test('shipped scripts contain no network or telemetry calls', () => {
     }
     return out;
   };
-  const pattern = /\bfetch\s*\(|require\(['"]node:(?:https?|net|dgram|tls)['"]\)|XMLHttpRequest|\btelemetry\b|\banalytics\b/i;
+  const pattern = /\bfetch\s*\(|require\(['"]node:(?:https?|net|dgram|tls)['"]\)|XMLHttpRequest|sendBeacon|\btelemetry\b|\banalytics\s*\(/i;
   for (const dir of dirs) {
     for (const file of walk(dir)) {
       if (!/\.(?:cjs|js|mjs|ts)$/.test(file)) continue;

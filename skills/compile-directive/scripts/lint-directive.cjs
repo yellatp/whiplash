@@ -269,12 +269,20 @@ function extractActionTokens(action) {
   return [...new Set(tokens)];
 }
 
-function lint(directive, context, raw, schema) {
+function lint(directive, context, raw, schema, options) {
+  const opts = options || {};
   const failures = [];
   if (!directive || typeof directive !== 'object' || Array.isArray(directive)) {
     return ['directive must be a JSON object'];
   }
 
+  if (!schema) {
+    try {
+      schema = loadDirectiveSchema(directive.schema_version);
+    } catch (error) {
+      failures.push(`directive schema: ${error.message}`);
+    }
+  }
   if (schema) {
     for (const error of validateSchema(schema, directive)) {
       failures.push(`schema: ${error}`);
@@ -285,8 +293,8 @@ function lint(directive, context, raw, schema) {
   if (keys[0] !== 'schema_version') {
     failures.push('schema_version must be the first field');
   }
-  if (directive.schema_version !== 1) {
-    failures.push('schema_version must be 1');
+  if (![1, 2].includes(directive.schema_version)) {
+    failures.push('schema_version must be 1 or 2');
   }
   for (const field of REQUIRED_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(directive, field)) {
@@ -352,7 +360,9 @@ function lint(directive, context, raw, schema) {
     failures.push('acceptance must not be empty');
   }
 
-  const haystack = normalize(`${JSON.stringify(context)}\n${raw}`);
+  const haystack = normalize(
+    `${JSON.stringify(context)}\n${raw}\n${JSON.stringify(opts.specDocuments || {})}`
+  );
 
   for (const field of ['scope_in', 'scope_out']) {
     if (!Array.isArray(directive[field])) continue;
@@ -404,6 +414,29 @@ function lint(directive, context, raw, schema) {
     }
   }
 
+  if (directive.spec_refs !== undefined) {
+    if (!Array.isArray(directive.spec_refs) || !directive.spec_refs.every((item) => typeof item === 'string')) {
+      failures.push('spec_refs must be a list of JSON Pointer strings');
+    } else {
+      const docs = opts.specDocuments || {};
+      for (const ref of directive.spec_refs) {
+        const parsed = parseSpecRef(ref);
+        if (!parsed) {
+          failures.push(`invalid SPEC_REFS pointer: ${ref}`);
+          continue;
+        }
+        const doc = docs[parsed.key];
+        if (!doc) {
+          failures.push(`SPEC_REFS pointer does not resolve (spec missing): ${ref}`);
+          continue;
+        }
+        if (!resolvePointer(doc, parsed.pointer).found) {
+          failures.push(`SPEC_REFS pointer does not resolve: ${ref}`);
+        }
+      }
+    }
+  }
+
   const scanTarget = { ...directive };
   delete scanTarget.raw_intent;
   const scanText = JSON.stringify(scanTarget, null, 2);
@@ -416,9 +449,85 @@ function lint(directive, context, raw, schema) {
   return failures;
 }
 
+const SPEC_ALIASES = {
+  ui: 'ui',
+  'ui-spec': 'ui',
+  flow: 'flow',
+  'flow-spec': 'flow',
+  data: 'data',
+  'data-spec': 'data',
+  analytics: 'analytics',
+  'analytics-spec': 'analytics',
+};
+
+function parseSpecRef(ref) {
+  const match = /^([A-Za-z0-9_.-]+)#(.*)$/.exec(String(ref || ''));
+  if (!match) return null;
+  const prefix = match[1].replace(/\.json$/, '');
+  const key = SPEC_ALIASES[prefix];
+  if (!key) return null;
+  const pointer = match[2];
+  if (pointer !== '' && !pointer.startsWith('/')) return null;
+  return { key, pointer };
+}
+
+function resolvePointer(doc, pointer) {
+  if (pointer === '') return { found: true, value: doc };
+  const tokens = pointer
+    .slice(1)
+    .split('/')
+    .map((token) => token.replace(/~1/g, '/').replace(/~0/g, '~'));
+  let current = doc;
+  for (const token of tokens) {
+    if (current === null || current === undefined) return { found: false };
+    if (Array.isArray(current)) {
+      if (!/^\d+$/.test(token)) return { found: false };
+      const index = Number(token);
+      if (index >= current.length) return { found: false };
+      current = current[index];
+    } else if (typeof current === 'object') {
+      if (!Object.prototype.hasOwnProperty.call(current, token)) return { found: false };
+      current = current[token];
+    } else {
+      return { found: false };
+    }
+  }
+  return { found: true, value: current };
+}
+
+function loadDirectiveSchema(version) {
+  const file =
+    version === 2 ? 'directive.schema.json' : version === 1 ? 'directive.v1.schema.json' : null;
+  if (!file) {
+    throw new Error(`unsupported directive schema_version: ${JSON.stringify(version)}`);
+  }
+  return JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'schemas', file), 'utf8'));
+}
+
 function loadSchema() {
-  const schemaPath = path.resolve(__dirname, '..', 'schemas', 'directive.schema.json');
-  return JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+  return loadDirectiveSchema(2);
+}
+
+function loadSpecDocuments(context, contextPath) {
+  const docs = {};
+  if (!context || !context.specs) return docs;
+  for (const key of ['ui', 'flow', 'data', 'analytics']) {
+    const entry = context.specs[key];
+    if (!entry || typeof entry.path !== 'string') continue;
+    const candidates = [
+      context.root ? path.resolve(context.root, entry.path) : null,
+      path.resolve(path.dirname(path.resolve(contextPath)), entry.path),
+      path.resolve(process.cwd(), entry.path),
+    ].filter(Boolean);
+    const file = candidates.find((candidate) => fs.existsSync(candidate));
+    if (!file) continue;
+    try {
+      docs[key] = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (_) {
+      // Invalid spec documents stay absent; gather-context reports them.
+    }
+  }
+  return docs;
 }
 
 function parseArgs(argv) {
@@ -462,7 +571,6 @@ function main() {
   };
   let directive;
   let context;
-  let schema;
   let raw;
   try {
     directive = JSON.parse(fs.readFileSync(args.directive, 'utf8'));
@@ -475,16 +583,12 @@ function main() {
     return fail(`cannot read context JSON: ${error.message}`);
   }
   try {
-    schema = loadSchema();
-  } catch (error) {
-    return fail(`cannot read directive schema: ${error.message}`);
-  }
-  try {
     raw = args.rawFile !== undefined ? fs.readFileSync(args.rawFile, 'utf8') : args.raw;
   } catch (error) {
     return fail(`cannot read raw text: ${error.message}`);
   }
-  const failures = lint(directive, context, raw, schema);
+  const specDocuments = loadSpecDocuments(context, args.context);
+  const failures = lint(directive, context, raw, null, { specDocuments });
   process.stdout.write(
     `${JSON.stringify({ pass: failures.length === 0, failures }, null, 2)}\n`
   );
@@ -495,4 +599,11 @@ if (require.main === module) {
   process.exitCode = main();
 }
 
-module.exports = { lint, validateSchema };
+module.exports = {
+  lint,
+  validateSchema,
+  loadDirectiveSchema,
+  resolvePointer,
+  parseSpecRef,
+  loadSpecDocuments,
+};

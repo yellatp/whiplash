@@ -217,7 +217,11 @@ function validateCoreExtras(root) {
       errors.push(`skills/compile-directive/roles/${role}: missing AUTHORITY line`);
     }
   }
-  for (const schemaName of ['directive.schema.json', 'report.schema.json']) {
+  for (const [schemaName, expected] of [
+    ['directive.schema.json', 2],
+    ['directive.v1.schema.json', 1],
+    ['report.schema.json', 1],
+  ]) {
     const schemaPath = path.join(core, 'schemas', schemaName);
     if (!fs.existsSync(schemaPath)) {
       errors.push(`skills/compile-directive/schemas/${schemaName}: missing`);
@@ -226,8 +230,10 @@ function validateCoreExtras(root) {
     try {
       const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
       const version = schema.properties && schema.properties.schema_version;
-      if (!version || version.const !== 1) {
-        errors.push(`skills/compile-directive/schemas/${schemaName}: schema_version const is not 1`);
+      if (!version || version.const !== expected) {
+        errors.push(
+          `skills/compile-directive/schemas/${schemaName}: schema_version const is not ${expected}`
+        );
       }
     } catch (error) {
       errors.push(`skills/compile-directive/schemas/${schemaName}: invalid JSON (${error.message})`);

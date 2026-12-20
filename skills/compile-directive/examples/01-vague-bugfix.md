@@ -31,7 +31,7 @@ checkout total is wrong sometimes, fix it
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-fix-checkout-total",
   "title": "Fix intermittent wrong checkout total",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",

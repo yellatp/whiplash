@@ -3,7 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { validateSchema } = require('./lint-directive.cjs');
+const { validateSchema, loadDirectiveSchema } = require('./lint-directive.cjs');
 
 const HELP = `Usage: advise.cjs [--root <dir>] [--directive <file>]
 
@@ -120,9 +120,13 @@ function main() {
     process.stderr.write(`cannot read directive: ${error.message}\n`);
     return 2;
   }
-  const schema = JSON.parse(
-    fs.readFileSync(path.resolve(__dirname, '..', 'schemas', 'directive.schema.json'), 'utf8')
-  );
+  let schema;
+  try {
+    schema = loadDirectiveSchema(directive && directive.schema_version);
+  } catch (error) {
+    process.stderr.write(`invalid directive: ${error.message}\n`);
+    return 2;
+  }
   const errors = validateSchema(schema, directive);
   if (errors.length > 0) {
     process.stderr.write(`invalid directive:\n${errors.join('\n')}\n`);

@@ -9,7 +9,7 @@ user text; anything else is an assumption or `BLOCKED`.
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "directive_id": "20261220-fix-checkout-total",
   "title": "Fix checkout total rounding",
   "project_id": "3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345",
@@ -37,12 +37,15 @@ user text; anything else is an assumption or `BLOCKED`.
     "RUN: npm run test -> exit 0"
   ],
   "acceptance_commands": ["npm run test"],
+  "spec_refs": ["ui-spec#/tokens/color/primary"],
   "assumptions": []
 }
 ```
 
 ## Field rules
 
+- `schema_version`: `2` for this format. Version 1 directives remain readable
+  against `directive.v1.schema.json`.
 - `directive_id`: unique slug, normally `<date>-<short-title>`.
 - `role`: `investigator`, `builder` or `qa`. Authority follows the role:
   investigator is `read_only`, builder is `scoped_write`, qa is `test_only`.
@@ -64,6 +67,9 @@ user text; anything else is an assumption or `BLOCKED`.
 - `budget.max_files_changed`: non-negative integer. `budget.max_retries`: 1.
 - `acceptance`: binary criteria. Every `RUN: <command> -> exit 0` line repeats
   its exact command in `acceptance_commands`, which `verify.cjs` executes.
+- `spec_refs` (SPEC_REFS): optional JSON Pointers into saved specs, for
+  example `ui-spec#/tokens/color/primary`. `lint-directive.cjs` fails when a
+  pointer does not resolve; spec values count as a grounding source.
 - `assumptions`: inferred items for the human to correct; use `[]` when empty.
 - Secrets: reference environment variable names only (for example `$API_KEY`).
   Literal credentials are rejected by `lint-directive.cjs`.
@@ -78,6 +84,7 @@ PROJECT: <project_id>
 ROLE: <role> | MODE: <mode> | COMPLEXITY: <complexity> | AUTHORITY: <authority>
 
 RAW_INTENT: "<raw_intent>"
+SPEC_REFS: <spec_refs joined by ", ">   (omit when empty)
 
 OBJECTIVE:
 <objective>
@@ -114,3 +121,5 @@ End every `standard` and `full` preview with exactly:
   a required field cannot be filled from the user's words or the context JSON.
 - One clarifying question: ask only when the request has two incompatible
   readings. Compile after the answer.
+- `BLOCKED: CONFLICT <spec field> vs <request>. Confirm which governs.` stops the
+  compile when the request contradicts a saved spec.

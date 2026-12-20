@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "studio": "data",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "selections": {
+    "storage": "spreadsheet",
+    "entities": [
+      {
+        "id": "user",
+        "name": "User",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "required": true,
+            "unique": true,
+            "pii": false
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "required": true,
+            "unique": true,
+            "pii": true
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "name": "Order",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "required": true,
+            "unique": true,
+            "pii": false
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "required": true,
+            "unique": false,
+            "pii": false
+          },
+          {
+            "name": "total",
+            "type": "decimal",
+            "required": true,
+            "unique": false,
+            "pii": false
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "from": "user",
+        "to": "order",
+        "kind": "one-to-many",
+        "owning": "to"
+      }
+    ],
+    "accessPatterns": [
+      {
+        "name": "get orders for a user",
+        "kind": "read",
+        "frequency": "high"
+      },
+      {
+        "name": "create an order",
+        "kind": "write",
+        "frequency": "high"
+      },
+      {
+        "name": "update order status",
+        "kind": "write",
+        "frequency": "medium"
+      }
+    ],
+    "apiStyle": "REST",
+    "recommendation": {
+      "storage": "relational",
+      "rule_id": "read-high-relational",
+      "rationale": "Rule: high-frequency reads with related entities favor relational joins and constraints.",
+      "heuristic": false,
+      "matched_patterns": 1
+    }
+  }
+}

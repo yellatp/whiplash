@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "studio": "data",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "selections": {
+    "storage": "relational",
+    "entities": [
+      {
+        "id": "user",
+        "name": "User",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "required": true,
+            "unique": true,
+            "pii": false
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "required": true,
+            "unique": true,
+            "pii": true
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "name": "Order",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "required": true,
+            "unique": true,
+            "pii": false
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "required": true,
+            "unique": false,
+            "pii": false
+          },
+          {
+            "name": "total",
+            "type": "decimal",
+            "required": true,
+            "unique": false,
+            "pii": false
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "from": "user",
+        "to": "order",
+        "kind": "one-to-many",
+        "owning": "to"
+      }
+    ],
+    "accessPatterns": [
+      {
+        "name": "get orders for a user",
+        "kind": "read",
+        "frequency": "high"
+      },
+      {
+        "name": "create an order",
+        "kind": "write",
+        "frequency": "high"
+      },
+      {
+        "name": "update order status",
+        "kind": "write",
+        "frequency": "medium"
+      }
+    ],
+    "apiStyle": "REST",
+    "nonFunctional": {
+      "consistency": "strong",
+      "scale": "10k users initially",
+      "retention": "24 months",
+      "backup": "daily snapshot with 7-day retention",
+      "multiTenancy": "single",
+      "authModel": "tokens",
+      "caching": "read-through cache for hot reads",
+      "fileStorage": "object storage for receipts",
+      "migration": "forward-only migrations with a tested backup before each run"
+    },
+    "recommendation": {
+      "storage": "relational",
+      "rule_id": "read-high-relational",
+      "rationale": "Rule: high-frequency reads with related entities favor relational joins and constraints.",
+      "heuristic": true,
+      "matched_patterns": 1
+    }
+  }
+}

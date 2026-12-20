@@ -1,0 +1,39 @@
+{
+  "rules": [
+    {
+      "id": "read-high-relational",
+      "label": "High-frequency reads",
+      "when": {"kind": "read", "frequency": "high"},
+      "recommend": "relational",
+      "rationale": "Rule: high-frequency reads with related entities favor relational joins and constraints."
+    },
+    {
+      "id": "write-high-queue",
+      "label": "High-frequency writes",
+      "when": {"kind": "write", "frequency": "high"},
+      "recommend": "queue",
+      "rationale": "Rule: high-frequency writes favor a queue so producers and workers scale independently."
+    },
+    {
+      "id": "read-medium-document",
+      "label": "Medium-frequency reads",
+      "when": {"kind": "read", "frequency": "medium"},
+      "recommend": "document",
+      "rationale": "Rule: medium-frequency reads of whole entities favor document storage with flexible shapes."
+    },
+    {
+      "id": "write-medium-relational",
+      "label": "Medium-frequency writes",
+      "when": {"kind": "write", "frequency": "medium"},
+      "recommend": "relational",
+      "rationale": "Rule: medium-frequency writes favor relational transactions and constraints."
+    },
+    {
+      "id": "read-low-search",
+      "label": "Low-frequency reads",
+      "when": {"kind": "read", "frequency": "low"},
+      "recommend": "search-index",
+      "rationale": "Rule: low-frequency reads that scan content favor a search index for ranked retrieval."
+    }
+  ]
+}

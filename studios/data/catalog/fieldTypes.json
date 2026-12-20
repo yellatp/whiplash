@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    {
+      "id": "fieldTypes",
+      "kind": "palette",
+      "label": "Field types",
+      "description": "Types available in the entity table editor.",
+      "options": [
+        {"id": "uuid", "label": "UUID", "definition": "Globally unique identifier; good primary key.", "preview": {"type": "badge", "label": "uuid"}, "tags": ["id", "key"]},
+        {"id": "text", "label": "Text", "definition": "Variable-length string; flag PII when it stores names or emails.", "preview": {"type": "badge", "label": "text"}, "tags": ["string", "pii-risk"]},
+        {"id": "integer", "label": "Integer", "definition": "Whole number for counts and quantities.", "preview": {"type": "badge", "label": "int"}, "tags": ["number"]},
+        {"id": "decimal", "label": "Decimal", "definition": "Exact fixed-point number for money and measurements.", "preview": {"type": "badge", "label": "decimal"}, "tags": ["money", "number"]},
+        {"id": "boolean", "label": "Boolean", "definition": "True or false flag.", "preview": {"type": "badge", "label": "bool"}, "tags": ["flag"]},
+        {"id": "timestamp", "label": "Timestamp", "definition": "Instant in time stored in UTC.", "preview": {"type": "badge", "label": "time"}, "tags": ["time"]},
+        {"id": "json", "label": "JSON", "definition": "Flexible nested document for sparse attributes.", "preview": {"type": "badge", "label": "json"}, "tags": ["document", "flexible"]}
+      ]
+    }
+  ]
+}

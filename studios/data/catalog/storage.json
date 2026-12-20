@@ -1,0 +1,21 @@
+{
+  "dimensions": [
+    {
+      "id": "storage",
+      "kind": "palette",
+      "label": "Storage choice",
+      "description": "Pick a primary store. Engine names are examples, not endorsements. Catalog rules recommend one with a stated rationale.",
+      "options": [
+        {"id": "relational", "label": "Relational", "definition": "Tables with joins and constraints. Strengths: strong consistency, relations, mature migrations. Costs: schema changes and join-heavy reads at scale. Examples: PostgreSQL, MySQL, SQLite.", "preview": {"type": "storage", "glyph": "TBL", "label": "Relational"}, "tags": ["relational", "joins", "strong-consistency"], "data": {"strengths": "relations and constraints", "costs": "migrations and join cost"}},
+        {"id": "document", "label": "Document", "definition": "JSON-like documents per entity. Strengths: flexible shapes and fast single-entity reads. Costs: weak cross-document consistency and duplicated data. Examples: MongoDB, CouchDB.", "preview": {"type": "storage", "glyph": "{ }", "label": "Document"}, "tags": ["document", "flexible"], "data": {"strengths": "flexible shapes", "costs": "duplication"}},
+        {"id": "key-value", "label": "Key-value", "definition": "Lookup by key with simple values. Strengths: predictable low latency at scale. Costs: no queries by value, manual indexing. Examples: Redis, DynamoDB.", "preview": {"type": "storage", "glyph": "K/V", "label": "Key-value"}, "tags": ["key-value", "lookup"], "data": {"strengths": "low latency lookups", "costs": "no rich queries"}},
+        {"id": "graph", "label": "Graph", "definition": "Nodes and edges with traversal queries. Strengths: multi-hop relationship queries. Costs: fewer operational skills and heavier writes. Examples: Neo4j, JanusGraph.", "preview": {"type": "storage", "glyph": "G", "label": "Graph"}, "tags": ["graph", "relationships"], "data": {"strengths": "relationship traversal", "costs": "write and ops cost"}},
+        {"id": "time-series", "label": "Time-series", "definition": "Append-only measurements indexed by time. Strengths: retention policies and time rollups. Costs: awkward for mutable entities. Examples: TimescaleDB, InfluxDB.", "preview": {"type": "chart", "bars": [2, 3, 5, 8]}, "tags": ["time-series", "metrics"], "data": {"strengths": "time rollups", "costs": "not general purpose"}},
+        {"id": "search-index", "label": "Search index", "definition": "Inverted index for text and filters. Strengths: ranked full-text search and facets. Costs: stale index sync and not the source of truth. Examples: OpenSearch, Meilisearch.", "preview": {"type": "storage", "glyph": "Q", "label": "Search index"}, "tags": ["search-index", "full-text"], "data": {"strengths": "text search", "costs": "index sync"}},
+        {"id": "object-storage", "label": "Object storage", "definition": "Large immutable blobs addressed by key. Strengths: cheap durable files with signed URLs. Costs: no transactions or queries. Examples: S3, R2, GCS.", "preview": {"type": "storage", "glyph": "OBJ", "label": "Object storage"}, "tags": ["object-storage", "files"], "data": {"strengths": "durable cheap files", "costs": "no queries"}},
+        {"id": "cache", "label": "Cache", "definition": "Fast ephemeral key store in front of a source of truth. Strengths: low latency and rate limiting. Costs: eviction, staleness and extra invalidation code. Examples: Redis, Memcached.", "preview": {"type": "storage", "glyph": "C", "label": "Cache"}, "tags": ["cache", "latency"], "data": {"strengths": "latency", "costs": "staleness"}},
+        {"id": "queue", "label": "Queue", "definition": "Durable ordered or fan-out messages between producers and workers. Strengths: decoupling and retries. Costs: eventual consistency and duplicate handling. Examples: SQS, RabbitMQ, Kafka.", "preview": {"type": "storage", "glyph": "Q>", "label": "Queue"}, "tags": ["queue", "async"], "data": {"strengths": "decoupling and retries", "costs": "eventual consistency"}}
+      ]
+    }
+  ]
+}

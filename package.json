@@ -1,0 +1,35 @@
+{
+  "name": "edict-skill",
+  "version": "0.1.0",
+  "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "prompt-compiler",
+    "coding-agents",
+    "verification"
+  ],
+  "scripts": {
+    "test": "node --test tests",
+    "validate": "node scripts/validate-skills.cjs",
+    "lint-tone": "node scripts/lint-tone.cjs",
+    "bump": "node scripts/bump-version.cjs",
+    "check": "npm test && npm run validate && npm run lint-tone"
+  },
+  "files": [
+    "skills",
+    "agents",
+    "commands",
+    "hooks",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".pi",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ]
+}

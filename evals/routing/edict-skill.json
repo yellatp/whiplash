@@ -1,0 +1,34 @@
+{
+  "skill_name": "edict-skill",
+  "description": "Routing cases for the core edict-skill command. Positive cases should trigger compilation; negative cases should pass through or stay with the host answer.",
+  "trigger": {
+    "positive": [
+      {"prompt": "/edict-skill add dark mode to settings and fix the sidebar lint errors", "top_k": 1},
+      {"prompt": "checkout total is wrong sometimes, fix it", "top_k": 1},
+      {"prompt": "find out why checkout is slow and fix it", "top_k": 1},
+      {"prompt": "add pagination to GET /items, clean up deprecation warnings, and update docs/api.md", "top_k": 1},
+      {"prompt": "drop the legacy_orders table with a reversible migration and remove the old handler", "top_k": 1},
+      {"prompt": "rename getUserName to getUsername in src/user.ts and update every caller", "top_k": 1},
+      {"prompt": "make the settings page buttons bigger on mobile and add spacing between form rows", "top_k": 1},
+      {"prompt": "memory usage keeps growing in the inventory worker, work out why and then reduce it", "top_k": 1},
+      {"prompt": "add auth middleware, payment retry logic, and a metrics endpoint", "top_k": 1},
+      {"prompt": "profile scripts/import_products.py and tell me where it spends its time, don't edit anything yet", "top_k": 1},
+      {"prompt": "delete the /v1/redirect endpoint and its handler, then update the tests", "top_k": 1},
+      {"prompt": "the login flow fails only on mobile and the error logs are empty; investigate and fix it", "top_k": 1}
+    ],
+    "negative": [
+      {"prompt": "How does the checkout apply coupons?", "owner": "direct-answer"},
+      {"prompt": "what happens when the auth token expires?", "owner": "direct-answer"},
+      {"prompt": "fix the typo DEFAULT_PAGE_SIZE = 20 to DEFAULT_PAGE_SIZE = 25 in src/settings.py", "owner": "direct-edit"},
+      {"prompt": "add fmt.Println(\"starting\") at the start of main in main.go", "owner": "direct-edit"},
+      {"prompt": "//raw rewrite the README intro in a friendly tone", "owner": "raw-bypass"},
+      {"prompt": "explain what src/checkout/total.ts does", "owner": "direct-answer"},
+      {"prompt": "hello, what can you do?", "owner": "conversation"},
+      {"prompt": "write one line to explain the difference between GET and POST", "owner": "direct-answer"},
+      {"prompt": "rename the variable total to subtotal in src/cart.ts", "owner": "direct-edit"},
+      {"prompt": "update the copyright year in LICENSE from 2025 to 2026", "owner": "direct-edit"},
+      {"prompt": "what is the command to run the tests in this repo?", "owner": "direct-answer"},
+      {"prompt": "are there any TODO comments in src/api/search.ts?", "owner": "direct-answer"}
+    ]
+  }
+}

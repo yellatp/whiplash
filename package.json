@@ -14,7 +14,7 @@
     "verification"
   ],
   "scripts": {
-    "test": "node --test tests",
+    "test": "node --test tests/*.test.cjs",
     "validate": "node scripts/validate-skills.cjs",
     "lint-tone": "node scripts/lint-tone.cjs",
     "bump": "node scripts/bump-version.cjs",

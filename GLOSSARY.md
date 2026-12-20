@@ -202,6 +202,10 @@
 | .env* | Environment files never read unless the directive names them. | skills/compile-directive/references/injection-and-secrets.md |
 | specs_dir | brand.json field naming the specs directory under .forge-kit. | docs/design.md |
 | state_dir | brand.json field naming the local state directory .forge-kit. | docs/design.md |
+| verify-result.json | The file verify.cjs writes with pass, failures and mission_id. | docs/design.md |
+| approve-scope | The state.cjs command that approves a pending scope amendment after human confirmation. | docs/design.md |
+| propose-scope | The state.cjs command that records a pending scope amendment. | docs/design.md |
+| reject-scope | The state.cjs command that rejects a pending scope amendment. | docs/design.md |
 ## Command verbs
 
 | Verb | Use |

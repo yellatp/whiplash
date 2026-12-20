@@ -12,6 +12,6 @@ agent-skills reference:
   (`raw-bypass`), or stay in conversation.
 
 Case count: one JSON file per skill, each with at least 5 positive and 5
-negative cases (18 skills). The core `compile-directive.json` keeps its 12
+negative cases (15 skills). The core `compile-directive.json` keeps its 12
 positive and 12 negative cases. No routing results are measured yet; these
 files are the deterministic case set for harness-level routing checks.

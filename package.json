@@ -26,7 +26,7 @@
     "validate": "node scripts/validate-skills.cjs",
     "lint-tone": "node scripts/lint-tone.cjs",
     "bump": "node scripts/bump-version.cjs",
-    "check": "npm test && npm run validate && npm run lint-tone"
+    "check": "npm test && npm run validate && npm run lint-tone && node scripts/lint-terms.cjs && node scripts/check-scope.cjs"
   },
   "files": [
     "skills",

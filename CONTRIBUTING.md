@@ -8,9 +8,17 @@ Node 18+ and git are required. There are no dependencies to install.
 npm test
 node scripts/validate-skills.cjs
 node scripts/lint-tone.cjs
+node scripts/lint-terms.cjs
+node scripts/check-scope.cjs
 ```
 
-Run all three before opening a change. `npm run check` runs the same set.
+Run all five before opening a change. `npm run check` runs the same set.
+
+## Scope changes
+
+`SCOPE.md` changes only through a proposal with a reason and an approved row in
+`docs/scope-log.md`. `scripts/check-scope.cjs` requires the last approved row
+hash to match `SCOPE.md`. Do not edit scope as a side effect of a build.
 
 ## Adding or changing a skill
 

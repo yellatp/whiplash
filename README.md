@@ -130,7 +130,7 @@ Shipped skill scripts in `skills/compile-directive/scripts/`:
 Repo tooling in `scripts/`: `validate-skills.cjs`, `lint-tone.cjs`,
 `bump-version.cjs`, `rename-brand.cjs`, `build-studio.cjs`, `check-tokens.cjs`,
 `check-blueprint.cjs`, `build-blueprint.cjs`,
-`validate-analytics-spec.cjs`, `gate.cjs`.
+`validate-analytics-spec.cjs`, `gate.cjs`, `lint-terms.cjs`, `check-scope.cjs`.
 
 Every script supports `--help` and exits 0 for it. Run the checks:
 
@@ -138,6 +138,8 @@ Every script supports `--help` and exits 0 for it. Run the checks:
 npm test
 node scripts/validate-skills.cjs
 node scripts/lint-tone.cjs
+node scripts/lint-terms.cjs
+node scripts/check-scope.cjs
 node scripts/build-studio.cjs --check
 ```
 
@@ -178,8 +180,16 @@ node scripts/build-studio.cjs --check
   inventory; verifier independence rule.
 - Testing skills: `plan-tests`, `write-tests-first`, `diagnose-bug`,
   `test-in-browser`; `verify.cjs` enforces regression red and green evidence.
-- `choose-skill` router, `docs/skill-catalog.md` inventory of 116 reference
-  skills with scores and reasons, and three catalog-derived skills:
+- `choose-skill` router and `docs/skill-catalog.md` inventory of 116 reference
+  skills with scores and reasons.
+- Mission state and project scope enforcement: `state.cjs` stores scope, budget,
+  history and scope amendments with legal transitions, retry limits, atomic
+  writes and a lock file; `verify.cjs` uses the effective scope and fails on
+  pending amendments or out-of-scope files; `scripts/check-scope.cjs` checks
+  `SCOPE.md` against `docs/scope-log.md` and rejects unnamed skills.
+- Vocabulary and register: `GLOSSARY.md`, `scripts/lint-terms.cjs` (banned terms,
+  backticked token resolution, glossary integrity) and `scripts/lint-tone.cjs`
+  (commandship steps, hedge removal, hard-rule limit, refusal formats).
 - Evals: 34 tasks (10 UI tasks with a `ui-spec` fixture), routing cases for all
   15 skills, tone fixtures, studio valid/invalid spec fixtures, and a fourth
   arm "structured-imperative with spec" in `evals/run-eval.md`.
@@ -188,9 +198,9 @@ node scripts/build-studio.cjs --check
   `docs/design-vocabulary-sources.md`; reference manifest with commits and
   verified licenses.
 
-## Refusals
+## Refusals and scope
 
-`SCOPE.md` lists what this project refuses and why. Read `SCOPE.md` before proposing a new skill, script, role or status.
+`SCOPE.md` lists what this project does, what it refuses and why. Read `SCOPE.md` before proposing a new skill, script, role or status. Changes to `SCOPE.md` need a proposal, a reason and an approved row in `docs/scope-log.md`; `scripts/check-scope.cjs` enforces the hash.
 
 ## Browser testing status
 

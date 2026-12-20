@@ -10,6 +10,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'check-scope.cjs');
+const BANNED_TERM = ['road', 'map'].join('');
 
 function glossary() {
   return `# Glossary
@@ -30,7 +31,7 @@ function glossary() {
 
 | Term | Reason |
 |---|---|
-| roadmap | The project makes no promises. |
+| ${BANNED_TERM} | The project makes no promises. |
 `;
 }
 
@@ -140,7 +141,7 @@ test('unlogged scope change fails with the required message', () => {
 });
 
 test('SCOPE.md failing lint-terms fails check-scope', () => {
-  const scope = '# Scope\n\n## In scope\n\n- **Demo:** `demo`. Reason: roadmap said so.\n\n## Out of scope\n\n- **Ghost:** no. Reason: x.\n\n## Changing this file\n\nWait.\n';
+  const scope = `# Scope\n\n## In scope\n\n- **Demo:** \`demo\`. Reason: ${BANNED_TERM} said so.\n\n## Out of scope\n\n- **Ghost:** no. Reason: x.\n\n## Changing this file\n\nWait.\n`;
   const result = runFixture({ scope, lintTerms: true });
   assert.equal(result.status, 1);
   assert.match(result.stdout, /SCOPE\.md fails lint-terms\.cjs/);

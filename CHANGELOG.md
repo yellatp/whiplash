@@ -14,6 +14,8 @@
 - Docs: reference manifest with commits and verified licenses, skill catalog, design vocabulary sources, README, design notes, SCOPE, scope log, glossary.
 - Command wrappers for user-invoked skills; CI runs `npm test`, validate-skills, lint-tone, lint-terms, check-scope and the deterministic studio build check.
 
+- Scope alignment: owner SCOPE.md with three added In-scope bullets, scope log hash check, state transitions with retry limit and atomic locked writes, scope amendments enforced by verify.cjs and check-scope.cjs, GLOSSARY.md with lint-terms.cjs and extended lint-tone.cjs commandship checks, schema_version 1 everywhere, out-of-scope catalog skills removed.
+
 ### Notes
 
 - Studios are not browser-tested; logic, offline URL scans, deterministic builds and schema validation are tested.

@@ -174,10 +174,10 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
 - `docs/skill-catalog.md` inventories every `SKILL.md` found in the 15
   reference repos (116 rows), scoring fit, size (<=200 lines), license and
-  coverage, with build/skip reason per candidate. Three skipped-vs-built:
-  Reference repos with no `skills/` folder (prompt-preflight, specdd,
+  coverage, with build/skip reason per candidate. No catalog extra skills are
+  shipped; the owner SCOPE.md names the in-scope skills. Reference repos with no `skills/` folder (prompt-preflight, specdd,
   claude-prompts-mcp) are noted in the catalog.
-- `choose-skill` lists all 18 skills and routes without invoking another
+- `choose-skill` lists all 15 skills and routes without invoking another
   user-invoked skill.
 
 ## References
@@ -237,3 +237,39 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
   shape.
 - Eval results for arms A-D and routing behavior remain unmeasured.
 - Nothing registered or published on npm, PyPI or GitHub.
+
+## Alignment pass
+
+- `SCOPE.md` is the owner text with the three added In-scope bullets (repo facts,
+  mission state and scope, repository honesty). `docs/scope-log.md` records the
+  approval and the SHA-256 hash; `scripts/check-scope.cjs` checks headings,
+  reasons, In-scope name resolution, skill and script coverage, lint-terms and
+  the logged hash.
+- Legacy vocabulary and release labels are purged. Every schema, directive,
+  report and spec uses `schema_version: 1`; the older schema reader, its schema
+  file and its tests are removed.
+- `GLOSSARY.md` carries the Terms, Command verbs and Banned terms tables.
+  `scripts/lint-terms.cjs` reads the banned terms from that table and checks
+  backticked token resolution and glossary integrity.
+- Commandship rewrite: every SKILL.md opens with an order, Process steps start
+  with a capitalized glossary verb, roles and agents use the same register, and
+  refusals use the documented formats. `scripts/lint-tone.cjs` enforces process
+  verbs, hedge removal, the 7 hard-rule limit, capitalized emphasis and refusal
+  formats.
+- `state.cjs` stores scope, budget, scope amendments and history. Legal
+  transitions: compiled to approved or blocked; approved to running or blocked;
+  running to verified, failed or blocked; failed to running only while retries
+  remain, or blocked; blocked to compiled; verified terminal. Writes are atomic
+  with a lock file; a corrupt record fails with a message. Commands: new, show,
+  list, set-status, resume, propose-scope, approve-scope, reject-scope.
+- `verify.cjs` computes effective scope from directive scope plus approved
+  amendments, fails on pending amendments and out-of-scope files with the
+  documented refusal formats, reports used amendments and writes
+  `verify-result.json` beside the directive. `state.cjs` accepts verified only
+  with a passing result for that mission and records the result path.
+- Three catalog-derived skills from the earlier catalog pass were removed because
+  the owner SCOPE.md does not name them; the repository now ships the 15 skills
+  named in In scope.
+- Human confirmation cannot be proven by a script: `approve-scope` requires the
+  `--confirmed-by-human` flag, and the scope log records who approved. The
+  scripts enforce the record, not the identity of the typist.

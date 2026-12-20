@@ -111,7 +111,7 @@ Then:
 
 - `gather-context.cjs` validates each spec and adds `specs` entries to context
   JSON with path, schema version, SHA-256 and summary.
-- `compile-directive.cjs` (through the skill) cites spec fields in `spec_refs`
+- `compile-directive` (through the skill) cites spec fields in `spec_refs`
   (directive schema with optional `spec_refs`), rejects broken pointers
   with `lint-directive.cjs`, and emits `BLOCKED: CONFLICT` when a request
   contradicts a spec.
@@ -255,17 +255,17 @@ records commits and verified licenses; `NOTICE.md` lists every borrowed idea;
 candidate skill.
 
 - [agent-skills](https://github.com/addyosmani/agent-skills) (MIT) — anatomy,
-  rationalization tables, routing eval shape, persona rule; `interview-me` →
-  `clarify-requirements`; `documentation-and-adrs` → `write-adr`.
+  rationalization tables, routing eval shape, persona rule; interview-me →
+  `clarify-requirements`; documentation-and-adrs → `write-adr`.
 - [superpowers](https://github.com/obra/superpowers) (MIT) — verification
   evidence, skill testing, Pi manifest and extension shape.
 - [mattpocock-skills](https://github.com/mattpocock/skills) (MIT) — invocation
-  split, glossary/scope, setup skill; `handoff` → `write-handoff`.
+  split, glossary/scope, setup skill; handoff → `write-handoff`.
 - [cloudflare-security-audit](https://github.com/cloudflare/security-audit-skill) (MIT) —
   zero-dependency `.cjs` validators, fail-closed gate, verifier independence,
   baseline, advise-before-spawn.
 - [anthropics-skills](https://github.com/anthropics/skills) (Apache-2.0 in
-  `skills/skill-creator`; no top-level LICENSE; `doc-coauthoring` has none) —
+  skills/skill-creator; no top-level LICENSE; doc-coauthoring has none) —
   two-field frontmatter and progressive disclosure.
 - [cue-skills](https://github.com/luvdtu/cue-skills) (MIT) — preview and last
   flow, verbatim preservation.

@@ -22,7 +22,7 @@
     ]
   },
   "scripts": {
-    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs tests/rename.test.cjs tests/studio-shared.test.cjs tests/studios-ui.test.cjs tests/studios-flow.test.cjs tests/studios-data.test.cjs tests/blueprint.test.cjs tests/compiler-integration.test.cjs tests/analytics.test.cjs tests/audit.test.cjs tests/regression.test.cjs tests/docs.test.cjs",
+    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs tests/rename.test.cjs tests/studio-shared.test.cjs tests/studios-ui.test.cjs tests/studios-flow.test.cjs tests/studios-data.test.cjs tests/blueprint.test.cjs tests/compiler-integration.test.cjs tests/analytics.test.cjs tests/audit.test.cjs tests/regression.test.cjs tests/docs.test.cjs tests/lint-terms.test.cjs",
     "validate": "node scripts/validate-skills.cjs",
     "lint-tone": "node scripts/lint-tone.cjs",
     "bump": "node scripts/bump-version.cjs",

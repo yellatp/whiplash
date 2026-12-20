@@ -1,13 +1,13 @@
 # Routing evals
 
-`forge-kit.json` holds should-trigger and should-not-trigger prompts for the
+`compile-directive.json` holds should-trigger and should-not-trigger prompts for the
 core skill. Shape follows the positive/negative trigger split from the
 agent-skills reference:
 
 - `skill_name`: skill under test.
-- `trigger.positive[]`: `{ prompt, top_k }`; each prompt should select the
+- `trigger.positive[]`: { prompt, top_k }; each prompt should select the
   skill within `top_k`.
-- `trigger.negative[]`: `{ prompt, owner }`; each prompt should pass through
+- `trigger.negative[]`: { prompt, owner }; each prompt should pass through
   (`direct-answer`), become a direct edit (`direct-edit`), honor `//raw`
   (`raw-bypass`), or stay in conversation.
 

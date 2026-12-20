@@ -3,9 +3,9 @@
 ## Install
 
 1. Copy the repository into your OpenCode skills directory, keeping the
-   `skills/` layout. Many setups use `.opencode/skills/compile-directive/`; confirm
+   `skills/` layout. Many setups use .opencode/skills/compile-directive/; confirm
    the directory your OpenCode version loads.
-2. Keep the full repository layout so `skills/compile-directive-preview` and the
+2. Keep the full repository layout so `skills/preview-directive` and the
    sibling wrappers resolve `../compile-directive/` references.
 3. Confirm Node 18+ and git are on PATH.
 

@@ -23,20 +23,20 @@ disable-model-invocation: true   # user-invoked skills only
 
 ## Sections (in order)
 
-1. `## Overview`: one paragraph, what the skill changes.
-2. `## When to use`: concrete triggers, including explicit commands; add a
-   `## When not to use` section for exclusions.
-3. `## Process`: numbered steps, each with a checkpoint or artifact.
-4. `## Hard rules`: at most 7 rules, each with a reason. Reserve `must` for
+1. ## Overview: one paragraph, what the skill changes.
+2. ## When to use: concrete triggers, including explicit commands; add a
+   ## When not to use section for exclusions.
+3. ## Process: numbered steps, each with a checkpoint or artifact.
+4. ## Hard rules: at most 7 rules, each with a reason. Reserve `must` for
    these rules.
-5. `## Rationalizations`: excuse and rebuttal table. Keep the full table in
+5. ## Rationalizations: excuse and rebuttal table. Keep the full table in
    `references/anti-rationalization.md` for the core skill.
-6. `## Red flags`: observable signs the process is being skipped.
-7. `## Verification`: script-enforced evidence first, then human checkpoints,
+6. ## Red flags: observable signs the process is being skipped.
+7. ## Verification: script-enforced evidence first, then human checkpoints,
    then judgment clearly labeled as human or LLM.
 
-Optional sections such as `## Commands` or `## References` belong between
-`When not to use` and `Process`, or after `Verification`.
+Optional sections such as ## Commands or ## References belong between
+When not to use and Process, or after Verification.
 
 ## Size and disclosure
 
@@ -45,7 +45,7 @@ Optional sections such as `## Commands` or `## References` belong between
 - Links are relative and resolve; `validate-skills.cjs` checks them.
 - Scripts live in `skills/compile-directive/scripts/` and run on Node 18+ with zero
   dependencies.
-- Invocation split: user-invoked commands (`forge-kit`, `-preview`, `-last`,
-  `-setup`) orchestrate; model-invoked role files and scripts hold reusable
+- Invocation split: user-invoked commands (`forge-kit`, -preview, -last,
+  -setup) orchestrate; model-invoked role files and scripts hold reusable
   discipline. A user-invoked skill never calls another user-invoked skill.
 - Depth cap is 2: roles never invoke roles; personas never invoke personas.

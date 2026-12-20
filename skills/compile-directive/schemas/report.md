@@ -33,11 +33,11 @@ report against git reality. `schema_version` is the first field.
 - `findings`: evidence-backed results. Investigators rank findings with
   `file:line`, logs or measurements.
 - `outstanding`: unfinished items and the decision the human needs next.
-- `regression` (optional): for bugfixes and write-tests-first work, record
-  `{"test_cmd": "...", "base_ref": "HEAD", "test_path": "tests/x.test.js"}`.
-  `verify.cjs` runs `test_cmd` on a temporary worktree at `base_ref` (with
-  `test_path` copied in) and requires a non-zero exit before the fix, then
-  requires exit 0 in the working tree after the fix.
+- `regression` (optional): for bugfixes and write-tests-first work, record an
+  object with test_cmd, base_ref and optional test_path. `verify.cjs` runs
+  `test_cmd` on a temporary worktree at `base_ref` (with `test_path` copied in)
+  and requires a non-zero exit before the fix, then requires exit 0 in the
+  working tree after the fix.
 - Secrets: reference environment variable names only. Literal credentials are
   rejected by the verifier credential scan.
 

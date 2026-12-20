@@ -34,7 +34,7 @@ another user-invoked skill.
    plus the direct answer or one-line edit and stop.
 3. **Context.** Run `node <forge-kit-dir>/scripts/gather-context.cjs "<request>"`
    and save stdout to `.forge-kit/context.json` (where `<forge-kit-dir>` is the
-   folder holding `forge-kit/SKILL.md`).
+   folder holding `compile-directive/SKILL.md`).
 4. **Role.** Pick `investigator`, `qa` or `builder` using the rules in
    `../compile-directive/SKILL.md`. Read `../compile-directive/roles/<role>.md`.
 5. **Compile.** Follow `../compile-directive/schemas/directive.md` and

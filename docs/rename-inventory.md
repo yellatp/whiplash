@@ -17,13 +17,13 @@ Generated during preflight. Lists every file outside ./references/ and .git/ tha
 | `.claude-plugin/marketplace.json` | edict-skill |
 | `.claude-plugin/plugin.json` | edict-skill |
 | `.codex-plugin/plugin.json` | edict-skill |
-| `.pi/extensions/edict-skill.ts` | edict, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
+| .pi/extensions/edict-skill.ts | edict, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
 | `agents/reviewer.md` | dictator |
 | `agents/verifier.md` | edict-skill |
-| `commands/edict-skill-last.md` | dictator, edict-skill, edict-skill-last |
-| `commands/edict-skill-preview.md` | edict-skill, edict-skill-preview |
-| `commands/edict-skill-setup.md` | edict-skill, edict-skill-setup |
-| `commands/edict-skill.md` | edict-skill |
+| commands/edict-skill-last.md | dictator, edict-skill, edict-skill-last |
+| commands/edict-skill-preview.md | edict-skill, edict-skill-preview |
+| commands/edict-skill-setup.md | edict-skill, edict-skill-setup |
+| commands/edict-skill.md | edict-skill |
 | `docs/DELEGATION.md` | dictator |
 | `docs/design.md` | dictator, edict, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
 | `docs/naming.md` | dictator, edict, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
@@ -34,25 +34,25 @@ Generated during preflight. Lists every file outside ./references/ and .git/ tha
 | `docs/adapters/opencode.md` | edict-skill, edict-skill-last, edict-skill-preview |
 | `docs/adapters/pi.md` | edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
 | `evals/run-eval.md` | dictator, edict-skill, edict-skill-preview |
-| `evals/routing/edict-skill.json` | edict-skill |
+| evals/routing/edict-skill.json | edict-skill |
 | `evals/routing/README.md` | edict-skill |
 | `hooks/README.md` | edict-skill |
 | `hooks/user-prompt-submit.cjs` | edict-skill |
 | `scripts/validate-skills.cjs` | edict-skill |
-| `skills/edict-skill/SKILL.md` | dictator, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
-| `skills/edict-skill/examples/07-perf-investigation.md` | dictator |
-| `skills/edict-skill/examples/10-multi-role-sequence.md` | dictator |
-| `skills/edict-skill/roles/investigator.md` | dictator |
-| `skills/edict-skill/schemas/directive.md` | dictator |
-| `skills/edict-skill/schemas/directive.schema.json` | edict-skill |
-| `skills/edict-skill/schemas/report.md` | dictator, edict-skill |
-| `skills/edict-skill/schemas/report.schema.json` | edict-skill |
+| skills/edict-skill/SKILL.md | dictator, edict-skill, edict-skill-last, edict-skill-preview, edict-skill-setup |
+| skills/edict-skill/examples/07-perf-investigation.md | dictator |
+| skills/edict-skill/examples/10-multi-role-sequence.md | dictator |
+| skills/edict-skill/roles/investigator.md | dictator |
+| skills/edict-skill/schemas/directive.md | dictator |
+| skills/edict-skill/schemas/directive.schema.json | edict-skill |
+| skills/edict-skill/schemas/report.md | dictator, edict-skill |
+| skills/edict-skill/schemas/report.schema.json | edict-skill |
 | `skills/edict-skill/scripts/advise.cjs` | dictator |
 | `skills/edict-skill/scripts/state.cjs` | dictator, edict, edict-skill |
 | `skills/edict-skill/scripts/verify.cjs` | dictator |
-| `skills/edict-skill-last/SKILL.md` | dictator, edict-skill, edict-skill-last, edict-skill-preview |
-| `skills/edict-skill-preview/SKILL.md` | dictator, edict-skill, edict-skill-preview |
-| `skills/edict-skill-setup/SKILL.md` | dictator, edict-skill, edict-skill-preview, edict-skill-setup |
+| skills/edict-skill-last/SKILL.md | dictator, edict-skill, edict-skill-last, edict-skill-preview |
+| skills/edict-skill-preview/SKILL.md | dictator, edict-skill, edict-skill-preview |
+| skills/edict-skill-setup/SKILL.md | dictator, edict-skill, edict-skill-preview, edict-skill-setup |
 | `tests/advise.test.cjs` | dictator, edict, edict-skill |
 | `tests/bump-version.test.cjs` | edict |
 | `tests/gather-context.test.cjs` | edict, edict-skill |

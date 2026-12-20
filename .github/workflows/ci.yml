@@ -23,6 +23,8 @@ jobs:
         run: node scripts/build-studio.cjs --check
       - name: Lint tone on repository
         run: node scripts/lint-tone.cjs
+      - name: Lint terms
+        run: node scripts/lint-terms.cjs
       - name: Tone fixture soft must fail
         run: |
           if node scripts/lint-tone.cjs evals/tone/soft.md > /dev/null 2>&1; then

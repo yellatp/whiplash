@@ -30,7 +30,7 @@ name `forge-kit/forge-kit` is unclaimed. Nothing was registered or published.
 ## Skill naming
 
 Skill folder names describe the outcome: verb-first, lowercase-hyphen, at most
-three words, no brand prefix and no `-skill` suffix. The brand appears in the
+three words, no brand prefix and no -skill suffix. The brand appears in the
 plugin manifests, README, command namespace and `brand.json`.
 
 | New folder | Invocation |

@@ -21,17 +21,16 @@ prompt, the build guide or the references left something open.
 ```
 
 Scripts are Node 18+ zero-dependency `.cjs` files across Windows, macOS and
-Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
+Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
 ## Brand and skill naming
 
-- `brand.json`: name `forge-kit`, tagline `Forged in real builds. Lean by
-  design.`, `specs_dir: .forge-kit/specs`, `state_dir: .forge-kit`.
+- `brand.json`: name `forge-kit`, tagline "Forged in real builds. Lean by design.", `specs_dir: .forge-kit/specs`, `state_dir: .forge-kit`.
 - Availability: npm and PyPI available; GitHub user `forge-kit` taken; repo
   `forge-kit/forge-kit` available. Nothing was registered or published.
 - Skill folders describe outcomes: `compile-directive`, `preview-directive`,
   `show-last-directive`, `setup-project`, plus the other skills. No brand
-  prefix and no `-skill` suffix.
+  prefix and no -skill suffix.
 - The brand appears in manifests, README, command namespace
   (`/forge-kit:<skill>` where the host supports namespacing) and `brand.json`.
 - `scripts/rename-brand.cjs` read `brand.json` and rewrote legacy tokens in
@@ -66,10 +65,10 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
   `studios/dist/`. Determinism: sorted inputs, no timestamps or absolute paths,
   injected JSON; `--check` fails on drift.
 - Shared core modules are UMD-style so `node:test` can require them and the
-  browser build can inline them into `window.FK`:
+  browser build can inline them into window.FK:
   - `validate.js`: bounded JSON Schema subset; fails closed on unsupported
     keywords.
-  - `state.js`: catalog-driven state, presets (`option.sets`), lock and shuffle.
+  - `state.js`: catalog-driven state, presets (option.sets), lock and shuffle.
   - `tokens.js`: palette, spacing, radius, elevation, motion tokens; WCAG 2.2
     relative luminance and contrast ratio; CSS custom property conversion and
     checking.
@@ -101,7 +100,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 - UI/flow/data schemas live under `studios/<studio>/schema/`; analytics and
   findings schemas live at `schemas/`. `gather-context.cjs` checks studio
   schema paths first, then `schemas/`.
-- Valid/invalid fixtures live in `evals/studio-specs/{ui,flow,data,analytics}/`.
+- Valid/invalid fixtures live in evals/studio-specs/{ui,flow,data,analytics}/.
 - `scripts/check-tokens.cjs` requires the spec tokens object and a CSS file;
   missing or mismatched custom properties fail with exit 1.
 - `scripts/check-blueprint.cjs` writes `blueprint-gaps.json` (default
@@ -117,7 +116,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 ## Compiler integration
 
 - `gather-context.cjs` always adds `specs: {ui, flow, data, analytics}`; each
-  entry is `null` or `{path, schema_version, sha256, summary, valid, errors?}`.
+  entry is `null` or {path, schema_version, sha256, summary, valid, errors?}.
   Path is relative to the repository root.
 - Directive schema uses `schema_version: 1` first. Optional
   `spec_refs` (called SPEC_REFS in prose) holds JSON Pointers in the form
@@ -167,7 +166,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 
 - `plan-tests` writes `.forge-kit/specs/test-plan.json` (read by the blueprint
   viewer's Tests column).
-- `verify.cjs` optional `report.regression = {test_cmd, base_ref, test_path?}`:
+- `verify.cjs` optional report.regression = {test_cmd, base_ref, test_path?}:
   creates a temporary git worktree at `base_ref`, copies `test_path` in, runs
   `test_cmd` and requires non-zero, removes the worktree, then runs `test_cmd`
   in the working tree and requires exit 0. `test-in-browser` stops without a
@@ -178,8 +177,8 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
 - `docs/skill-catalog.md` inventories every `SKILL.md` found in the 15
   reference repos (116 rows), scoring fit, size (<=200 lines), license and
   coverage, with build/skip reason per candidate. Three skipped-vs-built:
-  `interview-me` -> `clarify-requirements`, `documentation-and-adrs` ->
-  `write-adr`, `mattpocock-skills/productivity/handoff` -> `write-handoff`.
+  interview-me -> `clarify-requirements`, documentation-and-adrs ->
+  `write-adr`, mattpocock-skills/productivity/handoff -> `write-handoff`.
   Reference repos with no `skills/` folder (prompt-preflight, specdd,
   claude-prompts-mcp) are noted in the catalog.
 - `choose-skill` lists all 18 skills and routes without invoking another
@@ -220,7 +219,7 @@ Linux. Paths use `path.join`/`path.resolve`; no shipped script depends on bash.
   folder; gather-context checks both locations.
 - `spec_refs` is lowercase snake_case in directive JSON to match existing field
   names; the prompt calls it SPEC_REFS in prose. Docs use both forms.
-- State store remains a zero-dependency JSON file (`~/.forge-kit/state.json`)
+- State store remains a zero-dependency JSON file (~/.forge-kit/state.json)
   rather than SQLite, because Node 18 has no built-in SQLite and shipped scripts stay zero-dependency.
 - Conflict blocking and browser checks are workflow/agent rules; no script
   attempts semantic spec contradiction detection or bundled browser automation.

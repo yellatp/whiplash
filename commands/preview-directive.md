@@ -3,7 +3,7 @@ description: Compile an forge-kit directive and show the preview without executi
 argument-hint: <request>
 ---
 
-Read the preview-directive skill at `skills/compile-directive-preview/SKILL.md`,
+Read the preview-directive skill at `skills/preview-directive/SKILL.md`,
 then compile and show the directive for this request without executing it:
 
 $ARGUMENTS

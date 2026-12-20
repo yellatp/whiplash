@@ -1,8 +1,8 @@
 # Agent instructions
 
 Read `skills/compile-directive/SKILL.md` for the compile, preview, execute and verify
-procedure. User-invoked wrappers live in `skills/compile-directive-preview`,
-`skills/compile-directive-last` and `skills/compile-directive-setup`. Role files under
+procedure. User-invoked wrappers live in `skills/preview-directive`,
+`skills/show-last-directive` and `skills/setup-project`. Role files under
 `skills/compile-directive/roles/` are model-invoked discipline; roles never invoke
 roles and depth stays at 2.
 

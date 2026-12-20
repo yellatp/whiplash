@@ -13,7 +13,7 @@
    `../compile-directive/` relative links resolve, or install the plugin using
    `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
 
-2. Copy `commands/*.md` into `~/.claude/commands/` when your setup does not
+2. Copy `commands/*.md` into ~/.claude/commands/ when your setup does not
    load the plugin command directory.
 
 3. Confirm Node 18+ and git are on PATH.

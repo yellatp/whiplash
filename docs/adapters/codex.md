@@ -13,7 +13,7 @@
 Ask Codex to read `skills/compile-directive/SKILL.md` and follow the request, or use
 the command wrappers if your host loads `commands/`.
 
-- First run per repository: setup skill (`skills/compile-directive-setup/SKILL.md`).
+- First run per repository: setup skill (`skills/setup-project/SKILL.md`).
 - Compile and execute: core skill with `/forge-kit:compile-directive <request>`.
 - Show only: preview skill.
 - Reprint last: last skill.
@@ -21,5 +21,5 @@ the command wrappers if your host loads `commands/`.
 
 Codex manifests here follow the shape read from the agent-skills reference:
 `name`, `version`, `description`, `author`, `license`, `skills` and an
-`interface` block. Confirm host-specific fields against your Codex version;
+interface block. Confirm host-specific fields against your Codex version;
 unverified fields are recorded in `docs/design.md`.

@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # preview-directive
+Compile one directive and show it without executing.
 
 ## Overview
 
@@ -28,23 +29,23 @@ another user-invoked skill.
 
 ## Process
 
-1. **Raw bypass.** If the message starts with `//raw`, show the remainder
+1. TRIAGE the raw bypass. If the message starts with `//raw`, show the remainder
    verbatim and stop.
-2. **Triage.** For a question or single named edit, show "No directive needed"
+2. TRIAGE the request. For a question or single named edit, show "No directive needed"
    plus the direct answer or one-line edit and stop.
-3. **Context.** Run `node <forge-kit-dir>/scripts/gather-context.cjs "<request>"`
+3. GATHER context. Run `node <forge-kit-dir>/scripts/gather-context.cjs "<request>"`
    and save stdout to `.forge-kit/context.json` (where `<forge-kit-dir>` is the
    folder holding `compile-directive/SKILL.md`).
-4. **Role.** Pick `investigator`, `qa` or `builder` using the rules in
+4. PICK the role. Pick `investigator`, `qa` or `builder` using the rules in
    `../compile-directive/SKILL.md`. Read `../compile-directive/roles/<role>.md`.
-5. **Compile.** Follow `../compile-directive/schemas/directive.md` and
+5. COMPILE one directive. Follow `../compile-directive/schemas/directive.md` and
    `../compile-directive/schemas/directive.schema.json`. Use only the raw text and
-   context JSON. Emit `BLOCKED: MISSING <field>. <what to supply>.` when a
+   context JSON. Emit `BLOCKED: MISSING <field>. Supply <field> and re-run.` when a
    required field is ungrounded.
-6. **Lint.** Save `.forge-kit/directive.json` and run
+6. VALIDATE the directive. Save `.forge-kit/directive.json` and run
    `node <forge-kit-dir>/scripts/lint-directive.cjs --directive .forge-kit/directive.json --context .forge-kit/context.json --raw "<request>"`.
    Resolve failures before displaying anything. Checkpoint: exit 0.
-7. **Persist and show.** Copy the passing directive to
+7. SHOW the directive. Copy the passing directive to
    `.forge-kit/last-directive.json`. Render the preview Markdown from the schema,
    then append: `Preview only. No files changed. Run /forge-kit:compile-directive to execute.`
    Stop.

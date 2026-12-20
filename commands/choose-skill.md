@@ -1,5 +1,9 @@
 ---
 description: choose skill
+argument-hint: <request>
 ---
 
-Read the choose-skill skill at `skills/choose-skill/SKILL.md` and follow it for this request.
+READ `skills/choose-skill/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

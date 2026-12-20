@@ -1,5 +1,9 @@
 ---
 description: design ui studio
+argument-hint: <request>
 ---
 
-Read the design-ui-studio skill at `skills/design-ui-studio/SKILL.md` and follow it for this request.
+READ `skills/design-ui-studio/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

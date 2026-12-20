@@ -4,6 +4,7 @@ description: Guide red, green, refactor work: write a failing regression test fi
 ---
 
 # write-tests-first
+Write the failing test first, fix the cause, then refactor and verify.
 
 ## Overview
 
@@ -22,27 +23,27 @@ passes before the fix proves nothing.
 - Pure diagnosis with no change: use `diagnose-bug` or investigator.
 - UI behavior that only a browser tool can exercise: use `test-in-browser`
   together with this skill.
-- No runnable test command exists: report `BLOCKED: MISSING test command` first.
+- No runnable test command exists: report `BLOCKED: MISSING test command. Supply test command and re-run.` first.
 
 ## Process
 
-1. **Red.** Write the smallest test for the reported behavior in the named test
+1. WRITE the failing test. Write the smallest test for the reported behavior in the named test
    path. Run it before editing source. Exit criterion: test fails for the
    expected reason, recorded with the command and exit code.
-2. **Confirm baseline.** Note `base_ref` (normally `HEAD`, the commit before
+2. RECORD base_ref. Note `base_ref` (normally `HEAD`, the commit before
    the fix) for `verify.cjs`. The test file may be uncommitted; report it in
    `regression.test_path`.
-3. **Green.** Make the smallest source change that passes the test. Exit
+3. FIX with the smallest change. Make the smallest source change that passes the test. Exit
    criterion: the new test and the full relevant suite exit 0.
-4. **Refactor.** Clean names and duplication inside SCOPE. Exit criterion:
+4. REFACTOR inside scope. Clean names and duplication inside SCOPE. Exit criterion:
    suite stays green and no public API changes without a directive note.
-5. **Report evidence.** Add to `.forge-kit/report.json`:
+5. ADD regression fields to the report. Add to `.forge-kit/report.json`:
 
    ```json
    "regression": {"test_cmd": "node tests/value.test.cjs", "base_ref": "HEAD", "test_path": "tests/value.test.cjs"}
    ```
 
-6. **Verify.** Run `node skills/compile-directive/scripts/verify.cjs --root .`.
+6. VERIFY the result. Run `node skills/compile-directive/scripts/verify.cjs --root .`.
    Exit 0 means the test failed at `base_ref` and passes now. On failure, fix
    the test or the fix; do not drop the regression evidence.
 

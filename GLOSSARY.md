@@ -124,7 +124,7 @@
 | forge-kit/forge-kit | The repository name. | docs/design.md |
 | .forge-kit/ | The local artifact directory ignored by git. | agents/reviewer.md |
 | .forge-kit/specs/ | The directory holding user-authored JSON specs. | docs/design.md |
-| .forge-kit/last-directive.json | The saved copy of the most recent passing directive. | commands/show-last-directive.md |
+| .forge-kit/last-directive.json |  | skills/show-last-directive/SKILL.md |
 | .forge-kit/report.json | The executor report file verified by verify.cjs. | agents/reviewer.md |
 | .forge-kit/directive.json | The current compiled directive file. | agents/reviewer.md |
 | .forge-kit/baseline.json | The verification baseline file with changed file hashes. | README.md |
@@ -175,7 +175,6 @@
 | Features x screens | The flow studio tab crossing features against screens. | skills/design-flow-studio/SKILL.md |
 | Reply "go" to execute, or edit/reject. | The literal preview closing line that asks for approval. | skills/compile-directive/schemas/directive.md |
 | Preview only. No files changed. Run /forge-kit:compile-directive to execute. | The literal preview-only closing line. | skills/preview-directive/SKILL.md |
-| No saved directive found. Run /forge-kit:compile-directive on the request first. | The literal message when no saved directive exists. | skills/show-last-directive/SKILL.md |
 | skill_name | Routing case field naming the skill under test. | evals/routing/audit-project.json |
 | trigger | Routing case object holding positive and negative cases. | docs/design.md |
 | positive | Routing case list of prompts that should select the skill. | docs/reference-notes.md |
@@ -259,6 +258,10 @@
 | REVIEW | Read the named artifact for problems. |
 | TEST | Run or write the named test check. |
 
+| MINIMIZE | Reduce a reproduction to the smallest failing input. |
+| HYPOTHESIZE | List candidate causes with confirming evidence. |
+| INSTRUMENT | Probe or log to confirm or refute a hypothesis. |
+| GUARD | Add a regression test that fails before the fix. |
 ## Banned terms
 
 | Term | Reason |
@@ -269,3 +272,4 @@
 | roadmap, coming soon, planned, future work, not implemented | The project states what it does and what it refuses. It makes no promises |
 | v0.1, v0.2, v0.x, version 0. | Release labels do not appear in prose |
 | v1 reader, schema version 2 | Compatibility prose removed. Every schema carries schema_version: 1 |
+

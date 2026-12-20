@@ -4,6 +4,7 @@ description: Run a phased bug investigation: reproduce, minimize, hypothesize, i
 ---
 
 # diagnose-bug
+Reproduce the bug before editing, then guard the fix with a regression test.
 
 ## Overview
 
@@ -27,20 +28,20 @@ until the fix phase.
 
 ## Process
 
-1. **Reproduce.** Run the smallest command or test that shows the failure and
+1. REPRODUCE the failure. Run the smallest command or test that shows the failure and
    record the exact output. Exit criterion: a failing command with an exit code
    or a failing test recorded in the report.
-2. **Minimize.** Remove inputs, config and steps until the reproduction is
+2. MINIMIZE the reproduction. Remove inputs, config and steps until the reproduction is
    minimal. Exit criterion: every remaining step is needed to fail.
-3. **Hypothesize.** List candidate causes ranked by likelihood, each with the
+3. HYPOTHESIZE candidate causes. List candidate causes ranked by likelihood, each with the
    evidence that would confirm or refute it. Exit criterion: one testable
    hypothesis per line.
-4. **Instrument.** Add temporary logging or run probes to confirm or refute
+4. INSTRUMENT to confirm or refute. Add temporary logging or run probes to confirm or refute
    each hypothesis. Remove temporary instrumentation before the fix. Exit
    criterion: one confirmed cause with `file:line` evidence.
-5. **Fix.** Change the smallest source area that addresses the confirmed cause.
+5. FIX the confirmed cause. Change the smallest source area that addresses the confirmed cause.
    Exit criterion: reproduction no longer fails and the relevant suite passes.
-6. **Guard.** Add a regression test and record
+6. GUARD with a regression test. Add a regression test and record
    `regression: {"test_cmd": "...", "base_ref": "HEAD", "test_path": "..."}`
    in the report. Run `verify.cjs`. Exit criterion: exit 0; the guard test fails
    at `base_ref` and passes now.

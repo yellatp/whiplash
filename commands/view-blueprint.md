@@ -1,5 +1,9 @@
 ---
 description: view blueprint
+argument-hint: <request>
 ---
 
-Read the view-blueprint skill at `skills/view-blueprint/SKILL.md` and follow it for this request.
+READ `skills/view-blueprint/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

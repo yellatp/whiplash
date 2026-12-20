@@ -1,5 +1,9 @@
 ---
 description: embed analytics
+argument-hint: <request>
 ---
 
-Read the embed-analytics skill at `skills/embed-analytics/SKILL.md` and follow it for this request.
+READ `skills/embed-analytics/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

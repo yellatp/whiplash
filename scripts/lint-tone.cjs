@@ -44,6 +44,35 @@ const INSULT_PATTERNS = [
 
 const MUST_RE = /\bmust(?:\s+not)?\b/gi;
 const MAX_MUST = 7;
+const MAX_HARD_RULES = 7;
+
+const REFUSAL_FORMATS = [
+  /^BLOCKED: MISSING .+\. Supply .+ and re-run\.$/,
+  /^BLOCKED: CONFLICT .+ vs .+\. Confirm which governs\.$/,
+  /^BLOCKED: OUT OF SCOPE .+\. Propose a scope amendment or drop the change\.$/,
+  /^BLOCKED: PENDING SCOPE AMENDMENT .+\. Approve or reject it\.$/,
+  /^REJECTED: illegal transition .+ -> .+\.$/,
+  /^BLOCKED: SCOPE\.md changed without a recorded approval\.$/,
+];
+
+function loadGlossaryVerbs(root) {
+  const file = path.join(root, 'GLOSSARY.md');
+  const verbs = new Set();
+  if (!fs.existsSync(file)) return verbs;
+  const lines = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
+  let inVerbs = false;
+  for (const line of lines) {
+    if (/^##\s+Command verbs\s*$/.test(line)) {
+      inVerbs = true;
+      continue;
+    }
+    if (inVerbs && /^##\s+/.test(line)) break;
+    if (!inVerbs) continue;
+    const match = /^\|\s*([A-Z][A-Z0-9]*)\s*\|/.exec(line.trim());
+    if (match) verbs.add(match[1]);
+  }
+  return verbs;
+}
 
 function lineNumberAt(text, index) {
   return text.slice(0, index).split(/\r?\n/).length;
@@ -93,8 +122,9 @@ function collectTargets(args, root) {
   return targets.sort();
 }
 
-function lintText(text) {
+function lintText(text, verbs) {
   const violations = [];
+  const verbSet = verbs instanceof Set ? verbs : new Set(verbs || []);
   const lines = text.split(/\r?\n/);
   for (const [kind, pattern] of [...HEDGES, ...INSULT_PATTERNS]) {
     const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
@@ -124,6 +154,56 @@ function lintText(text) {
       snippet: (lines[line - 1] || '').trim().slice(0, 160),
     });
   }
+  const processStart = lines.findIndex((line) => /^##\s+Process\b/.test(line));
+  if (processStart >= 0) {
+    for (let i = processStart + 1; i < lines.length; i += 1) {
+      if (/^##\s+/.test(lines[i])) break;
+      const match = /^\s*\d+\.\s+(.+)$/.exec(lines[i]);
+      if (!match) continue;
+      const first = match[1].trim().split(/\s+/)[0].replace(/[.,;:].*$/, '');
+      if (!/^[A-Z][A-Z0-9]*$/.test(first) || (verbSet.size > 0 && !verbSet.has(first))) {
+        violations.push({
+          kind: 'process-verb',
+          rule: 'process step must start with a capitalized glossary command verb',
+          line: i + 1,
+          match: first,
+          snippet: lines[i].trim().slice(0, 160),
+        });
+      }
+    }
+  }
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!/^##\s+(?:Hard rules|Rules)\s*$/i.test(lines[i])) continue;
+    let count = 0;
+    for (let j = i + 1; j < lines.length; j += 1) {
+      if (/^##\s+/.test(lines[j])) break;
+      if (/^-\s+/.test(lines[j])) count += 1;
+    }
+    if (count > MAX_HARD_RULES) {
+      violations.push({
+        kind: 'too-many-hard-rules',
+        rule: 'max ' + MAX_HARD_RULES + ' hard rules per file',
+        line: i + 1,
+        match: count + ' hard rules',
+        snippet: lines[i].trim(),
+      });
+    }
+  }
+  const refusalRegex = /(?:BLOCKED|REJECTED): [^\n`]*/g;
+  let refusal;
+  while ((refusal = refusalRegex.exec(text)) !== null) {
+    const value = refusal[0].trim();
+    if (!REFUSAL_FORMATS.some((format) => format.test(value))) {
+      const line = lineNumberAt(text, refusal.index);
+      violations.push({
+        kind: 'refusal-format',
+        rule: 'refusal must match one of the documented formats',
+        line,
+        match: value.slice(0, 120),
+        snippet: (lines[line - 1] || '').trim().slice(0, 160),
+      });
+    }
+  }
   const mustMatches = text.match(MUST_RE) || [];
   if (mustMatches.length > MAX_MUST) {
     violations.push({
@@ -137,11 +217,11 @@ function lintText(text) {
   return { violations, mustCount: mustMatches.length };
 }
 
-function lintFiles(files) {
+function lintFiles(files, verbs) {
   const results = [];
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
-    const { violations, mustCount } = lintText(text);
+    const { violations, mustCount } = lintText(text, verbs);
     results.push({ file, violations, mustCount });
   }
   return results;
@@ -165,7 +245,7 @@ function main() {
     process.stderr.write('no markdown files found\n');
     return 2;
   }
-  const results = lintFiles(files);
+  const results = lintFiles(files, loadGlossaryVerbs(root));
   let failures = 0;
   for (const result of results) {
     const rel = path.relative(root, result.file) || result.file;
@@ -193,4 +273,4 @@ if (require.main === module) {
   process.exitCode = main();
 }
 
-module.exports = { lintText, lintFiles, MAX_MUST };
+module.exports = { lintText, lintFiles, loadGlossaryVerbs, MAX_MUST, MAX_HARD_RULES };

@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # view-blueprint
+Show the offline blueprint overview and report spec gaps.
 
 ## Overview
 
@@ -27,10 +28,10 @@ deterministic gap report. Gaps are reported for the human, never auto-fixed.
 
 ## Process
 
-1. **Locate specs.** Use `.forge-kit/specs/` or the directory the user names.
+1. READ the saved specs. Use `.forge-kit/specs/` or the directory the user names.
    Any subset of `ui-spec.json`, `flow-spec.json`, `data-spec.json`,
    `analytics-spec.json` and optional `test-plan.json` is valid.
-2. **Check gaps.** Run:
+2. RUN check-blueprint.cjs. Run:
 
    ```text
    node scripts/check-blueprint.cjs --specs .forge-kit/specs
@@ -38,7 +39,7 @@ deterministic gap report. Gaps are reported for the human, never auto-fixed.
 
    It writes `.forge-kit/blueprint-gaps.json`. Checkpoint: report file exists
    and lists gaps or an empty list.
-3. **Render overview.** Run:
+3. SHOW the overview. Run:
 
    ```text
    node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html
@@ -46,10 +47,10 @@ deterministic gap report. Gaps are reported for the human, never auto-fixed.
 
    Open the HTML file for the user. It shows the feature-by-layer matrix with
    columns UI, Flow, Data, Analytics and Tests.
-4. **Report.** List each gap by rule: feature needing an entity, entity no
+4. REPORT results with sources. List each gap by rule: feature needing an entity, entity no
    screen uses, dead-end screen, missing error or empty state, analytics event
    referencing an unknown screen or entity, unsupported schema version.
-5. **Stop.** Propose fixes for the user to approve in the relevant studio.
+5. STOP. Propose fixes for the user to approve in the relevant studio.
    Change no spec file.
 
 ## Hard rules

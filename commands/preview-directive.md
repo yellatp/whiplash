@@ -1,9 +1,9 @@
 ---
-description: Compile an forge-kit directive and show the preview without executing
+description: preview directive
 argument-hint: <request>
 ---
 
-Read the preview-directive skill at `skills/preview-directive/SKILL.md`,
-then compile and show the directive for this request without executing it:
+READ `skills/preview-directive/SKILL.md`.
+EXECUTE the skill for this request:
 
 $ARGUMENTS

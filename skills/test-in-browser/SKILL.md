@@ -4,6 +4,7 @@ description: Drive an application UI through whatever browser tool the harness p
 ---
 
 # test-in-browser
+Test the UI through the harness browser tool when one exists.
 
 ## Overview
 
@@ -26,25 +27,25 @@ tool exists, say so and stop.
 
 ## Process
 
-1. **Check the tool.** Confirm a browser automation tool is available in this
-   harness. If not, print `BLOCKED: no browser tool. UI is not browser-tested.`
-   and stop.
-2. **Prepare the app.** Use the command the project already documents to start
+1. CHECK for a browser tool. Confirm a browser automation tool is available in this
+   harness. If not, print `BLOCKED: MISSING browser tool. Supply a browser tool and re-run.`
+   and stop. Report the UI as not browser-tested.
+2. RUN the documented app start command. Use the command the project already documents to start
    the app, or load the offline HTML file directly. Do not install packages or
    call external services.
-3. **Exercise states.** For each changed state, check normal, loading, empty,
+3. TEST each state. For each changed state, check normal, loading, empty,
    error and no-permission views that the flow spec names. Exit criterion:
    each state is observed or marked unreachable with a reason.
-4. **Check viewports.** Test the widths recorded in the directive or UI spec
+4. TEST each viewport width. Test the widths recorded in the directive or UI spec
    assumptions, for example 360px, 390px and 768px. Exit criterion: layout and
    controls stay usable at each width.
-5. **Check keyboard and focus.** Tab through controls, confirm visible focus
+5. TEST keyboard and focus. Tab through controls, confirm visible focus
    and that every action is keyboard operable. Exit criterion: no focus trap
    and no mouse-only control.
-6. **Collect evidence.** Record screenshots when the tool supports them, plus
+6. RECORD evidence. Record screenshots when the tool supports them, plus
    console errors, failed requests and the exact steps. Label each result as
    browser-tool evidence, not script verification.
-7. **Report.** State which views were browser-tested and which were not. Do not
+7. REPORT results with sources. State which views were browser-tested and which were not. Do not
    claim browser testing that did not run.
 
 ## Hard rules

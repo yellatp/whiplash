@@ -1,5 +1,9 @@
 ---
 description: design flow studio
+argument-hint: <request>
 ---
 
-Read the design-flow-studio skill at `skills/design-flow-studio/SKILL.md` and follow it for this request.
+READ `skills/design-flow-studio/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

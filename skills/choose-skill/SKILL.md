@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # choose-skill
+Route the user situation to one skill and state why.
 
 ## Overview
 
@@ -27,15 +28,15 @@ another user-invoked skill.
 
 ## Process
 
-1. **Classify the situation.** Decide whether it is design, compile, audit,
+1. TRIAGE the situation. Decide whether it is design, compile, audit,
    testing, analytics, docs or housekeeping.
-2. **Pick one skill.** Choose the smallest skill whose outcome matches. Use the
+2. PICK one skill. Choose the smallest skill whose outcome matches. Use the
    table below. If the request needs two stages, name the first stage only and
    say what follows.
-3. **State why.** One sentence: what the skill produces and why the
+3. SHOW the reason. One sentence: what the skill produces and why the
    alternatives do not fit.
-4. **Show the invocation.** Name the command or skill. Do not run it.
-5. **Stop.** The user invokes the skill.
+4. SHOW the invocation. Name the command or skill. Do not run it.
+5. STOP. The user invokes the skill.
 
 ## Skill outcomes
 

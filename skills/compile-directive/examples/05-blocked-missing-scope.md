@@ -25,7 +25,7 @@ fix the login bug
 ## Compiled output
 
 ```text
-BLOCKED: MISSING scope_in. Supply the file or module that handles login.
+BLOCKED: MISSING scope_in. Supply scope_in and re-run.
 ```
 
 ## Why

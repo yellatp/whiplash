@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # design-flow-studio
+Open the offline flow studio, guide the user and save `flow-spec.json`.
 
 ## Overview
 
@@ -27,22 +28,22 @@ Open the offline flow studio, work through four views driven by one state
 
 ## Process
 
-1. **Open the studio.** Point the user at `studios/dist/flow-studio.html`; it
+1. OPEN the studio. Point the user at `studios/dist/flow-studio.html`; it
    is one offline HTML file. If missing, run
    `node scripts/build-studio.cjs --studio flow`.
-2. **Flow view.** Add screens, transitions with trigger and condition labels,
+2. MAP screens and transitions. Add screens, transitions with trigger and condition labels,
    and keep start, end, error and empty states visible. Checkpoint: every
    screen appears as a node and every transition has a label.
-3. **Screens view.** Pick a screen and add or remove rough wireframe blocks
+3. SELECT a screen. Pick a screen and add or remove rough wireframe blocks
    from the block palette: header, nav, hero, list, form, table, chart, card
    grid, modal, empty state. No styling belongs here.
-4. **Feature map view.** Assign priority (`must`, `should`, `could`,
+4. MAP features and priorities. Assign priority (`must`, `should`, `could`,
    `not now`), phase and carrying screens. Use the `Features x screens` tab
    to check coverage.
-5. **Roles view.** List personas or roles and the screens each can reach.
-6. **Export.** Save as `.forge-kit/specs/flow-spec.json`. The export panel
+5. LIST roles and reach. List personas or roles and the screens each can reach.
+6. EXPORT the spec. Save as `.forge-kit/specs/flow-spec.json`. The export panel
    validates against `flow-spec.schema.json`; fix errors before handoff.
-7. **Hand off.** Report the spec path, screen count, feature priorities and
+7. ROUTE to the next skill or command. Report the spec path, screen count, feature priorities and
    the next step: compile a builder directive citing the flow spec.
 
 ## Hard rules

@@ -1,5 +1,9 @@
 ---
 description: clarify requirements
+argument-hint: <request>
 ---
 
-Read the clarify-requirements skill at `skills/clarify-requirements/SKILL.md` and follow it for this request.
+READ `skills/clarify-requirements/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

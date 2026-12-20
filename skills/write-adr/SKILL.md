@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # write-adr
+Record one architecture decision as a short ADR.
 
 ## Overview
 
@@ -28,21 +29,21 @@ and reversible only by a newer ADR.
 
 ## Process
 
-1. **Check existing ADRs.** Look in `docs/adr/` or `docs/decisions/`. Reuse the
+1. READ existing decision records. Look in `docs/adr/` or `docs/decisions/`. Reuse the
    existing template, numbering and filename style. If none exists, create
    `docs/adr/NNNN-<slug>.md` with `NNNN` one above the latest.
-2. **Title and status.** Write the decision in the title. Set status `proposed`
+2. WRITE the title and status. Write the decision in the title. Set status `proposed`
    or `accepted` to match the user's state.
-3. **Context.** State the forces: requirements, specs cited with paths, and the
+3. GATHER context. State the forces: requirements, specs cited with paths, and the
    constraint that makes this decision necessary. Cite spec fields rather than
    pasting them.
-4. **Options.** List two or three real options with one strength and one cost
+4. LIST options. List two or three real options with one strength and one cost
    each. Include the rejected options so the next reader knows they were seen.
-5. **Decision.** State the chosen option in one short paragraph, plus the rule
+5. WRITE the decision. State the chosen option in one short paragraph, plus the rule
    for using it and the trigger for revisiting it.
-6. **Consequences.** List what becomes easier, what becomes harder and what
+6. LIST consequences. List what becomes easier, what becomes harder and what
    must be true for the decision to hold.
-7. **Link.** Add a link from the relevant spec, README or handoff when one
+7. ADD links. Add a link from the relevant spec, README or handoff when one
    exists. Record the ADR path in the final report.
 
 ## Hard rules

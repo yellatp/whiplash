@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # show-last-directive
+Show the most recent saved directive as a preview.
 
 ## Overview
 
@@ -23,14 +24,14 @@ read-only and never executes work.
 
 ## Process
 
-1. **Read.** Load `.forge-kit/last-directive.json` from the repository root.
-2. **Missing file.** If the file is absent, print:
-   `No saved directive found. Run /forge-kit:compile-directive on the request first.` Stop.
-3. **Validate.** Confirm JSON parses and `schema_version` is 1. On failure, print
-   `BLOCKED: .forge-kit/last-directive.json is invalid. Re-run /forge-kit:compile-directive to regenerate it.`
-4. **Render.** Format with the Preview rendering section of
+1. READ the saved directive. Load `.forge-kit/last-directive.json` from the repository root.
+2. REPORT the missing file. If the file is absent, print:
+   `BLOCKED: MISSING saved directive. Supply a directive via /forge-kit:compile-directive and re-run.` Stop.
+3. VALIDATE the export. Confirm JSON parses and `schema_version` is 1. On failure, print
+   `BLOCKED: MISSING valid .forge-kit/last-directive.json. Supply valid .forge-kit/last-directive.json and re-run.`
+4. SHOW the rendered directive. Format with the Preview rendering section of
    `../compile-directive/schemas/directive.md`. Print the Markdown verbatim.
-5. **Stop.** Change no files and run no acceptance commands.
+5. STOP. Change no files and run no acceptance commands.
 
 ## Hard rules
 

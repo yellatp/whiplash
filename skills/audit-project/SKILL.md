@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # audit-project
+Run a read-only audit and validate findings with `gate.cjs`.
 
 ## Overview
 
@@ -30,25 +31,25 @@ guidance: it explains what to check and writes no audit files.
 
 ## Process
 
-1. **Choose the mode.** Match the request to `security`, `accessibility`,
+1. PICK the audit mode. Match the request to `security`, `accessibility`,
    `performance`, `dependencies-and-build` or `code-quality`. When the request
    is general, use `guidance` and write no audit files.
-2. **Advise first.** For multi-agent audits, run
+2. CONFIRM the plan with advise.cjs first. For multi-agent audits, run
    `node skills/compile-directive/scripts/advise.cjs --directive <directive>`
    and get user approval for plan, agent count and questions. Estimates read
    `not measured` until measured data exists.
-3. **Read only.** Do not execute target code. Inspect source, configuration,
+3. READ only. Do not execute target code. Inspect source, configuration,
    lockfiles and existing reports.
-4. **Dependencies offline.** List locked versions from lockfiles, then give the
+4. LIST locked dependency versions offline. List locked versions from lockfiles, then give the
    exact ecosystem command for the user to run, for example `npm audit` or
    `pip-audit`. Do not query a network service.
-5. **Label findings.** Treat every finding as a lead, not proof. Record id,
+5. RECORD findings as leads. Treat every finding as a lead, not proof. Record id,
    severity, location, evidence, impact, fix, verdict and source (`script`,
    `agent` or `human`).
-6. **Independent verification.** The agent that verifies a finding is never the
+6. VERIFY with an agent that did not find the issue. The agent that verifies a finding is never the
    agent that found it. If the harness cannot spawn a second agent, say so and
    leave verdict `unverified`.
-7. **Validate with the gate.** Write findings to a JSON file and run:
+7. VALIDATE findings with gate.cjs. Write findings to a JSON file and run:
 
    ```text
    node scripts/gate.cjs --findings <findings.json> --root . --baseline .forge-kit/audit-baseline.json
@@ -56,10 +57,10 @@ guidance: it explains what to check and writes no audit files.
 
    The gate fails closed on a missing, malformed or schema-invalid file.
    Checkpoint: exit 0.
-8. **Baseline.** The gate records SHA-256 ids for referenced and audited files
+8. RECORD the audit baseline. The gate records SHA-256 ids for referenced and audited files
    in `.forge-kit/audit-baseline.json` and reports unchanged files so later
    audits skip them.
-9. **Report.** Separate confirmed, unverified and refuted leads; state which
+9. REPORT results with sources. Separate confirmed, unverified and refuted leads; state which
    checks were run by script, agent or human.
 
 ## Hard rules

@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # design-ui-studio
+Open the offline UI studio, guide the user and save `ui-spec.json`.
 
 ## Overview
 
@@ -30,20 +31,20 @@ builder role turns them into code.
 
 ## Process
 
-1. **Open the studio.** Point the user at `studios/dist/ui-studio.html`; it is
+1. OPEN the studio. Point the user at `studios/dist/ui-studio.html`; it is
    one offline HTML file with no network requests. If the file is missing, run
    `node scripts/build-studio.cjs --studio ui`.
-2. **Set direction.** Start from an art-direction preset or shuffle unlocked
+2. SELECT the direction. Start from an art-direction preset or shuffle unlocked
    fields. Lock fields to hold them. Use compare to view two directions side
    by side and the vocabulary panel for plain-language definitions.
-3. **Check coverage.** Walk the dimensions: art direction, layout type, layout
+3. CHECK the dimensions. Walk the dimensions: art direction, layout type, layout
    system, composition, color (harmony, semantic roles, light/dark/both, WCAG
    2.2 AA/AAA contrast), typography, borders and shape, elevation, texture,
    iconography and imagery, motion, components.
-4. **Export.** Use Copy JSON or Download JSON. Save the file as
+4. EXPORT the spec. Use Copy JSON or Download JSON. Save the file as
    `.forge-kit/specs/ui-spec.json`. Save `tokens.css` when the user wants a
    stylesheet from the same tokens.
-5. **Validate.** The export panel must read "Valid against the ui spec schema".
+5. VALIDATE the export. The export panel must read "Valid against the ui spec schema".
    When CSS exists, run:
 
    ```text
@@ -51,7 +52,7 @@ builder role turns them into code.
    ```
 
    Checkpoint: exit 0.
-6. **Hand off.** Report the spec path, chosen art direction, contrast result
+6. ROUTE to the next skill or command. Report the spec path, chosen art direction, contrast result
    and next step: compile a builder directive that cites the spec fields.
 
 ## Hard rules

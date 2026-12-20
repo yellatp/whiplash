@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # design-data-studio
+Open the offline data studio, guide the user and save `data-spec.json`.
 
 ## Overview
 
@@ -29,26 +30,26 @@ produces specs only.
 
 ## Process
 
-1. **Open the studio.** Point the user at `studios/dist/data-studio.html`; it
+1. OPEN the studio. Point the user at `studios/dist/data-studio.html`; it
    is one offline HTML file. If missing, run
    `node scripts/build-studio.cjs --studio data`.
-2. **Storage choice.** Compare tiles by strengths, costs and example engines.
+2. SELECT the storage choice. Compare tiles by strengths, costs and example engines.
    The recommendation panel names the catalog rule, states the rationale and
    labels the result heuristic. The user makes the final choice.
-3. **Entities.** Edit entities and fields with type, required, unique and PII
+3. EDIT entities and fields. Edit entities and fields with type, required, unique and PII
    flags. Keep primary keys required and unique.
-4. **ER diagram.** Check the generated SVG shows every entity and relation.
-5. **Relations.** Set one-to-one, one-to-many or many-to-many and the owning
+4. CHECK the ER diagram. Check the generated SVG shows every entity and relation.
+5. UPDATE relations. Set one-to-one, one-to-many or many-to-many and the owning
    side for each relation.
-6. **Access patterns.** List reads and writes with relative frequency; these
+6. LIST access patterns. List reads and writes with relative frequency; these
    drive storage fit through the catalog rules.
-7. **API surface.** Pick REST, GraphQL, RPC or events and review the derived
+7. PICK the API style. Pick REST, GraphQL, RPC or events and review the derived
    endpoint list, labeled heuristic.
-8. **Non-functional.** Set consistency, scale, retention, backup,
+8. UPDATE non-functional needs. Set consistency, scale, retention, backup,
    multi-tenancy, auth model, caching, file storage and migration approach.
-9. **Export.** Save as `.forge-kit/specs/data-spec.json`. The export panel
+9. EXPORT the spec. Save as `.forge-kit/specs/data-spec.json`. The export panel
    validates against `data-spec.schema.json`; fix errors before handoff.
-10. **Hand off.** Report the spec path, chosen storage, rule id, heuristic
+10. ROUTE to the next skill or command. Report the spec path, chosen storage, rule id, heuristic
     label and next step: compile a builder directive citing the data spec.
 
 ## Hard rules

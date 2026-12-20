@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # write-handoff
+Write a short handoff note for the next session or engineer.
 
 ## Overview
 
@@ -26,20 +27,20 @@ directives, reports, specs and ADRs instead of copying them.
 
 ## Process
 
-1. **Gather state.** Read `git status`, the latest directive and report under
+1. READ current state. Read `git status`, the latest directive and report under
    `.forge-kit/`, open mission rows from `state.cjs resume`, and the gap report
    from `check-blueprint.cjs` when specs exist.
-2. **Summarize in five blocks.**
+2. WRITE five blocks.
    - Goal: one sentence from the directive objective, with the directive id.
    - State: what is done, the last verified result and verify exit code.
    - Decisions: paths to ADRs and specs that govern the work.
    - Open questions: each with the decision the human must make.
    - Next command: one exact command to run next.
-3. **Label sources.** Mark each line as script result, agent report or human
+3. RECORD sources. Mark each line as script result, agent report or human
    note. Do not present an unverified finding as confirmed.
-4. **Keep it short.** Target under 40 lines. Link to files with paths instead of
+4. EDIT to under 40 lines. Target under 40 lines. Link to files with paths instead of
    pasting long content.
-5. **Write and report.** Save `.forge-kit/handoff.md`, show it to the user and
+5. SAVE and SHOW the handoff. Save `.forge-kit/handoff.md`, show it to the user and
    name the file path. Change no other file.
 
 ## Hard rules

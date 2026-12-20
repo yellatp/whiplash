@@ -1,5 +1,9 @@
 ---
 description: write handoff
+argument-hint: <request>
 ---
 
-Read the write-handoff skill at `skills/write-handoff/SKILL.md` and follow it for this request.
+READ `skills/write-handoff/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

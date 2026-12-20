@@ -1,5 +1,9 @@
 ---
 description: design data studio
+argument-hint: <request>
 ---
 
-Read the design-data-studio skill at `skills/design-data-studio/SKILL.md` and follow it for this request.
+READ `skills/design-data-studio/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

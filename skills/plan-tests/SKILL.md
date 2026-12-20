@@ -4,6 +4,7 @@ description: Turn acceptance criteria and saved specs into a test plan with beha
 ---
 
 # plan-tests
+Write `test-plan.json` from acceptance criteria and specs.
 
 ## Overview
 
@@ -25,18 +26,18 @@ covers.
 
 ## Process
 
-1. **Collect criteria.** List every binary acceptance condition and every
+1. GATHER criteria and spec fields. List every binary acceptance condition and every
    relevant spec field from `.forge-kit/specs/` and the directive's
    `spec_refs`.
-2. **Name behaviors.** Write one testable behavior per item in plain words.
+2. WRITE testable behaviors. Write one testable behavior per item in plain words.
    Include error, empty, loading and permission states from the flow spec.
-3. **Choose a level.** Pick `unit`, `integration` or `end-to-end` for each
+3. PICK a test level. Pick `unit`, `integration` or `end-to-end` for each
    behavior and state why: unit for pure logic, integration for module or
    storage boundaries, end-to-end for user journeys across screens.
-4. **Map coverage.** For each item list `covers` values: feature ids, spec
+4. MAP coverage. For each item list `covers` values: feature ids, spec
    refs or acceptance indexes. The blueprint viewer reads these to fill its
    Tests layer.
-5. **Write the plan.** Save `.forge-kit/specs/test-plan.json` with this shape:
+5. SAVE test-plan.json. Save `.forge-kit/specs/test-plan.json` with this shape:
 
    ```json
    {
@@ -48,10 +49,10 @@ covers.
    }
    ```
 
-6. **Check the matrix.** Run `node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html`
+6. CHECK the blueprint Tests column. Run `node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html`
    and confirm the test plan appears in the Tests column. Checkpoint: no
    acceptance criterion is unmapped.
-7. **Stop.** Return the plan path and the highest-risk uncovered behavior.
+7. STOP. Return the plan path and the highest-risk uncovered behavior.
 
 ## Hard rules
 

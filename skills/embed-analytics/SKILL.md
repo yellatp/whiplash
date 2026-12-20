@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # embed-analytics
+Define the analytics questions, tracking plan and dashboards in `analytics-spec.json`.
 
 ## Overview
 
@@ -30,23 +31,23 @@ implements the UI from the spec; provider choice and keys stay with the user.
 
 ## Process
 
-1. **Read the specs.** Load any saved `ui-spec.json`, `flow-spec.json` and
+1. READ the saved specs. Load any saved `ui-spec.json`, `flow-spec.json` and
    `data-spec.json` from `.forge-kit/specs/`. Note the screens and entities that
    exist and the UI tokens for styling.
-2. **Define questions first.** List the questions the user wants answered and
+2. DEFINE product questions first. List the questions the user wants answered and
    the decision each drives. Add no chart before its question exists.
-3. **Build the tracking plan.** For each event record id, name, description,
+3. WRITE the tracking plan. For each event record id, name, description,
    trigger screen, optional entity, properties with type, PII flag and consent
    requirement, plus event-level PII and consent flags.
-4. **Define dashboards.** For each metric record chart type (`kpi`, `line`,
+4. DEFINE dashboards. For each metric record chart type (`kpi`, `line`,
    `bar`, `donut`, `table`), placement and refresh rate.
-5. **Choose placement with reasons.** Pick `dedicated-page`, `embedded-cards`,
+5. PICK placement with a reason. Pick `dedicated-page`, `embedded-cards`,
    `drawer` or `widget` and state the rationale in `placement_rationale`.
-6. **Apply privacy rules.** Set `consent_gating`, `pii_minimization`,
+6. APPLY privacy rules. Set `consent_gating`, `pii_minimization`,
    `raw_identifiers_allowed` and `consent_required`. Flag every PII event and
    property with `consent_required: true`; no raw identifiers in event
    properties unless the spec flags them and the user approves.
-7. **Write the spec.** Save `.forge-kit/specs/analytics-spec.json`. The schema
+7. SAVE the analytics spec. Save `.forge-kit/specs/analytics-spec.json`. The schema
    is `schemas/analytics-spec.schema.json`; validate with:
 
    ```text
@@ -54,11 +55,11 @@ implements the UI from the spec; provider choice and keys stay with the user.
    ```
 
    Checkpoint: exit 0.
-8. **Hand off UI rules.** Tell the builder to use the project's `ui-spec` tokens
+8. ROUTE UI rules to the builder. Tell the builder to use the project's `ui-spec` tokens
    and cover loading, empty, error and no-permission states. Charts need text
    alternatives and keyboard access. Lazy load analytics, bound query size and
    avoid blocking render.
-9. **Stop at the spec.** Integrate no provider SDK and add no network call.
+9. STOP at the spec. Integrate no provider SDK and add no network call.
 
 ## Hard rules
 

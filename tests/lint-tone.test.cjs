@@ -70,6 +70,37 @@ test('temp markdown file is scanned from a directory argument', () => {
   }
 });
 
+test('process steps must start with a capitalized glossary verb', () => {
+  const verbs = new Set(['RUN', 'TRIAGE']);
+  assert.equal(
+    lintText('## Process\n1. RUN the tests.\n2. TRIAGE the request.\n', verbs).violations.filter((v) => v.kind === 'process-verb').length,
+    0
+  );
+  const bad = lintText('## Process\n1. run the tests.\n2. Do the work.\n', verbs);
+  assert.equal(bad.violations.filter((v) => v.kind === 'process-verb').length, 2);
+});
+
+test('more than 7 hard rules fails while 7 passes', () => {
+  const seven = '## Hard rules\n' + Array.from({ length: 7 }, (_, i) => `- Rule ${i + 1} with reason.`).join('\n');
+  const eight = '## Hard rules\n' + Array.from({ length: 8 }, (_, i) => `- Rule ${i + 1} with reason.`).join('\n');
+  assert.equal(lintText(seven).violations.some((v) => v.kind === 'too-many-hard-rules'), false);
+  assert.equal(lintText(eight).violations.some((v) => v.kind === 'too-many-hard-rules'), true);
+});
+
+test('refusal strings must match the documented formats', () => {
+  const good = [
+    'BLOCKED: MISSING scope_in. Supply scope_in and re-run.',
+    'BLOCKED: CONFLICT ui color vs request. Confirm which governs.',
+    'BLOCKED: OUT OF SCOPE src/a.ts. Propose a scope amendment or drop the change.',
+    'BLOCKED: PENDING SCOPE AMENDMENT am-1. Approve or reject it.',
+    'REJECTED: illegal transition compiled -> running.',
+  ].join('\n');
+  assert.equal(lintText(good).violations.some((v) => v.kind === 'refusal-format'), false);
+  const bad = lintText('BLOCKED: something went wrong.\n');
+  assert.equal(bad.violations.some((v) => v.kind === 'refusal-format'), true);
+});
+
+
 test('default scan of the repository passes', () => {
   const result = run([]);
   assert.equal(result.status, 0, result.stdout);

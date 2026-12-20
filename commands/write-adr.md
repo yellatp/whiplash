@@ -1,5 +1,9 @@
 ---
 description: write adr
+argument-hint: <request>
 ---
 
-Read the write-adr skill at `skills/write-adr/SKILL.md` and follow it for this request.
+READ `skills/write-adr/SKILL.md`.
+EXECUTE the skill for this request:
+
+$ARGUMENTS

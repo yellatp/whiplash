@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # clarify-requirements
+Ask one question at a time until the request is testable.
 
 ## Overview
 
@@ -27,18 +28,18 @@ in one sentence with a binary check.
 
 ## Process
 
-1. **Restate.** Write the goal in one sentence and a confidence number (0 to
+1. WRITE the goal restatement. Write the goal in one sentence and a confidence number (0 to
    100) for predicting the user's next three answers. Exit criterion: the user
    sees the restatement.
-2. **List gaps.** Record only what blocks a testable requirement: scope,
+2. LIST requirement gaps. Record only what blocks a testable requirement: scope,
    out-of-scope, success check, constraints with reasons, unknowns.
-3. **Ask one question.** Attach a proposed default and the reason for it. Wait
+3. ASK one question. Attach a proposed default and the reason for it. Wait
    for the answer; do not batch questions.
-4. **Fold answers back.** Update the one-sentence goal and gap list after each
+4. UPDATE the brief with answers. Update the one-sentence goal and gap list after each
    answer. Stop when confidence is high or the user says enough.
-5. **Write the brief.** Output goal, scope in, scope out, acceptance checks,
+5. WRITE the brief. Output goal, scope in, scope out, acceptance checks,
    assumptions and open questions. Mark each item as user-stated or proposed.
-6. **Hand off.** Suggest `/forge-kit:compile-directive` with the brief, or the
+6. ROUTE to the next skill or command. Suggest `/forge-kit:compile-directive` with the brief, or the
    matching design studio when a visual or data choice is open.
 
 ## Hard rules

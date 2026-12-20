@@ -116,7 +116,7 @@ End every `standard` and `full` preview with exactly:
 
 ## Non-directive outcomes
 
-- `BLOCKED: MISSING <field>. <what to supply>.` Stop and return this line when
+- `BLOCKED: MISSING <field>. Supply <field> and re-run.` Stop and return this line when
   a required field cannot be filled from the user's words or the context JSON.
 - One clarifying question: ask only when the request has two incompatible
   readings. Compile after the answer.

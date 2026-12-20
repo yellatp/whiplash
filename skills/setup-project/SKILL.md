@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 # setup-project
+Prepare the repository once for forge-kit.
 
 ## Overview
 
@@ -25,22 +26,22 @@ commands.
 
 ## Process
 
-1. **Find the root.** Run `git rev-parse --show-toplevel`. If it fails, print
-   `BLOCKED: no git repository. Run git init or switch to a git repository.`
+1. IDENTIFY the repository root. Run `git rev-parse --show-toplevel`. If it fails, print
+   `BLOCKED: MISSING git repository. Supply a git repository and re-run.`
    and stop.
-2. **Ignore artifacts.** Read `.gitignore` at the root. If `.forge-kit/` is
+2. UPDATE .gitignore. Read `.gitignore` at the root. If `.forge-kit/` is
    absent, append it once, preserving existing lines. Create the file when it
    does not exist. Checkpoint: `.forge-kit/` appears exactly once.
-3. **Gather facts.** Run
+3. GATHER context. Run
    `node <forge-kit-dir>/scripts/gather-context.cjs "setup check"` and parse
    the JSON. Checkpoint: valid JSON with `project_id` and `commands`.
-4. **Check scripts.** Confirm `--help` exits 0 for
+4. VALIDATE script help. Confirm `--help` exits 0 for
    `<forge-kit-dir>/scripts/gather-context.cjs`,
    `lint-directive.cjs`, `verify.cjs`, `advise.cjs` and `state.cjs`.
-5. **Report.** Print the repository root, `project_id`, detected test command
+5. REPORT results with sources. Print the repository root, `project_id`, detected test command
    (or `not detected`), `.forge-kit/` ignore status and the next command:
    `/forge-kit:compile-directive <request>`.
-6. **Stop.** Commit nothing; the human decides when to commit.
+6. STOP. Commit nothing; the human decides when to commit.
 
 ## Hard rules
 
@@ -50,6 +51,7 @@ commands.
 - Stop without compiling or executing a request; setup is preparation only.
 - Commit nothing; the human owns git history.
 - Do not invoke another user-invoked skill; run the scripts directly.
+- Never edit outside the effective scope, and never edit SCOPE.md except through an approved row in `docs/scope-log.md` (reason: scope is a contract).
 
 ## Rationalizations
 

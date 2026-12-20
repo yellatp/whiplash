@@ -107,15 +107,14 @@
 | gate.cjs | The fail-closed findings validator for audits. | SCOPE.md |
 | check-tokens.cjs | The script that compares CSS custom properties with UI spec tokens. | SCOPE.md |
 | check-blueprint.cjs | The script that writes the deterministic blueprint gap report. | SCOPE.md |
-| decision record | One ADR file recording context, options, decision and consequences. | skills/write-adr/SKILL.md |
-| handoff note | The short state and next-command note for the next session. | skills/write-handoff/SKILL.md |
+| handoff note | The short state and next-command note for the next session. | evals/routing/audit-project.json |
 | test plan | The JSON plan of behaviors, levels, reasons and coverage mappings. | skills/plan-tests/SKILL.md |
 | tracking plan | The analytics events, properties, triggers, PII and consent definitions. | skills/embed-analytics/SKILL.md |
 | read-only | Authority that permits no file changes except artifacts under .forge-kit. | SCOPE.md |
 | test-only | Authority that permits test files only when the directive names them. | SCOPE.md |
 | user-invoked | A skill marked disable-model-invocation and run by the user. | docs/design.md |
 | model-invoked | A skill or role loaded by the host or another skill without a slash command. | AGENTS.md |
-| command wrapper | The Markdown file under commands/ that points at a user-invoked skill. | docs/design.md |
+| command wrapper | The Markdown file under commands/ that points at a user-invoked skill. | docs/adapters/codex.md |
 | dirty | Context flag that the working tree has uncommitted changes. | docs/DELEGATION.md |
 | project_id | The first root commit hash, remote URL fallback or resolved root path. | README.md |
 | retry | One re-run after verify.cjs fails, capped by budget.max_retries. | skills/compile-directive/SKILL.md |
@@ -129,7 +128,6 @@
 | .forge-kit/directive.json | The current compiled directive file. | agents/reviewer.md |
 | .forge-kit/baseline.json | The verification baseline file with changed file hashes. | README.md |
 | .forge-kit/specs/ui-spec.json | The saved UI studio spec path. | docs/design.md |
-| .forge-kit/handoff.md | The handoff note path written by write-handoff. | skills/write-handoff/SKILL.md |
 | .forge-kit/blueprint-gaps.json | The default blueprint gap report path. | docs/design.md |
 | .forge-kit/blueprint.html | The default blueprint overview HTML path. | README.md |
 | .forge-kit/context.json | The saved gather-context output path. | skills/compile-directive/SKILL.md |
@@ -162,12 +160,7 @@
 | end-to-end | Test level for a user journey across screens or services. | evals/routing/plan-tests.json |
 | covers | Test plan field listing feature ids, spec refs or criteria a test covers. | docs/adapters/pi.md |
 | items[].covers | The test plan coverage field read by the blueprint viewer. | docs/design.md |
-| proposed | ADR status before the user accepts the decision. | docs/skill-catalog.md |
-| accepted | ADR status after the user accepts the decision. | skills/write-adr/SKILL.md |
-| docs/adr/ | Directory convention for architecture decision records. | skills/write-adr/SKILL.md |
-| docs/decisions/ | Alternative directory convention for decision records. | skills/write-adr/SKILL.md |
-| docs/adr/NNNN-<slug>.md | Decision record file naming convention with number and slug. | skills/write-adr/SKILL.md |
-| NNNN | Placeholder for the four-digit decision record number. | skills/write-adr/SKILL.md |
+| proposed | ADR status before the user accepts the decision. | skills/compile-directive/scripts/state.cjs |
 | stack | The detected language and tool stack from gather-context.cjs. | docs/design-vocabulary-sources.md |
 | not detected | Setup report value when no test command is found. | skills/setup-project/SKILL.md |
 | pip-audit | Example ecosystem audit command for Python projects. | skills/audit-project/SKILL.md |

@@ -12,9 +12,10 @@ const HELP = `Usage: verify.cjs [--root <dir>] [--directive <file>] [--report <f
 
 Verify .forge-kit/report.json against git reality, schema, scope, budget,
 authority, acceptance commands and credentials. Exit 0 = pass.
-A passing run writes .forge-kit/baseline.json (changed files and SHA-256 content
-ids); later runs for the same directive fail on baseline drift unless
---update-baseline is passed.`;
+Checks the directive scope plus approved scope amendments from the mission
+store; pending amendments fail. A passing run writes .forge-kit/baseline.json
+(changed files and SHA-256 content ids). Writes verify-result.json beside the
+directive. Options: --state <file>, --mission <id>, --update-baseline.`;
 
 const SECRET_PATTERNS = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
@@ -194,6 +195,34 @@ function loadSchema() {
   return JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 }
 
+function loadStateFile(options) {
+  const file =
+    options.state ||
+    process.env.FORGE_KIT_STATE_FILE ||
+    path.join(os.homedir(), '.forge-kit', 'state.json');
+  if (!fs.existsSync(file)) return { missions: [] };
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!data || !Array.isArray(data.missions)) return { missions: [] };
+    return data;
+  } catch (_) {
+    return { missions: [] };
+  }
+}
+
+function findMissionForVerify(state, options, root, directivePath) {
+  const relative = path.relative(root, path.resolve(directivePath)).split(path.sep).join('/');
+  const dirBase = path.basename(path.dirname(path.resolve(directivePath)));
+  if (options.mission) {
+    return state.missions.find((mission) => mission.id === options.mission) || null;
+  }
+  return (
+    state.missions.find((mission) => normalizePath(mission.directive_path || '') === relative) ||
+    state.missions.find((mission) => mission.id === dirBase && relative.startsWith('.forge-kit/missions/')) ||
+    null
+  );
+}
+
 function verify(options) {
   const root = path.resolve(options.root || process.cwd());
   const directivePath =
@@ -271,16 +300,50 @@ function verify(options) {
     );
   }
 
-  const scopeIn = Array.isArray(directive.scope_in) ? directive.scope_in : [];
-  const scopeOut = Array.isArray(directive.scope_out) ? directive.scope_out : [];
-  for (const file of [...actual].sort()) {
-    if (!scopeIn.some((pattern) => matches(file, pattern))) {
-      failures.push(`out of scope: ${file}`);
-    }
-    if (scopeOut.some((pattern) => matches(file, pattern))) {
-      failures.push(`forbidden path: ${file}`);
+  const state = loadStateFile(options);
+  const mission = findMissionForVerify(state, options, root, directivePath);
+  if (options.mission && !mission) failures.push(`mission not found: ${options.mission}`);
+  const originalScopeOut = Array.isArray(directive.scope_out) ? directive.scope_out.slice() : [];
+  const effectiveIn = Array.isArray(directive.scope_in) ? directive.scope_in.slice() : [];
+  let effectiveOut = originalScopeOut.slice();
+  const approvedAmendments = [];
+  if (mission) {
+    for (const amendment of mission.scope_amendments || []) {
+      if (amendment.status === 'pending') {
+        failures.push(`BLOCKED: PENDING SCOPE AMENDMENT ${amendment.id}. Approve or reject it.`);
+      } else if (amendment.status === 'approved') {
+        approvedAmendments.push(amendment);
+        for (const pattern of amendment.add_in || []) effectiveIn.push(pattern);
+        for (const pattern of amendment.remove_out || []) {
+          effectiveOut = effectiveOut.filter((entry) => entry !== pattern);
+        }
+      }
     }
   }
+  for (const file of [...actual].sort()) {
+    const inside = effectiveIn.some((pattern) => matches(file, pattern));
+    const forbidden = effectiveOut.some((pattern) => matches(file, pattern));
+    if (!inside || forbidden) {
+      failures.push(`BLOCKED: OUT OF SCOPE ${file}. Propose a scope amendment or drop the change.`);
+    }
+  }
+  const removedPatterns = new Set();
+  for (const amendment of approvedAmendments) {
+    for (const pattern of amendment.remove_out || []) {
+      if (originalScopeOut.includes(pattern)) removedPatterns.add(pattern);
+    }
+  }
+  const usedAmendments = approvedAmendments
+    .filter((amendment) => {
+      const adds = amendment.add_in || [];
+      const removes = (amendment.remove_out || []).filter((pattern) => removedPatterns.has(pattern));
+      return [...actual].some(
+        (file) =>
+          adds.some((pattern) => matches(file, pattern)) ||
+          removes.some((pattern) => matches(file, pattern))
+      );
+    })
+    .map((amendment) => amendment.id);
 
   const maxFiles = directive.budget && directive.budget.max_files_changed;
   if (Number.isInteger(maxFiles) && actual.size > maxFiles) {
@@ -374,13 +437,42 @@ function verify(options) {
     }
   }
 
-  return {
+  const result = {
     pass: failures.length === 0,
     failures,
     changed_files: [...actual].sort(),
     acceptance,
     baseline: { path: baselinePath, status: baselineStatus },
+    used_amendments: usedAmendments,
+    effective_scope: { in: effectiveIn, out: effectiveOut },
   };
+  const verifyResultPath = path.join(path.dirname(path.resolve(directivePath)), 'verify-result.json');
+  try {
+    fs.mkdirSync(path.dirname(verifyResultPath), { recursive: true });
+    fs.writeFileSync(
+      verifyResultPath,
+      `${JSON.stringify(
+        {
+          schema_version: 1,
+          directive_id: directive.directive_id,
+          mission_id: mission ? mission.id : null,
+          pass: result.pass,
+          failures,
+          checked_at: new Date().toISOString(),
+        },
+        null,
+        2
+      )}\n`
+    );
+    result.verify_result = {
+      path: path.relative(root, verifyResultPath).split(path.sep).join('/'),
+      pass: result.pass,
+    };
+  } catch (error) {
+    result.failures.push(`cannot write verify result: ${error.message}`);
+    result.pass = false;
+  }
+  return result;
 }
 
 function parseArgs(argv) {
@@ -392,6 +484,8 @@ function parseArgs(argv) {
     else if (arg === '--directive') args.directive = argv[++i];
     else if (arg === '--report') args.report = argv[++i];
     else if (arg === '--baseline') args.baseline = argv[++i];
+    else if (arg === '--state') args.state = argv[++i];
+    else if (arg === '--mission') args.mission = argv[++i];
     else if (arg === '--update-baseline') args.updateBaseline = true;
     else throw new Error(`unexpected argument: ${arg}`);
   }

@@ -162,7 +162,7 @@ test('out of scope file fails', () => {
       makeReport({ files_modified: ['src/other.py'] })
     );
     assert.equal(result.status, 1);
-    assert.ok(result.json.failures.some((item) => item.includes('out of scope: src/other.py')));
+    assert.ok(result.json.failures.some((item) => item.includes('BLOCKED: OUT OF SCOPE src/other.py. Propose a scope amendment or drop the change.')));
   });
 });
 
@@ -175,7 +175,7 @@ test('forbidden path fails', () => {
       makeReport({ files_modified: ['src/forbidden.py'] })
     );
     assert.equal(result.status, 1);
-    assert.ok(result.json.failures.some((item) => item.includes('forbidden path')));
+    assert.ok(result.json.failures.some((item) => item.includes('BLOCKED: OUT OF SCOPE src/forbidden.py. Propose a scope amendment or drop the change.')));
   });
 });
 

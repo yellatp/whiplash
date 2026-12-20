@@ -103,7 +103,7 @@ test('every skill has routing evals with trigger and non-trigger cases', () => {
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  assert.ok(skillDirs.length >= 18);
+  assert.ok(skillDirs.length >= 15);
   for (const skill of skillDirs) {
     const file = path.join(ROOT, 'evals', 'routing', skill + '.json');
     assert.ok(fs.existsSync(file), 'missing routing file for ' + skill);

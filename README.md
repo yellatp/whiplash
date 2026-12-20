@@ -77,9 +77,6 @@ namespace where the host supports it.
 | `write-tests-first` | model-invoked | Red, green, refactor with verifiable regression evidence. |
 | `diagnose-bug` | model-invoked | Reproduce, minimize, hypothesize, instrument, fix, guard. |
 | `test-in-browser` | model-invoked | Drive the UI through the harness browser tool only. |
-| `clarify-requirements` | `/forge-kit:clarify-requirements` | One-question-at-a-time requirements clarification. |
-| `write-adr` | `/forge-kit:write-adr` | Record one architecture decision with options and consequences. |
-| `write-handoff` | `/forge-kit:write-handoff` | Short handoff note with state, decisions, open questions, next command. |
 
 `//raw <message>` bypasses compilation, strips the token and one space, and
 passes the rest through verbatim. Questions and single named edits pass through
@@ -183,9 +180,8 @@ node scripts/build-studio.cjs --check
   `test-in-browser`; `verify.cjs` enforces regression red and green evidence.
 - `choose-skill` router, `docs/skill-catalog.md` inventory of 116 reference
   skills with scores and reasons, and three catalog-derived skills:
-  `clarify-requirements`, `write-adr`, `write-handoff`.
 - Evals: 34 tasks (10 UI tasks with a `ui-spec` fixture), routing cases for all
-  18 skills, tone fixtures, studio valid/invalid spec fixtures, and a fourth
+  15 skills, tone fixtures, studio valid/invalid spec fixtures, and a fourth
   arm "structured-imperative with spec" in `evals/run-eval.md`.
 - Adapters and docs: Claude Code, Codex, Pi, OpenCode; plugin and marketplace
   manifests; Pi extension; personas; optional prompt hook; CI workflow;
@@ -235,7 +231,7 @@ the only completion authority (`docs/DELEGATION.md`).
 ## Evaluation
 
 - `evals/tasks.jsonl`: 34 tasks, including 10 UI tasks with a UI spec fixture.
-- `evals/routing/`: trigger and non-trigger cases for all 18 skills.
+- `evals/routing/`: trigger and non-trigger cases for all 15 skills.
 - `evals/tone/`: soft, hard and rude calibration fixtures.
 - `evals/studio-specs/`: valid and invalid spec fixtures for ui, flow, data and
   analytics.
@@ -256,11 +252,9 @@ candidate skill.
 
 - [agent-skills](https://github.com/addyosmani/agent-skills) (MIT) — anatomy,
   rationalization tables, routing eval shape, persona rule; interview-me →
-  `clarify-requirements`; documentation-and-adrs → `write-adr`.
 - [superpowers](https://github.com/obra/superpowers) (MIT) — verification
   evidence, skill testing, Pi manifest and extension shape.
 - [mattpocock-skills](https://github.com/mattpocock/skills) (MIT) — invocation
-  split, glossary/scope, setup skill; handoff → `write-handoff`.
 - [cloudflare-security-audit](https://github.com/cloudflare/security-audit-skill) (MIT) —
   zero-dependency `.cjs` validators, fail-closed gate, verifier independence,
   baseline, advise-before-spawn.
@@ -301,7 +295,7 @@ available. Details are in `docs/naming.md`. Earlier names are recorded in
 ## Repository layout
 
 ```text
-skills/                  18 skills (compile-directive core plus wrappers, studios,
+skills/                  15 skills (compile-directive core plus wrappers, studios,
                          testing, audit, analytics, blueprint, router, catalog extras)
 agents/                  optional personas: reviewer, verifier
 commands/                slash-command wrappers for user-invoked skills

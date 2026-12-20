@@ -56,9 +56,6 @@ another user-invoked skill.
 | write-tests-first | model-invoked | Drive red, green, refactor with verifiable regression evidence. |
 | diagnose-bug | model-invoked | Reproduce, minimize, hypothesize, instrument, fix and guard. |
 | test-in-browser | model-invoked | Check UI states and viewports through the harness browser tool. |
-| clarify-requirements | `/forge-kit:clarify-requirements` | Ask focused questions until requirements are testable. |
-| write-adr | `/forge-kit:write-adr` | Record one architecture decision with context, options and consequences. |
-| write-handoff | `/forge-kit:write-handoff` | Write a handoff note for the next session or engineer. |
 
 ## Routing rules
 

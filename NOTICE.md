@@ -11,15 +11,12 @@ file citations are in `docs/reference-notes.md`.
 - **agent-skills** — https://github.com/addyosmani/agent-skills — MIT
   - Skill anatomy sections, anti-rationalization tables, persona composition
     rule, routing eval shape, deterministic validation.
-  - `interview-me` -> `clarify-requirements` and `documentation-and-adrs` ->
-    `write-adr` (ideas only; rewritten from scratch).
 - **superpowers** — https://github.com/obra/superpowers — MIT
   - Verification-before-completion evidence gate, skill testing method, Pi
     package manifest shape (`pi.extensions`, `pi.skills`). No telemetry copied.
 - **mattpocock-skills** — https://github.com/mattpocock/skills — MIT
   - User-invoked (`disable-model-invocation: true`) vs. model-invoked split,
     glossary/scope conventions, one-time setup skill.
-  - `handoff` -> `write-handoff` (idea only; rewritten from scratch).
 - **cloudflare-security-audit** — https://github.com/cloudflare/security-audit-skill — MIT
   - Zero-dependency `.cjs` validators with bounded JSON Schema checks,
     fail-closed gate, verifier independence, baseline content ids, advisor

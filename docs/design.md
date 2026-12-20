@@ -47,8 +47,6 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 - User-invoked (frontmatter `disable-model-invocation: true`): compile-directive,
   preview-directive, show-last-directive, setup-project, choose-skill,
   design-ui-studio, design-flow-studio, design-data-studio, view-blueprint,
-  embed-analytics, audit-project, clarify-requirements, write-adr,
-  write-handoff. Each has a command wrapper in `commands/`.
 - Model-invoked (flag omitted): plan-tests, write-tests-first, diagnose-bug,
   test-in-browser, plus role files, references, scripts and personas.
 - A user-invoked skill never invokes another user-invoked skill. Roles never
@@ -177,8 +175,6 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 - `docs/skill-catalog.md` inventories every `SKILL.md` found in the 15
   reference repos (116 rows), scoring fit, size (<=200 lines), license and
   coverage, with build/skip reason per candidate. Three skipped-vs-built:
-  interview-me -> `clarify-requirements`, documentation-and-adrs ->
-  `write-adr`, mattpocock-skills/productivity/handoff -> `write-handoff`.
   Reference repos with no `skills/` folder (prompt-preflight, specdd,
   claude-prompts-mcp) are noted in the catalog.
 - `choose-skill` lists all 18 skills and routes without invoking another

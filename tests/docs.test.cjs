@@ -8,13 +8,12 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 
-test('all 18 skills exist and each user-invoked skill has a command wrapper', () => {
+test('all 15 skills exist and each user-invoked skill has a command wrapper', () => {
   const expected = [
     'compile-directive', 'preview-directive', 'show-last-directive', 'setup-project',
     'choose-skill', 'design-ui-studio', 'design-flow-studio', 'design-data-studio',
     'view-blueprint', 'embed-analytics', 'audit-project', 'plan-tests',
-    'write-tests-first', 'diagnose-bug', 'test-in-browser', 'clarify-requirements',
-    'write-adr', 'write-handoff',
+    'write-tests-first', 'diagnose-bug', 'test-in-browser',
   ];
   const dirs = fs
     .readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true })
@@ -77,10 +76,7 @@ test('documentation covers brand, scope, vocabulary sources and catalog', () => 
     assert.ok(catalog.includes(repo), repo);
   }
   const buildRows = catalog.split(/\r?\n/).filter((line) => /\| Build \|/.test(line));
-  assert.ok(buildRows.length >= 1 && buildRows.length <= 3, `build rows: ${buildRows.length}`);
-  for (const extra of ['clarify-requirements', 'write-adr', 'write-handoff']) {
-    assert.ok(buildRows.some((line) => line.includes(`skills/${extra}`)), extra);
-  }
+  assert.ok(buildRows.length === 0, 'no catalog extras are shipped outside SCOPE.md');
   const chooser = fs.readFileSync(path.join(ROOT, 'skills', 'choose-skill', 'SKILL.md'), 'utf8');
   for (const dir of fs.readdirSync(path.join(ROOT, 'skills'))) {
     assert.ok(chooser.includes(dir), `choose-skill missing ${dir}`);
@@ -91,9 +87,9 @@ test('documentation covers brand, scope, vocabulary sources and catalog', () => 
   }
 });
 
-test('NOTICE credits the catalog-derived skills and primary vocabulary sources', () => {
+test('NOTICE credits primary vocabulary sources', () => {
   const notice = fs.readFileSync(path.join(ROOT, 'NOTICE.md'), 'utf8');
-  for (const phrase of ['clarify-requirements', 'write-adr', 'write-handoff', 'WCAG 2.2', 'Design Tokens']) {
+  for (const phrase of ['WCAG 2.2', 'Design Tokens']) {
     assert.ok(notice.includes(phrase), phrase);
   }
 });

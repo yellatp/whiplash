@@ -1,0 +1,50 @@
+{
+  "skill_name": "view-blueprint",
+  "description": "Routing cases for view-blueprint. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Show the whole app at once",
+        "top_k": 1
+      },
+      {
+        "prompt": "Render the feature by layer matrix",
+        "top_k": 1
+      },
+      {
+        "prompt": "Check gaps across the specs",
+        "top_k": 1
+      },
+      {
+        "prompt": "Open the blueprint overview",
+        "top_k": 1
+      },
+      {
+        "prompt": "Do any analytics events reference unknown screens?",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the blueprint gaps automatically",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Change the UI color in the spec",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Compile the builder directive",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write tests for orders",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run npm audit",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

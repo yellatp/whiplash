@@ -78,7 +78,7 @@ test('NOTICE and reference notes list the same reference links', () => {
 test('README does not claim measured eval results', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.match(readme, /not yet run/i);
-  assert.match(readme, /Implemented in v0\.1/);
-  assert.match(readme, /Roadmap \(not implemented in v0\.1\)/);
+  assert.match(readme, /Implemented in v0\.2/);
+  assert.match(readme, /Roadmap \(not implemented in v0\.2\)/);
   assert.doesNotMatch(readme, /\b\d+% (?:pass|success|improvement)/i);
 });

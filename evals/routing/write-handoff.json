@@ -1,0 +1,50 @@
+{
+  "skill_name": "write-handoff",
+  "description": "Routing cases for write-handoff. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write a handoff note for the next session",
+        "top_k": 1
+      },
+      {
+        "prompt": "Summarize the current state for the next engineer",
+        "top_k": 1
+      },
+      {
+        "prompt": "Prepare a handoff before we pause",
+        "top_k": 1
+      },
+      {
+        "prompt": "What should the next session do first?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Create a context handoff file",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write an ADR for the storage choice",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Compile the remaining tasks",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Explain this function",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run the verification gate",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Update the analytics spec",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

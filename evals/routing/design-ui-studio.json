@@ -1,0 +1,50 @@
+{
+  "skill_name": "design-ui-studio",
+  "description": "Routing cases for design-ui-studio. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Help me choose a visual direction",
+        "top_k": 1
+      },
+      {
+        "prompt": "Pick colors and typography before we build",
+        "top_k": 1
+      },
+      {
+        "prompt": "Open the UI design studio",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design a minimal editorial layout",
+        "top_k": 1
+      },
+      {
+        "prompt": "Compare two UI art directions side by side",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Design the database schema",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Map the checkout screen flow",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write the React component now",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run an accessibility audit",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Fix the failing test",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

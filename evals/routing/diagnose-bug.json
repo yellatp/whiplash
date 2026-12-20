@@ -1,0 +1,50 @@
+{
+  "skill_name": "diagnose-bug",
+  "description": "Routing cases for diagnose-bug. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Why does checkout fail intermittently?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Reproduce and diagnose the login bug",
+        "top_k": 1
+      },
+      {
+        "prompt": "Find the root cause before fixing",
+        "top_k": 1
+      },
+      {
+        "prompt": "The fix failed once, diagnose it properly",
+        "top_k": 1
+      },
+      {
+        "prompt": "Minimize this failing input",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Rename getUserName in src/user.ts",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Add dark mode to settings",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write the ADR for storage",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Audit security",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "What does this function do?",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

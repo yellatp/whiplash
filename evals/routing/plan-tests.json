@@ -1,0 +1,50 @@
+{
+  "skill_name": "plan-tests",
+  "description": "Routing cases for plan-tests. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Create a test plan from the acceptance criteria",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which behaviors need end-to-end tests?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Map tests to the flow spec features",
+        "top_k": 1
+      },
+      {
+        "prompt": "Decide test levels for this directive",
+        "top_k": 1
+      },
+      {
+        "prompt": "What tests are missing for the orders flow?",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write the test code now",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Diagnose why the test fails",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run the browser tests",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Fix the checkout bug",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Create the test fixture data spec",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "skill_name": "show-last-directive",
+  "description": "Routing cases for show-last-directive. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Show the last directive",
+        "top_k": 1
+      },
+      {
+        "prompt": "Print the directive I approved earlier",
+        "top_k": 1
+      },
+      {
+        "prompt": "/forge-kit:show-last-directive",
+        "top_k": 1
+      },
+      {
+        "prompt": "What did the last compiled directive say?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Re-print my saved spec directive",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Compile a new directive for this request",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Execute the last directive again",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Change the last directive scope",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Design a new UI studio direction",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Explain this stack trace",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

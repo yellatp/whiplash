@@ -1,0 +1,50 @@
+{
+  "skill_name": "test-in-browser",
+  "description": "Routing cases for test-in-browser. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Click through the settings page in a browser",
+        "top_k": 1
+      },
+      {
+        "prompt": "Check the mobile layout at 360px",
+        "top_k": 1
+      },
+      {
+        "prompt": "Verify keyboard focus in the checkout flow",
+        "top_k": 1
+      },
+      {
+        "prompt": "Test the empty state in a real browser",
+        "top_k": 1
+      },
+      {
+        "prompt": "Take screenshots of the new dashboard",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Run the unit test suite",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Plan tests for the data layer",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Check the API with curl",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Build a browser extension",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Fix the CSS overflow bug",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

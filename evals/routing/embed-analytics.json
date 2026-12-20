@@ -1,0 +1,50 @@
+{
+  "skill_name": "embed-analytics",
+  "description": "Routing cases for embed-analytics. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Plan analytics events and dashboards",
+        "top_k": 1
+      },
+      {
+        "prompt": "Define KPI cards and charts for orders",
+        "top_k": 1
+      },
+      {
+        "prompt": "Create a tracking plan with consent rules",
+        "top_k": 1
+      },
+      {
+        "prompt": "Where should the analytics dashboard live?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design the event schema for signup",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Install the analytics provider SDK",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Send events to a remote endpoint",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Model the database entities",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Pick chart colors in the UI studio",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Fix the failing checkout test",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

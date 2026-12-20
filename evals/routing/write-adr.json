@@ -1,0 +1,50 @@
+{
+  "skill_name": "write-adr",
+  "description": "Routing cases for write-adr. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Record the decision to use PostgreSQL",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write an ADR for the API style choice",
+        "top_k": 1
+      },
+      {
+        "prompt": "Document why we picked relational storage",
+        "top_k": 1
+      },
+      {
+        "prompt": "Supersede the old auth decision record",
+        "top_k": 1
+      },
+      {
+        "prompt": "Create a decision record for this tradeoff",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write the migration code",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Rename the module",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Take meeting notes",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Design the data schema",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Compile a refactor directive",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

@@ -46,3 +46,19 @@ merge. Cleanup happens only after the mission reaches a terminal state.
 If context reports `dirty: true`, ask the user to commit or stash before a
 `standard` or `full` write mission. Reason: the claimed-vs-actual file check
 compares against the working tree and needs a known start state.
+
+## Audit findings
+
+The agent that verifies a finding is never the agent that found it. When the
+harness cannot spawn a second agent, mark the finding verdict `unverified` and
+say so. `scripts/gate.cjs` rejects a verified finding without a verifier and
+rejects an agent-verified finding where the verifier label equals the finder
+label. Findings are leads, not proof.
+
+## Regression evidence
+
+`write-tests-first` records `regression.test_cmd`, `regression.base_ref` and
+optional `regression.test_path` in the report. `verify.cjs` runs the command in
+a temporary worktree at `base_ref` (with the test path copied in) and requires
+a non-zero exit, then requires exit 0 in the working tree. Cleanup removes the
+worktree even when the check fails.

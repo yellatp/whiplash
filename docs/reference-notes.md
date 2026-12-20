@@ -20,6 +20,8 @@ code was copied. Ideas only were adapted; no text or code was copied.
   wrappers instead of 26 skills; no shared-reference copy/sync step; no
   hand-rolled YAML/CommonMark parser, only the strict frontmatter subset the
   validator needs.
+- Borrows (v0.2): `interview-me` -> `clarify-requirements` and
+  `documentation-and-adrs` -> `write-adr` as catalog-selected extra skills.
 - Different: deterministic routing and tone checks run in CI; LLM-graded
   behavior evals are not part of CI.
 
@@ -57,6 +59,8 @@ code was copied. Ideas only were adapted; no text or code was copied.
   edits existing files idempotently.
 - Borrows: writing-for-agents levers (front-load the trigger, one trigger per
   branch, checkable step completion, prune no-ops, one source of truth).
+- Borrows (v0.2): `productivity/handoff` -> `write-handoff` as a
+  catalog-selected extra skill.
 - Different: one layout and one frontmatter convention are used; per-host
   duplicate policy files are not created. Evidence and gates live in scripts,
   not only in prose.

@@ -1,0 +1,50 @@
+{
+  "skill_name": "choose-skill",
+  "description": "Routing cases for choose-skill. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Which skill should I use?",
+        "top_k": 1
+      },
+      {
+        "prompt": "What command fits this request?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Route me to the right skill for planning tests",
+        "top_k": 1
+      },
+      {
+        "prompt": "I am not sure whether to design or compile",
+        "top_k": 1
+      },
+      {
+        "prompt": "List the skills and what they do",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Add dark mode to settings and fix lint",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run a security audit",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write an ADR for the storage choice",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Diagnose the checkout bug",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "What is the test command here?",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

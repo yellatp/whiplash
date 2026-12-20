@@ -1,0 +1,50 @@
+{
+  "skill_name": "design-data-studio",
+  "description": "Routing cases for design-data-studio. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Model the entities and relations",
+        "top_k": 1
+      },
+      {
+        "prompt": "Choose a database for orders and users",
+        "top_k": 1
+      },
+      {
+        "prompt": "Sketch the API surface for this app",
+        "top_k": 1
+      },
+      {
+        "prompt": "Define access patterns and non-functional needs",
+        "top_k": 1
+      },
+      {
+        "prompt": "Generate an ER diagram for the data model",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Choose a button style",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Draw the checkout flow",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Install an analytics SDK",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write the migration now",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run the accessibility audit",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

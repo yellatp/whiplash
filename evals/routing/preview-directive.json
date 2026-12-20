@@ -1,0 +1,50 @@
+{
+  "skill_name": "preview-directive",
+  "description": "Routing cases for preview-directive. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Show me the preview first",
+        "top_k": 1
+      },
+      {
+        "prompt": "Compile this request but do not run it",
+        "top_k": 1
+      },
+      {
+        "prompt": "/forge-kit:preview-directive refactor the settings page",
+        "top_k": 1
+      },
+      {
+        "prompt": "Let me review the directive before execution",
+        "top_k": 1
+      },
+      {
+        "prompt": "Preview what the directive would look like",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Go ahead and run the directive",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "How does the settings page work?",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "//raw just run this text",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Fix the typo in src/settings.py",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Which skill should I use?",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

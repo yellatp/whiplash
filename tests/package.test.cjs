@@ -79,6 +79,8 @@ test('evals tasks.jsonl has at least 20 complete records', () => {
     assert.ok(!ids.has(record.id), `duplicate id ${record.id}`);
     ids.add(record.id);
   }
+  const uiSpecTasks = records.filter((record) => record.ui_spec === 'evals/studio-specs/ui/valid.json');
+  assert.ok(uiSpecTasks.length >= 10, 'expected 10 UI spec tasks');
 });
 
 test('eval guide defines three arms, metrics, interpretation and is not yet run', () => {
@@ -87,6 +89,7 @@ test('eval guide defines three arms, metrics, interpretation and is not yet run'
   assert.match(text, /A\. Raw/);
   assert.match(text, /B\. Structured-polite/);
   assert.match(text, /C\. Structured-imperative/);
+  assert.match(text, /D\. Structured-imperative with the spec/);
   assert.match(text, /First-pass test\/build success/);
   assert.match(text, /Retries needed/);
   assert.match(text, /Human edits needed at preview/);
@@ -94,23 +97,35 @@ test('eval guide defines three arms, metrics, interpretation and is not yet run'
   assert.match(text, /simple tasks bypass compilation/);
 });
 
-test('routing evals have at least 20 should-trigger and should-not-trigger cases', () => {
-  const data = JSON.parse(
+test('every skill has routing evals with trigger and non-trigger cases', () => {
+  const skillDirs = fs
+    .readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.ok(skillDirs.length >= 18);
+  for (const skill of skillDirs) {
+    const file = path.join(ROOT, 'evals', 'routing', skill + '.json');
+    assert.ok(fs.existsSync(file), 'missing routing file for ' + skill);
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(data.skill_name, skill);
+    const positive = data.trigger.positive;
+    const negative = data.trigger.negative;
+    assert.ok(positive.length >= 5, skill + ' positives');
+    assert.ok(negative.length >= 5, skill + ' negatives');
+    for (const item of positive) {
+      assert.equal(typeof item.prompt, 'string');
+      assert.ok(Number.isInteger(item.top_k));
+    }
+    for (const item of negative) {
+      assert.equal(typeof item.prompt, 'string');
+      assert.equal(typeof item.owner, 'string');
+    }
+  }
+  const core = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'evals', 'routing', 'compile-directive.json'), 'utf8')
   );
-  assert.equal(data.skill_name, 'compile-directive');
-  const positive = data.trigger.positive;
-  const negative = data.trigger.negative;
-  assert.ok(positive.length + negative.length >= 20);
-  assert.ok(positive.length > 0 && negative.length > 0);
-  for (const item of positive) {
-    assert.equal(typeof item.prompt, 'string');
-    assert.ok(Number.isInteger(item.top_k));
-  }
-  for (const item of negative) {
-    assert.equal(typeof item.prompt, 'string');
-    assert.equal(typeof item.owner, 'string');
-  }
+  assert.ok(core.trigger.positive.length + core.trigger.negative.length >= 20);
 });
 
 test('tone fixtures exist and match calibration', () => {

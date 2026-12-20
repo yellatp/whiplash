@@ -1,0 +1,50 @@
+{
+  "skill_name": "setup-project",
+  "description": "Routing cases for setup-project. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Set up forge-kit in this repo",
+        "top_k": 1
+      },
+      {
+        "prompt": "Initialize the project for these skills",
+        "top_k": 1
+      },
+      {
+        "prompt": "/forge-kit:setup-project",
+        "top_k": 1
+      },
+      {
+        "prompt": "Add .forge-kit to gitignore and check the scripts",
+        "top_k": 1
+      },
+      {
+        "prompt": "Prepare this repository for the compiler",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Compile a security fix directive",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Audit this repository",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Design a data schema for orders",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Create a new UI direction",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Why is the build failing?",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

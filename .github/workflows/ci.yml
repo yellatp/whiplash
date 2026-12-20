@@ -19,6 +19,8 @@ jobs:
         run: npm test
       - name: Validate skills
         run: node scripts/validate-skills.cjs
+      - name: Deterministic studio build check
+        run: node scripts/build-studio.cjs --check
       - name: Lint tone on repository
         run: node scripts/lint-tone.cjs
       - name: Tone fixture soft must fail

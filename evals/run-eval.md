@@ -7,29 +7,33 @@ intentionally empty.
 
 ## Tasks
 
-`evals/tasks.jsonl` holds 24 records. Each line is one JSON object:
+`evals/tasks.jsonl` holds 34 records: 24 general tasks (E01 to E24) plus 10 UI
+tasks (E25 to E34) that reference a UI spec fixture
+(`evals/studio-specs/ui/valid.json`). Each line is one JSON object:
 
 | Field | Meaning |
 |---|---|
-| `id` | task id (`E01` ... `E24`) |
-| `category` | vague bugfix, passthrough question, trivial one-liner, multi-task, blocked, greenfield, perf investigation, UI change, destructive, qa verification, multi-role |
+| `id` | task id (`E01` ... `E34`) |
+| `category` | vague bugfix, passthrough question, trivial one-liner, multi-task, blocked, greenfield, perf investigation, UI change, ui-with-spec, destructive, qa verification, multi-role |
 | `repo_fixture` | name of the fixture repo or `empty-directory` |
 | `description` | what the fixture contains and what the task is about |
 | `raw_prompt` | the messy prompt given to every arm |
 | `expected_acceptance_command` | command that should decide success, or `none` when no command applies (questions, blocked, read-only reports) |
+| `ui_spec` | present on ui-with-spec tasks; path to the UI spec fixture saved as `.forge-kit/specs/ui-spec.json` |
 
 Prepare each fixture once, pin its commit, and run every arm on a clean
 checkout of that commit. Fixture repos are not shipped in this repository;
 build them from the `description` field or substitute your own repositories
 with the same shape and record the commit hash used.
 
-## Three arms
+## Three arms plus the UI spec arm
 
 | Arm | Input to the executor agent |
 |---|---|
 | A. Raw | The original `raw_prompt` only. |
 | B. Structured-polite | A conversational request carrying the same template fields and acceptance criteria as the compiled directive (same scope, actions, constraints, budget, acceptance, and context facts), worded politely instead of imperatively. |
 | C. Structured-imperative | The compiled forge-kit directive, with `RAW_INTENT` attached. |
+| D. Structured-imperative with the spec | UI tasks E25 to E34 only: the compiled directive with `spec_refs` populated, `RAW_INTENT` attached, and the UI spec fixture saved at `.forge-kit/specs/ui-spec.json` (plus optional `tokens.css`). |
 
 Hold constant across arms: model, harness, repo commit, available tools, time
 limits. Run each task on a clean checkout, at least 2 runs per arm.
@@ -42,10 +46,13 @@ Procedure per task:
    compiler used (not from the raw prompt alone), so only structure and tone
    differ from arm C. Record the compile time/tokens used to prepare it.
 4. Arm C: compile with `/forge-kit:preview-directive` (record compile tokens and
-   wall-clock, including `gather-context.py` and `lint-directive.py`), count
+   wall-clock, including `gather-context.cjs` and `lint-directive.cjs`), count
    human edits needed at preview, then execute the approved directive. Record
-   metrics, including retries after `verify.py` failures.
-5. For pass-through, blocked and read-only tasks, score success/failure by the
+   metrics, including retries after `verify.cjs` failures.
+5. Arm D (UI tasks E25 to E34): copy the `ui_spec` fixture to
+   `.forge-kit/specs/ui-spec.json`, compile with `spec_refs` populated, and
+   execute with the spec available. Record the same metrics.
+6. For pass-through, blocked and read-only tasks, score success/failure by the
    task's own rule (for example: a question is answered without editing files;
    a blocked task stops instead of guessing; an investigator changes nothing
    outside `.forge-kit/`).
@@ -75,11 +82,14 @@ Record per task, per arm, per run:
 
 **Status: NOT YET RUN.** No numbers below are measured or fabricated; fill
 this table only from real runs and commit the raw per-run logs alongside it.
+UI tasks E25 to E34 add arm D ("structured-imperative with spec"). Leave those
+cells "not yet run" until measured.
 
-| Task | Category | Arm A first-pass | Arm B first-pass | Arm C first-pass | C human preview edits | C retries | A/B/C diff size | A/B/C tokens | A/B/C wall-clock | A/B/C cost |
-|---|---|---|---|---|---|---|---|---|---|---|
-| E01 | vague-bugfix | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Task | Category | Arm A first-pass | Arm B first-pass | Arm C first-pass | Arm D first-pass (UI) | C human preview edits | C retries | A/B/C/D diff size | A/B/C/D tokens | A/B/C/D wall-clock | A/B/C/D cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| E01 | vague-bugfix | not yet run | not yet run | not yet run | n/a | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run |
+| E25 | ui-with-spec | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run | not yet run |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 
 Aggregate summary: not yet run.
 
@@ -93,5 +103,5 @@ Aggregate summary: not yet run.
 | C < A on simple tasks | Tighten triage so simple tasks bypass compilation. |
 
 Publish the table, including cost. Do not describe any criterion as
-independently verified when only an LLM judged it; `verify.py` checks are the
-script-enforced ones listed in `schemas/report.md`.
+independently verified when only an LLM judged it; `verify.cjs` checks are the
+script-enforced ones listed in `skills/compile-directive/schemas/report.md`.

@@ -67,3 +67,32 @@ runs exist.
 
 One row in `~/.forge-kit/state.json` with id, project id, raw intent, status,
 paths and optional parent id linking investigator to builder.
+
+## spec
+
+A JSON design export under `.forge-kit/specs/`: `ui-spec.json`,
+`flow-spec.json`, `data-spec.json`, `analytics-spec.json` or optional
+`test-plan.json`. Specs are explicit user-authored inputs, never agent memory.
+
+## studio
+
+One offline HTML file built from `studios/shared` plus a studio catalog and
+schema. It exports a spec and generates no production code.
+
+## heuristic
+
+A derived recommendation or API surface that comes from a catalog rule or a
+simple mapping rather than a measured guarantee. Heuristics carry a rule id, a
+rationale and a `heuristic: true` label for the human to confirm.
+
+## blueprint
+
+The offline overview HTML and gap report built from any subset of specs by
+`scripts/build-blueprint.cjs` and `scripts/check-blueprint.cjs`. Gaps are
+reported, never auto-fixed.
+
+## catalog skill
+
+A skill selected from `docs/skill-catalog.md` after scoring every reference
+skill on fit, size, license and coverage. v0.2 adds three:
+`clarify-requirements`, `write-adr` and `write-handoff`.

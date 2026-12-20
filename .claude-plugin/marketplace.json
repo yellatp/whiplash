@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "forge-kit",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Compile, preview, execute and verify coding requests as grounded directives.",
       "source": "./",
       "license": "MIT"

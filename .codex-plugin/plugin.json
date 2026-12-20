@@ -1,6 +1,6 @@
 {
   "name": "forge-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
   "author": {
     "name": "forge-kit contributors"
@@ -13,6 +13,9 @@
     "longDescription": "forge-kit turns a multi-action, vague or risky coding request into one short directive grounded in repository facts, previews it for approval, then verifies the result with scripts.",
     "developerName": "forge-kit contributors",
     "category": "Productivity",
-    "capabilities": ["Read", "Write"]
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
   }
 }

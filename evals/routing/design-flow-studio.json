@@ -1,0 +1,50 @@
+{
+  "skill_name": "design-flow-studio",
+  "description": "Routing cases for design-flow-studio. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Map the screens and transitions",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design the checkout user flow",
+        "top_k": 1
+      },
+      {
+        "prompt": "Assign feature priorities and phases",
+        "top_k": 1
+      },
+      {
+        "prompt": "Show error and empty states in the flow",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which screens can each role reach?",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Pick a color palette",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Model the order entities",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write the navigation component",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Compile this bugfix",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Create a tracking plan",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

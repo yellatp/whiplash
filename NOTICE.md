@@ -11,12 +11,15 @@ file citations are in `docs/reference-notes.md`.
 - **agent-skills** — https://github.com/addyosmani/agent-skills — MIT
   - Skill anatomy sections, anti-rationalization tables, persona composition
     rule, routing eval shape, deterministic validation.
+  - `interview-me` -> `clarify-requirements` and `documentation-and-adrs` ->
+    `write-adr` (ideas only; rewritten from scratch).
 - **superpowers** — https://github.com/obra/superpowers — MIT
   - Verification-before-completion evidence gate, skill testing method, Pi
     package manifest shape (`pi.extensions`, `pi.skills`). No telemetry copied.
 - **mattpocock-skills** — https://github.com/mattpocock/skills — MIT
   - User-invoked (`disable-model-invocation: true`) vs. model-invoked split,
     glossary/scope conventions, one-time setup skill.
+  - `handoff` -> `write-handoff` (idea only; rewritten from scratch).
 - **cloudflare-security-audit** — https://github.com/cloudflare/security-audit-skill — MIT
   - Zero-dependency `.cjs` validators with bounded JSON Schema checks,
     fail-closed gate, verifier independence, baseline content ids, advisor
@@ -51,3 +54,10 @@ file citations are in `docs/reference-notes.md`.
   license file found
   - Observed only; nothing borrowed. Triage tiers, worktrees and the
     human-merge stop come independently from the build guide.
+
+## Design vocabulary primary sources
+
+Layout, typography, color, border and motion vocabulary follows WCAG 2.2
+(https://www.w3.org/TR/WCAG22/), the W3C Design Tokens Format Module
+(https://tr.designtokens.org/format/) and MDN Web Docs. They are cited in
+`docs/design-vocabulary-sources.md`; no source text is copied.

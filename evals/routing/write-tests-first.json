@@ -1,0 +1,50 @@
+{
+  "skill_name": "write-tests-first",
+  "description": "Routing cases for write-tests-first. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write a failing regression test first",
+        "top_k": 1
+      },
+      {
+        "prompt": "Do red green refactor for this bug",
+        "top_k": 1
+      },
+      {
+        "prompt": "Prove the test fails before the fix",
+        "top_k": 1
+      },
+      {
+        "prompt": "Add a regression test for the checkout total",
+        "top_k": 1
+      },
+      {
+        "prompt": "Follow TDD for the orders feature",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Explain why the test fails",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write the feature without tests",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Plan the test levels",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Run the app in a browser",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Audit the codebase",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "skill_name": "audit-project",
+  "description": "Routing cases for audit-project. Positive prompts should select it; negative prompts belong to another skill or direct answer.",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Audit this repository for security issues",
+        "top_k": 1
+      },
+      {
+        "prompt": "Run an accessibility audit",
+        "top_k": 1
+      },
+      {
+        "prompt": "Check dependencies offline",
+        "top_k": 1
+      },
+      {
+        "prompt": "Review code quality risks",
+        "top_k": 1
+      },
+      {
+        "prompt": "Find performance problems in this project",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the security finding now",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Generate a test plan",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Design a new dashboard",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Write a handoff note",
+        "owner": "other-skill-or-direct"
+      },
+      {
+        "prompt": "Compile a feature request",
+        "owner": "other-skill-or-direct"
+      }
+    ]
+  }
+}

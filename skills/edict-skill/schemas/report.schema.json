@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "edict-skill report",
+  "description": "Executor report verified by scripts/verify.cjs. schema_version is first in the serialized object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "directive_id",
+    "status",
+    "files_modified",
+    "commands_run",
+    "findings",
+    "outstanding"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "directive_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["done", "blocked", "failed"]
+    },
+    "files_modified": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cmd", "exit"],
+        "properties": {
+          "cmd": {"type": "string", "minLength": 1},
+          "exit": {"type": "integer"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "outstanding": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

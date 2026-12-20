@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    {
+      "id": "components",
+      "label": "Components",
+      "description": "Button, input, card and nav styles that follow from the choices above.",
+      "default": "soft-controls",
+      "options": [
+        {"id": "soft-controls", "label": "Soft controls", "definition": "Rounded buttons and inputs, flat cards and a quiet top nav.", "preview": {"type": "palette", "colors": ["#2f5fd0", "#ffffff", "#e5e7eb"]}, "tags": ["button", "input", "card", "nav", "soft"]},
+        {"id": "crisp-controls", "label": "Crisp controls", "definition": "Squared buttons and inputs with clear borders and dense cards.", "preview": {"type": "palette", "colors": ["#1d4ed8", "#f1f5f9", "#0f172a"]}, "tags": ["button", "input", "card", "nav", "crisp"]},
+        {"id": "sharp-outline", "label": "Sharp outline", "definition": "High-contrast outlined buttons, heavy input borders and boxed cards.", "preview": {"type": "shape", "radius": 0, "border": "3px solid #000000"}, "tags": ["button", "input", "card", "nav", "outline"]},
+        {"id": "pill-actions", "label": "Pill actions", "definition": "Fully rounded buttons, soft inputs and rounded cards with playful nav pills.", "preview": {"type": "palette", "colors": ["#7c3aed", "#fff7fb", "#06b6d4"]}, "tags": ["button", "input", "card", "nav", "pill"]},
+        {"id": "editorial-cards", "label": "Editorial cards", "definition": "Underlined inputs, text-link buttons and cards separated by hairlines.", "preview": {"type": "palette", "colors": ["#1a1a1a", "#fdfcf8", "#c7bfae"]}, "tags": ["button", "input", "card", "nav", "editorial"]},
+        {"id": "glass-controls", "label": "Glass controls", "definition": "Translucent cards, thin bordered inputs and a compact icon nav.", "preview": {"type": "palette", "colors": ["#ffffff33", "#5eead4", "#111827"]}, "tags": ["button", "input", "card", "nav", "glass"]},
+        {"id": "retro-controls", "label": "Retro controls", "definition": "Beveled buttons, boxed inputs, thick cards and menu-bar navigation.", "preview": {"type": "palette", "colors": ["#d9480f", "#fff8e7", "#1971c2"]}, "tags": ["button", "input", "card", "nav", "retro"]}
+      ]
+    }
+  ]
+}

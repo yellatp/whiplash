@@ -1,0 +1,17 @@
+{
+  "dimensions": [
+    {
+      "id": "elevation",
+      "label": "Elevation and surfaces",
+      "description": "Flat, soft shadow, hard shadow, glass or tonal layers.",
+      "default": "flat",
+      "options": [
+        {"id": "flat", "label": "Flat", "definition": "No shadow; hierarchy comes from borders and spacing.", "preview": {"type": "shape", "radius": 6, "border": "1px solid #9aa4b2"}, "tags": ["flat", "surface"], "data": {"shadow": "none", "style": "flat"}},
+        {"id": "soft", "label": "Soft shadow", "definition": "Low-contrast blurred shadow for gentle separation.", "preview": {"type": "swatch", "color": "#e8ecf4", "accent": "#ffffff"}, "tags": ["soft shadow", "surface"], "data": {"shadow": "0 1px 2px rgba(0,0,0,0.08), 0 4px 14px rgba(0,0,0,0.08)", "style": "soft"}},
+        {"id": "hard-shadow", "label": "Hard shadow", "definition": "Offset solid shadow with no blur for bold, graphic layers.", "preview": {"type": "swatch", "color": "#111111", "accent": "#ffe600"}, "tags": ["hard shadow", "surface"], "data": {"shadow": "4px 4px 0 rgba(0,0,0,0.85)", "style": "hard"}},
+        {"id": "glass", "label": "Glass", "definition": "Translucent surface with a light ring; keep text contrast checked on the final background.", "preview": {"type": "palette", "colors": ["#ffffff88", "#5eead4", "#111827"]}, "tags": ["glass", "surface"], "data": {"shadow": "0 8px 30px rgba(0,0,0,0.18)", "style": "glass"}},
+        {"id": "tonal", "label": "Tonal layers", "definition": "Stacked tonal surface shades without blur or offset.", "preview": {"type": "palette", "colors": ["#f8fafc", "#e2e8f0", "#cbd5e1"]}, "tags": ["tonal", "surface"], "data": {"shadow": "none", "style": "tonal"}}
+      ]
+    }
+  ]
+}

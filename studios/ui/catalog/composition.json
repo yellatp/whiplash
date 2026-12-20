@@ -1,0 +1,20 @@
+{
+  "dimensions": [
+    {
+      "id": "composition",
+      "label": "Composition",
+      "description": "Whitespace, hierarchy, alignment, rhythm, symmetry and focal points.",
+      "default": "generous-whitespace",
+      "options": [
+        {"id": "generous-whitespace", "label": "Generous whitespace", "definition": "Large gaps and few elements per screen, clear focal point, symmetrical rhythm.", "preview": {"type": "layout", "layout": "center", "cells": 2}, "tags": ["whitespace", "symmetry", "focal"]},
+        {"id": "balanced", "label": "Balanced", "definition": "Even spacing with moderate hierarchy and aligned columns.", "preview": {"type": "layout", "layout": "single", "cells": 3}, "tags": ["rhythm", "alignment", "hierarchy"]},
+        {"id": "asymmetric-focal", "label": "Asymmetric focal", "definition": "Off-center focal block with strong contrast in visual hierarchy.", "preview": {"type": "layout", "layout": "magazine", "cells": 4}, "tags": ["asymmetry", "focal", "hierarchy"]},
+        {"id": "dense-hierarchy", "label": "Dense hierarchy", "definition": "Many elements with tight whitespace and a clear top-down hierarchy.", "preview": {"type": "layout", "layout": "dashboard", "cells": 6}, "tags": ["dense", "hierarchy"]},
+        {"id": "playful-rhythm", "label": "Playful rhythm", "definition": "Repeating varied spacing with asymmetric offsets and a central focal point.", "preview": {"type": "layout", "layout": "bento", "cells": 5}, "tags": ["rhythm", "playful", "asymmetry"]},
+        {"id": "aligned-grid", "label": "Aligned grid", "definition": "Strict column alignment with equal rhythm and predictable whitespace.", "preview": {"type": "layout", "layout": "dashboard", "cells": 4}, "tags": ["alignment", "grid", "rhythm"]},
+        {"id": "centered-focal", "label": "Centered focal", "definition": "One dominant centered element with symmetrical margins.", "preview": {"type": "layout", "layout": "center", "cells": 1}, "tags": ["symmetry", "focal", "whitespace"]},
+        {"id": "asymmetric-flow", "label": "Asymmetric flow", "definition": "Flowing offset columns with moderate whitespace and an off-center focal image.", "preview": {"type": "layout", "layout": "masonry", "cells": 5}, "tags": ["asymmetry", "rhythm", "flow"]}
+      ]
+    }
+  ]
+}

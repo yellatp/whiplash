@@ -1,0 +1,22 @@
+{
+  "dimensions": [
+    {
+      "id": "layoutType",
+      "label": "Layout type",
+      "description": "How the page is arranged at a glance.",
+      "default": "single-column",
+      "options": [
+        {"id": "single-column", "label": "Single column", "definition": "One reading column with wide margins, good for articles and forms.", "preview": {"type": "layout", "layout": "single", "cells": 3}, "tags": ["reading", "column"]},
+        {"id": "sidebar-content", "label": "Sidebar plus content", "definition": "Persistent navigation sidebar with a main content pane.", "preview": {"type": "layout", "layout": "sidebar", "cells": 4}, "tags": ["navigation", "app"]},
+        {"id": "dashboard-grid", "label": "Dashboard grid", "definition": "Dense grid of cards and metrics for monitoring.", "preview": {"type": "layout", "layout": "dashboard", "cells": 6}, "tags": ["metrics", "grid"]},
+        {"id": "split-screen", "label": "Split screen", "definition": "Two equal panes side by side for comparison or preview.", "preview": {"type": "layout", "layout": "split", "cells": 2}, "tags": ["compare", "two-pane"]},
+        {"id": "bento", "label": "Bento", "definition": "Mixed-size tiles arranged in a balanced box grid.", "preview": {"type": "layout", "layout": "bento", "cells": 5}, "tags": ["tiles", "marketing"]},
+        {"id": "magazine", "label": "Magazine", "definition": "Asymmetric multi-column layout with strong focal blocks.", "preview": {"type": "layout", "layout": "magazine", "cells": 5}, "tags": ["editorial", "columns"]},
+        {"id": "centered-card", "label": "Centered card", "definition": "Single focused card in the middle of the viewport.", "preview": {"type": "layout", "layout": "center", "cells": 1}, "tags": ["focus", "auth"]},
+        {"id": "kanban", "label": "Kanban", "definition": "Columns of status cards moved by drag or menus.", "preview": {"type": "layout", "layout": "kanban", "cells": 3}, "tags": ["workflow", "columns"]},
+        {"id": "masonry", "label": "Masonry", "definition": "Variable-height tiles packed into columns.", "preview": {"type": "layout", "layout": "masonry", "cells": 5}, "tags": ["gallery", "uneven"]},
+        {"id": "holy-grail", "label": "Holy grail", "definition": "Header, footer, two sidebars and a central content column.", "preview": {"type": "layout", "layout": "holy", "cells": 5}, "tags": ["three-column", "classic"]}
+      ]
+    }
+  ]
+}

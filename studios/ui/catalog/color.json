@@ -1,0 +1,396 @@
+{
+  "dimensions": [
+    {
+      "id": "color",
+      "label": "Color",
+      "description": "Harmony type, semantic roles, light or dark mode, and contrast against WCAG 2.2 AA and AAA.",
+      "default": "cool-blue-light",
+      "options": [
+        {
+          "id": "cool-blue-light",
+          "label": "Cool blue, light",
+          "definition": "Analogous cool palette in light mode with 12.9:1 text contrast (AA and AAA pass).",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#2f5fd0",
+              "#ffffff",
+              "#16181d",
+              "#7a4bd1",
+              "#1f7a4d"
+            ]
+          },
+          "tags": [
+            "analogous",
+            "light",
+            "AA",
+            "AAA",
+            "primary",
+            "surface",
+            "text",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "data": {
+            "primary": "#2f5fd0",
+            "surface": "#ffffff",
+            "background": "#f5f6f8",
+            "text": "#16181d",
+            "success": "#1f7a4d",
+            "warning": "#a86500",
+            "danger": "#b3261e",
+            "accent": "#7a4bd1",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "ink-paper",
+          "label": "Ink on paper, light",
+          "definition": "Monochrome warm palette for editorial layouts in light mode; text contrast checked against WCAG 2.2 AA and AAA.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#1f2937",
+              "#fdfcf8",
+              "#1a1a1a",
+              "#5b4636"
+            ]
+          },
+          "tags": [
+            "monochrome",
+            "light",
+            "AA",
+            "AAA",
+            "surface",
+            "text"
+          ],
+          "data": {
+            "primary": "#1f2937",
+            "surface": "#fdfcf8",
+            "background": "#f3f0e8",
+            "text": "#1a1a1a",
+            "success": "#2f6b4f",
+            "warning": "#9a6700",
+            "danger": "#a33327",
+            "accent": "#5b4636",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "high-contrast-yellow",
+          "label": "High contrast yellow, light",
+          "definition": "Complementary black and yellow with contrast checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#111111",
+              "#ffffff",
+              "#ffe600",
+              "#1d4ed8"
+            ]
+          },
+          "tags": [
+            "complementary",
+            "light",
+            "AA",
+            "AAA",
+            "danger",
+            "warning"
+          ],
+          "data": {
+            "primary": "#111111",
+            "surface": "#ffffff",
+            "background": "#ffe600",
+            "text": "#000000",
+            "success": "#0b6b3a",
+            "warning": "#8a4b00",
+            "danger": "#b00020",
+            "accent": "#1d4ed8",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "candy-triadic",
+          "label": "Candy triadic, light",
+          "definition": "Triadic violet, cyan and rose palette in light mode; contrast is checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#7c3aed",
+              "#fff7fb",
+              "#1f1633",
+              "#06b6d4",
+              "#e11d48"
+            ]
+          },
+          "tags": [
+            "triadic",
+            "light",
+            "AA",
+            "primary",
+            "accent",
+            "danger"
+          ],
+          "data": {
+            "primary": "#7c3aed",
+            "surface": "#ffffff",
+            "background": "#fff7fb",
+            "text": "#1f1633",
+            "success": "#059669",
+            "warning": "#d97706",
+            "danger": "#e11d48",
+            "accent": "#06b6d4",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "corporate-blue",
+          "label": "Corporate blue, light",
+          "definition": "Monochrome blue roles with contrast checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#1d4ed8",
+              "#ffffff",
+              "#0f172a",
+              "#0369a1",
+              "#15803d"
+            ]
+          },
+          "tags": [
+            "monochrome",
+            "light",
+            "AA",
+            "AAA",
+            "primary",
+            "surface",
+            "text"
+          ],
+          "data": {
+            "primary": "#1d4ed8",
+            "surface": "#ffffff",
+            "background": "#f1f5f9",
+            "text": "#0f172a",
+            "success": "#15803d",
+            "warning": "#b45309",
+            "danger": "#b91c1c",
+            "accent": "#0369a1",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "retro-complementary",
+          "label": "Retro complementary, light",
+          "definition": "Warm orange and blue complementary pair on cream in light mode.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#d9480f",
+              "#fff8e7",
+              "#2b1d0e",
+              "#1971c2"
+            ]
+          },
+          "tags": [
+            "complementary",
+            "light",
+            "AA",
+            "warning",
+            "accent"
+          ],
+          "data": {
+            "primary": "#d9480f",
+            "surface": "#fff8e7",
+            "background": "#ffe8cc",
+            "text": "#2b1d0e",
+            "success": "#2b8a3e",
+            "warning": "#e67700",
+            "danger": "#c92a2a",
+            "accent": "#1971c2",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "earth-analogous",
+          "label": "Earth analogous, light",
+          "definition": "Analogous olive and clay palette in light mode with contrast checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#5b6c3f",
+              "#fbf8f1",
+              "#26221a",
+              "#8a6f4d"
+            ]
+          },
+          "tags": [
+            "analogous",
+            "light",
+            "AA",
+            "AAA",
+            "surface",
+            "text"
+          ],
+          "data": {
+            "primary": "#5b6c3f",
+            "surface": "#fbf8f1",
+            "background": "#f0ebe0",
+            "text": "#26221a",
+            "success": "#4f7a3a",
+            "warning": "#a3691f",
+            "danger": "#9c3b2e",
+            "accent": "#8a6f4d",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "neon-dark",
+          "label": "Neon analog, dark",
+          "definition": "Dark mode with contrast checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#5eead4",
+              "#111827",
+              "#e5e7eb",
+              "#a78bfa",
+              "#fb7185"
+            ]
+          },
+          "tags": [
+            "analogous",
+            "dark",
+            "AA",
+            "primary",
+            "surface",
+            "text",
+            "accent"
+          ],
+          "data": {
+            "primary": "#5eead4",
+            "surface": "#111827",
+            "background": "#030712",
+            "text": "#e5e7eb",
+            "success": "#22c55e",
+            "warning": "#f59e0b",
+            "danger": "#fb7185",
+            "accent": "#a78bfa",
+            "mode": "dark"
+          }
+        },
+        {
+          "id": "luxe-monochrome-dark",
+          "label": "Luxe monochrome, dark",
+          "definition": "Dark monochrome with contrast checked against WCAG 2.2 AA and AAA in the studio.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#d4af37",
+              "#1c1b19",
+              "#f4f1ea",
+              "#c9c2b6"
+            ]
+          },
+          "tags": [
+            "monochrome",
+            "dark",
+            "AA",
+            "AAA",
+            "primary",
+            "surface",
+            "text"
+          ],
+          "data": {
+            "primary": "#d4af37",
+            "surface": "#1c1b19",
+            "background": "#0f0f0e",
+            "text": "#f4f1ea",
+            "success": "#7fa37a",
+            "warning": "#c9973f",
+            "danger": "#c05a4a",
+            "accent": "#c9c2b6",
+            "mode": "dark"
+          }
+        },
+        {
+          "id": "steel-monochrome",
+          "label": "Steel monochrome, light",
+          "definition": "Grey monochrome roles for industrial dashboards in light mode; AA and AAA pass.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#475569",
+              "#ffffff",
+              "#111827",
+              "#64748b",
+              "#1f7a4d"
+            ]
+          },
+          "tags": [
+            "monochrome",
+            "light",
+            "AA",
+            "AAA",
+            "primary",
+            "surface",
+            "text",
+            "warning",
+            "danger"
+          ],
+          "data": {
+            "primary": "#475569",
+            "surface": "#ffffff",
+            "background": "#f1f3f5",
+            "text": "#111827",
+            "success": "#2f6f4f",
+            "warning": "#936a00",
+            "danger": "#a12c2c",
+            "accent": "#64748b",
+            "mode": "light"
+          }
+        },
+        {
+          "id": "dual-tone-both",
+          "label": "Dual tone, light and dark",
+          "definition": "Paired light and dark palettes (both modes) from one analogous hue family, each checked against WCAG 2.2 AA and AAA.",
+          "preview": {
+            "type": "palette",
+            "colors": [
+              "#1d4ed8",
+              "#ffffff",
+              "#0f172a",
+              "#60a5fa",
+              "#0b1020"
+            ]
+          },
+          "tags": [
+            "both",
+            "light",
+            "dark",
+            "analogous",
+            "AA",
+            "AAA",
+            "primary",
+            "surface",
+            "text",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "data": {
+            "primary": "#1d4ed8",
+            "surface": "#ffffff",
+            "background": "#f1f5f9",
+            "text": "#0f172a",
+            "success": "#15803d",
+            "warning": "#b45309",
+            "danger": "#b91c1c",
+            "accent": "#0369a1",
+            "mode": "both"
+          }
+        }
+      ]
+    }
+  ]
+}

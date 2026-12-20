@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    {
+      "id": "iconography",
+      "label": "Iconography and imagery",
+      "description": "Outline, filled or duotone icons; photo, illustration, abstract or no imagery.",
+      "default": "outline",
+      "options": [
+        {"id": "outline", "label": "Outline icons", "definition": "Thin stroke icons with open shapes and no image style implied.", "preview": {"type": "icon", "glyph": "○"}, "tags": ["outline", "icons"]},
+        {"id": "filled", "label": "Filled icons", "definition": "Solid silhouette icons with strong visual weight.", "preview": {"type": "icon", "glyph": "●"}, "tags": ["filled", "icons"]},
+        {"id": "duotone", "label": "Duotone icons", "definition": "Two-tone icons pairing an accent shape with a neutral base.", "preview": {"type": "palette", "colors": ["#2f5fd0", "#c7d2fe"]}, "tags": ["duotone", "icons"]},
+        {"id": "photo", "label": "Photography", "definition": "Real photography as the primary imagery; crop ratios stay consistent.", "preview": {"type": "swatch", "color": "#334155", "accent": "#93c5fd"}, "tags": ["photo", "imagery"]},
+        {"id": "illustration", "label": "Illustration", "definition": "Drawn spot illustrations with a consistent line weight and palette.", "preview": {"type": "palette", "colors": ["#fde68a", "#fca5a5", "#93c5fd"]}, "tags": ["illustration", "imagery"]},
+        {"id": "abstract", "label": "Abstract shapes", "definition": "Geometric or gradient shapes without representational subjects.", "preview": {"type": "palette", "colors": ["#7c3aed", "#06b6d4", "#f472b6"]}, "tags": ["abstract", "imagery"]},
+        {"id": "none", "label": "No imagery", "definition": "Type and layout carry the page; no icons or photos are added.", "preview": {"type": "shape", "radius": 4, "border": "1px dashed #9aa4b2"}, "tags": ["none", "imagery", "icons"]}
+      ]
+    }
+  ]
+}

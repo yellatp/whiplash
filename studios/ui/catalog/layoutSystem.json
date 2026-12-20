@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    {
+      "id": "layoutSystem",
+      "label": "Layout system",
+      "description": "Grid or flex mechanics, spacing scale and density.",
+      "default": "flex-8",
+      "options": [
+        {"id": "flex-8", "label": "Flex, 8pt scale", "definition": "Flexbox with an 8pt spacing scale, 2 breakpoints and comfortable density.", "preview": {"type": "layout", "layout": "single", "cells": 3}, "tags": ["flex", "8pt", "comfortable"], "data": {"containerWidth": "72rem", "breakpoints": ["40rem", "64rem"], "spacingUnit": 8, "density": "comfortable"}},
+        {"id": "flex-4", "label": "Flex, 4pt scale", "definition": "Flexbox with a 4pt spacing scale and compact density for tight layouts.", "preview": {"type": "layout", "layout": "split", "cells": 2}, "tags": ["flex", "4pt", "compact"], "data": {"containerWidth": "64rem", "breakpoints": ["36rem", "60rem"], "spacingUnit": 4, "density": "compact"}},
+        {"id": "grid-8", "label": "Grid 8 columns, 8pt", "definition": "8-column CSS grid with 8pt spacing, wide container and 3 breakpoints.", "preview": {"type": "layout", "layout": "bento", "cells": 4}, "tags": ["grid", "8pt", "columns-8"], "data": {"containerWidth": "80rem", "breakpoints": ["40rem", "64rem", "80rem"], "spacingUnit": 8, "density": "comfortable"}},
+        {"id": "grid-12", "label": "Grid 12 columns, 8pt", "definition": "12-column CSS grid with 8pt spacing for editorial and app layouts.", "preview": {"type": "layout", "layout": "magazine", "cells": 6}, "tags": ["grid", "8pt", "columns-12"], "data": {"containerWidth": "84rem", "breakpoints": ["40rem", "64rem", "88rem"], "spacingUnit": 8, "density": "comfortable"}},
+        {"id": "grid-4", "label": "Grid 4 columns, 4pt", "definition": "4-column grid with 4pt spacing, suitable for dense dashboards.", "preview": {"type": "layout", "layout": "dashboard", "cells": 6}, "tags": ["grid", "4pt", "columns-4"], "data": {"containerWidth": "76rem", "breakpoints": ["40rem", "64rem", "80rem"], "spacingUnit": 4, "density": "compact"}},
+        {"id": "dense-4", "label": "Dense grid, custom 4pt", "definition": "Custom 6-column grid with 4pt spacing and dense data tables in mind.", "preview": {"type": "layout", "layout": "dashboard", "cells": 8}, "tags": ["grid", "custom", "dense"], "data": {"containerWidth": "90rem", "breakpoints": ["48rem", "72rem", "96rem"], "spacingUnit": 4, "density": "dense"}},
+        {"id": "comfortable-8", "label": "Wide flex, 8pt airy", "definition": "Wide container with flex rows, 8pt spacing and airy density.", "preview": {"type": "layout", "layout": "center", "cells": 2}, "tags": ["flex", "8pt", "airy"], "data": {"containerWidth": "68rem", "breakpoints": ["44rem", "70rem"], "spacingUnit": 8, "density": "airy"}}
+      ]
+    }
+  ]
+}

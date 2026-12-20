@@ -1,0 +1,15 @@
+{
+  "dimensions": [
+    {
+      "id": "motion",
+      "label": "Motion",
+      "description": "None, subtle or expressive motion with an easing and duration scale.",
+      "default": "subtle",
+      "options": [
+        {"id": "none", "label": "None", "definition": "No transitions or animation; duration 0ms and linear easing.", "preview": {"type": "motion", "duration": "0.001ms", "easing": "linear"}, "tags": ["none", "duration-0", "easing-linear"], "data": {"duration": "0ms", "easing": "linear"}},
+        {"id": "subtle", "label": "Subtle", "definition": "Short ease-out transitions for hover and enter states; duration 160ms.", "preview": {"type": "motion", "duration": "160ms", "easing": "cubic-bezier(0.2, 0, 0, 1)"}, "tags": ["subtle", "duration-160ms", "easing-ease-out"], "data": {"duration": "160ms", "easing": "cubic-bezier(0.2, 0, 0, 1)"}},
+        {"id": "expressive", "label": "Expressive", "definition": "Longer spring-like easing for emphasis; duration 320ms, respects reduced-motion.", "preview": {"type": "motion", "duration": "320ms", "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"}, "tags": ["expressive", "duration-320ms", "easing-spring"], "data": {"duration": "320ms", "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "dimensions": [
+    {
+      "id": "artDirection",
+      "label": "Art direction",
+      "description": "A preset sets many fields at once. Override any field afterward.",
+      "default": "minimalist",
+      "options": [
+        {
+          "id": "minimalist",
+          "label": "Minimalist",
+          "definition": "Quiet surfaces, system sans type, generous whitespace and a single accent color.",
+          "preview": {"type": "palette", "colors": ["#ffffff", "#f5f6f8", "#16181d", "#2f5fd0"]},
+          "tags": ["clean", "calm", "whitespace"],
+          "sets": {"layoutType": "single-column", "layoutSystem": "flex-8", "composition": "generous-whitespace", "color": "cool-blue-light", "typography": "humanist-pair", "borders": "soft-radius", "elevation": "flat", "texture": "none", "iconography": "outline", "motion": "subtle", "components": "soft-controls"}
+        },
+        {
+          "id": "editorial",
+          "label": "Editorial",
+          "definition": "Serif headlines, hairline rules, magazine grid and asymmetric focal points.",
+          "preview": {"type": "palette", "colors": ["#fdfcf8", "#f3f0e8", "#1a1a1a", "#5b4636"]},
+          "tags": ["serif", "magazine", "asymmetry"],
+          "sets": {"layoutType": "magazine", "layoutSystem": "grid-12", "composition": "asymmetric-focal", "color": "ink-paper", "typography": "serif-editorial", "borders": "hairline", "elevation": "flat", "texture": "paper", "iconography": "duotone", "motion": "subtle", "components": "editorial-cards"}
+        },
+        {
+          "id": "brutalist",
+          "label": "Brutalist",
+          "definition": "Raw black outlines, hard shadows, dense hierarchy and no motion.",
+          "preview": {"type": "palette", "colors": ["#ffe600", "#ffffff", "#000000", "#1d4ed8"]},
+          "tags": ["raw", "heavy-outline", "hard-shadow"],
+          "sets": {"layoutType": "bento", "layoutSystem": "grid-12", "composition": "dense-hierarchy", "color": "high-contrast-yellow", "typography": "grotesque-display", "borders": "heavy-outline", "elevation": "hard-shadow", "texture": "none", "iconography": "filled", "motion": "none", "components": "sharp-outline"}
+        },
+        {
+          "id": "playful",
+          "label": "Playful",
+          "definition": "Rounded geometry, candy palette, pill controls and expressive motion.",
+          "preview": {"type": "palette", "colors": ["#7c3aed", "#fff7fb", "#06b6d4", "#e11d48"]},
+          "tags": ["colorful", "rounded", "expressive"],
+          "sets": {"layoutType": "bento", "layoutSystem": "grid-8", "composition": "playful-rhythm", "color": "candy-triadic", "typography": "rounded-geometric", "borders": "pill-radius", "elevation": "soft", "texture": "subtle-noise", "iconography": "filled", "motion": "expressive", "components": "pill-actions"}
+        },
+        {
+          "id": "corporate",
+          "label": "Corporate",
+          "definition": "Trustworthy blue palette, sidebar content layout, aligned grid and soft elevation.",
+          "preview": {"type": "palette", "colors": ["#1d4ed8", "#ffffff", "#0f172a", "#0369a1"]},
+          "tags": ["professional", "sidebar", "aligned"],
+          "sets": {"layoutType": "sidebar-content", "layoutSystem": "grid-12", "composition": "aligned-grid", "color": "corporate-blue", "typography": "neo-grotesque", "borders": "soft-radius", "elevation": "soft", "texture": "none", "iconography": "outline", "motion": "subtle", "components": "crisp-controls"}
+        },
+        {
+          "id": "retro",
+          "label": "Retro",
+          "definition": "Warm complementary colors, slab type, film grain and hard shadows.",
+          "preview": {"type": "palette", "colors": ["#d9480f", "#fff8e7", "#1971c2", "#2b1d0e"]},
+          "tags": ["vintage", "slab", "grain"],
+          "sets": {"layoutType": "magazine", "layoutSystem": "grid-12", "composition": "centered-focal", "color": "retro-complementary", "typography": "slab-retro", "borders": "hard-edge", "elevation": "hard-shadow", "texture": "film-grain", "iconography": "duotone", "motion": "subtle", "components": "retro-controls"}
+        },
+        {
+          "id": "organic",
+          "label": "Organic",
+          "definition": "Earth tones, flowing masonry, soft organic radii and tonal layers.",
+          "preview": {"type": "palette", "colors": ["#5b6c3f", "#fbf8f1", "#8a6f4d", "#4f7a3a"]},
+          "tags": ["natural", "masonry", "tonal"],
+          "sets": {"layoutType": "masonry", "layoutSystem": "flex-4", "composition": "asymmetric-flow", "color": "earth-analogous", "typography": "humanist-organic", "borders": "organic-radius", "elevation": "tonal", "texture": "paper", "iconography": "duotone", "motion": "subtle", "components": "soft-controls"}
+        },
+        {
+          "id": "high-tech",
+          "label": "High-tech",
+          "definition": "Dark neon palette, mono technical type, glass surfaces and expressive motion.",
+          "preview": {"type": "palette", "colors": ["#5eead4", "#111827", "#a78bfa", "#030712"]},
+          "tags": ["dark", "neon", "glass"],
+          "sets": {"layoutType": "dashboard", "layoutSystem": "grid-8", "composition": "dense-hierarchy", "color": "neon-dark", "typography": "mono-technical", "borders": "sharp-cut", "elevation": "glass", "texture": "subtle-noise", "iconography": "outline", "motion": "expressive", "components": "glass-controls"}
+        },
+        {
+          "id": "luxury",
+          "label": "Luxury",
+          "definition": "Dark monochrome with gold accent, high-contrast serif and centered cards.",
+          "preview": {"type": "palette", "colors": ["#0f0f0e", "#1c1b19", "#d4af37", "#f4f1ea"]},
+          "tags": ["dark", "serif", "refined"],
+          "sets": {"layoutType": "centered-card", "layoutSystem": "comfortable-8", "composition": "generous-whitespace", "color": "luxe-monochrome-dark", "typography": "luxury-serif", "borders": "hairline", "elevation": "flat", "texture": "paper", "iconography": "outline", "motion": "subtle", "components": "editorial-cards"}
+        },
+        {
+          "id": "industrial",
+          "label": "Industrial",
+          "definition": "Steel monochrome, condensed grotesque type, halftone texture and tonal panels.",
+          "preview": {"type": "palette", "colors": ["#475569", "#ffffff", "#111827", "#64748b"]},
+          "tags": ["steel", "condensed", "halftone"],
+          "sets": {"layoutType": "dashboard", "layoutSystem": "dense-4", "composition": "aligned-grid", "color": "steel-monochrome", "typography": "grotesque-condensed", "borders": "heavy-outline", "elevation": "tonal", "texture": "halftone", "iconography": "filled", "motion": "none", "components": "sharp-outline"}
+        }
+      ]
+    }
+  ]
+}

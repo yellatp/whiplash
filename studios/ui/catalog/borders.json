@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    {
+      "id": "borders",
+      "label": "Borders and shape",
+      "description": "Radius scale, border width and style, and outline versus hairline or heavy rules.",
+      "default": "soft-radius",
+      "options": [
+        {"id": "soft-radius", "label": "Soft radius", "definition": "Medium 8px radius scale with a 1px solid hairline border.", "preview": {"type": "shape", "radius": 8, "border": "1px solid #9aa4b2"}, "tags": ["radius", "border", "hairline"], "data": {"radius": 8, "borderWidth": "1px", "borderStyle": "solid", "radiusScale": [0, 4, 8, 12, 16]}},
+        {"id": "hairline", "label": "Hairline outline", "definition": "Sharp 2px radius with a thin outline for editorial surfaces.", "preview": {"type": "shape", "radius": 2, "border": "1px solid #1a1a1a"}, "tags": ["radius", "outline", "hairline"], "data": {"radius": 2, "borderWidth": "1px", "borderStyle": "solid", "radiusScale": [0, 2, 2, 3, 4]}},
+        {"id": "heavy-outline", "label": "Heavy outline", "definition": "Square corners with a heavy 3px solid outline and a wide radius scale.", "preview": {"type": "shape", "radius": 0, "border": "3px solid #000000"}, "tags": ["radius", "border", "heavy", "outline"], "data": {"radius": 0, "borderWidth": "3px", "borderStyle": "solid", "radiusScale": [0, 0, 0, 0, 0]}},
+        {"id": "pill-radius", "label": "Pill radius", "definition": "Fully rounded 24px controls with a 1px solid border.", "preview": {"type": "shape", "radius": 24, "border": "1px solid #7c3aed"}, "tags": ["radius", "border", "pill"], "data": {"radius": 24, "borderWidth": "1px", "borderStyle": "solid", "radiusScale": [0, 12, 24, 28, 32]}},
+        {"id": "hard-edge", "label": "Hard edge", "definition": "Zero radius with a 2px solid border for retro panels.", "preview": {"type": "shape", "radius": 0, "border": "2px solid #2b1d0e"}, "tags": ["radius", "border", "heavy"], "data": {"radius": 0, "borderWidth": "2px", "borderStyle": "solid", "radiusScale": [0, 0, 0, 2, 2]}},
+        {"id": "organic-radius", "label": "Organic radius", "definition": "Asymmetric 16px radius scale with a 1px solid border.", "preview": {"type": "shape", "radius": 16, "border": "1px solid #5b6c3f"}, "tags": ["radius", "border", "organic"], "data": {"radius": 16, "borderWidth": "1px", "borderStyle": "solid", "radiusScale": [0, 6, 14, 22, 30]}},
+        {"id": "sharp-cut", "label": "Sharp cut", "definition": "Cut 4px radius with a 1px solid outline for technical surfaces.", "preview": {"type": "shape", "radius": 4, "border": "1px solid #5eead4"}, "tags": ["radius", "outline", "sharp"], "data": {"radius": 4, "borderWidth": "1px", "borderStyle": "solid", "radiusScale": [0, 2, 4, 6, 8]}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dimensions": [
+    {
+      "id": "texture",
+      "label": "Grain and texture",
+      "description": "None, subtle noise, film grain, paper or halftone with an intensity control.",
+      "default": "none",
+      "options": [
+        {"id": "none", "label": "None", "definition": "Clean surfaces with no grain; intensity 0.", "preview": {"type": "swatch", "color": "#f5f6f8", "accent": "#ffffff"}, "tags": ["texture", "intensity-0"], "data": {"texture": "none", "intensity": 0}},
+        {"id": "subtle-noise", "label": "Subtle noise", "definition": "Fine grain at low intensity, visible only on large surfaces.", "preview": {"type": "palette", "colors": ["#e5e7eb", "#d1d5db", "#9ca3af"]}, "tags": ["noise", "texture", "intensity-low"], "data": {"texture": "noise", "intensity": 0.15}},
+        {"id": "film-grain", "label": "Film grain", "definition": "Medium grain reminiscent of analog film; intensity medium.", "preview": {"type": "palette", "colors": ["#c7bfae", "#9c8f7a", "#4a4034"]}, "tags": ["film grain", "texture", "intensity-medium"], "data": {"texture": "film", "intensity": 0.35}},
+        {"id": "paper", "label": "Paper", "definition": "Warm fiber texture at low intensity for editorial surfaces.", "preview": {"type": "palette", "colors": ["#fdfcf8", "#f3f0e8", "#e7e1d3"]}, "tags": ["paper", "texture", "intensity-low"], "data": {"texture": "paper", "intensity": 0.2}},
+        {"id": "halftone", "label": "Halftone", "definition": "Dot-screen texture at medium intensity for print-inspired accents.", "preview": {"type": "palette", "colors": ["#111827", "#6b7280", "#e5e7eb"]}, "tags": ["halftone", "texture", "intensity-medium"], "data": {"texture": "halftone", "intensity": 0.45}},
+        {"id": "heavy-grain", "label": "Heavy grain", "definition": "Strong grain at high intensity; use on small focal areas only.", "preview": {"type": "palette", "colors": ["#4b5563", "#1f2937", "#111827"]}, "tags": ["noise", "texture", "intensity-high"], "data": {"texture": "noise", "intensity": 0.7}}
+      ]
+    }
+  ]
+}

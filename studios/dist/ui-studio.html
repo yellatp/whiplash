@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI design studio</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --ink: #16181d;
+  --muted: #4b5563;
+  --line: #d5dae2;
+  --accent: #2f5fd0;
+  --accent-ink: #ffffff;
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --panel: #191c23;
+    --ink: #f2f4f8;
+    --muted: #b6bdcb;
+    --line: #333a47;
+    --accent: #7aa2ff;
+    --accent-ink: #0b1020;
+  }
+}
+html[data-theme="light"] { --bg: #f5f6f8; --panel: #ffffff; --ink: #16181d; --muted: #4b5563; --line: #d5dae2; --accent: #2f5fd0; --accent-ink: #ffffff; }
+html[data-theme="dark"] { --bg: #111318; --panel: #191c23; --ink: #f2f4f8; --muted: #b6bdcb; --line: #333a47; --accent: #7aa2ff; --accent-ink: #0b1020; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header.top h1 { font-size: 18px; margin: 0; }
+header.top .brand { color: var(--muted); font-size: 13px; }
+header.top .spacer { flex: 1; }
+.layout { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+section.panel h2 { font-size: 15px; margin: 0 0 8px; }
+section.panel h3 { font-size: 14px; margin: 10px 0 6px; }
+.muted { color: var(--muted); font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dim { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.dim-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dim-head h3 { margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 8px; }
+.tile { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--panel); text-align: left; min-height: 78px; display: flex; flex-direction: column; gap: 4px; }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.tile .tile-label { font-size: 12px; font-weight: 600; }
+.tile .tile-def { display: none; font-size: 11px; color: var(--muted); margin: 0; }
+.tile:hover .tile-def, .tile:focus-within .tile-def { display: block; }
+.tile .lock { position: absolute; top: 4px; right: 4px; font-size: 11px; padding: 1px 5px; }
+.tile .lock[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pv { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 6px; overflow: hidden; font-size: 11px; }
+.pv-swatch { width: 100%; height: 34px; }
+.pv-palette { gap: 2px; }
+.pv-dot { width: 14px; height: 24px; border-radius: 3px; display: inline-block; }
+.pv-type { font-size: 22px; line-height: 1; }
+.pv-shape { padding: 4px 8px; }
+.pv-motion { width: 100%; background: var(--line); height: 10px; border-radius: 99px; justify-content: flex-start; }
+.pv-motion-bar { display: block; width: 30%; height: 100%; background: var(--accent); border-radius: 99px; animation: pv-slide 1.2s infinite alternate; }
+@keyframes pv-slide { from { transform: translateX(0); } to { transform: translateX(230%); } }
+.pv-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; width: 100%; height: 34px; padding: 3px; background: var(--line); }
+.pv-layout i { display: block; background: var(--panel); border-radius: 2px; }
+.pv-layout-sidebar { grid-template-columns: 1fr 2fr; }
+.pv-layout-dashboard { grid-template-columns: repeat(3, 1fr); }
+.pv-wireframe { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 34px; }
+.pv-wireframe i { display: block; background: var(--line); border-radius: 2px; flex: 1; }
+.pv-node { padding: 2px 7px; border: 1.5px solid var(--accent); border-radius: 99px; }
+.pv-node-error { border-color: #b3261e; color: #b3261e; }
+.pv-node-empty { border-style: dashed; }
+.pv-node-end { border-radius: 4px; background: var(--accent); color: var(--accent-ink); }
+.pv-badge { padding: 2px 7px; border-radius: 99px; background: var(--line); }
+.pv-storage { flex-direction: column; border: 1px solid var(--line); padding: 3px 6px; width: 100%; }
+.pv-chart { align-items: flex-end; gap: 2px; height: 34px; width: 100%; }
+.pv-chart i { display: block; width: 12%; background: var(--accent); border-radius: 2px 2px 0 0; }
+.pv-icon { font-size: 20px; }
+#vocab-panel { min-height: 42px; font-size: 13px; }
+.sample-app { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--color-surface, var(--panel)); color: var(--color-text, var(--ink)); font-family: var(--typography-font-family, var(--font)); }
+.sample-app nav { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--color-border, var(--line)); background: var(--color-primary, var(--accent)); color: var(--color-surface, #fff); }
+.sample-app main { padding: 18px; }
+.sample-app h1 { font-family: var(--typography-heading-family, var(--font)); font-size: calc(1.4rem * var(--typography-scale-ratio, 1.25)); margin: 0 0 8px; letter-spacing: var(--typography-letter-spacing, 0); }
+.sample-app .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--layout-spacing-unit, 8px); margin-top: 12px; }
+.sample-app .card { border: var(--border-width, 1px) var(--border-style, solid) var(--color-border, var(--line)); border-radius: var(--radius-md, 8px); padding: 12px; box-shadow: var(--elevation-shadow, none); background: var(--color-surface, var(--panel)); }
+.sample-app .btn { border: 0; border-radius: var(--radius-md, 8px); padding: 8px 12px; background: var(--color-primary, var(--accent)); color: var(--color-surface, #fff); }
+.sample-app input { border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); padding: 6px 8px; }
+.sample-app .muted { color: var(--color-muted, var(--muted)); }
+.sample-app .row { margin-top: var(--layout-spacing-unit, 8px); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+textarea { width: 100%; min-height: 170px; font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: var(--bg); }
+svg.diagram { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+svg.diagram text { fill: var(--ink); font-size: 11px; font-family: var(--font); }
+svg.diagram .nodebox { fill: var(--panel); stroke: var(--accent); stroke-width: 1.5; }
+svg.diagram .nodebox.error { stroke: #b3261e; }
+svg.diagram .nodebox.empty { stroke-dasharray: 4 3; }
+svg.diagram .nodebox.end { fill: var(--accent); }
+svg.diagram .edge { stroke: var(--muted); stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+.field-table input, .field-table select { width: 100%; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.wf { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); }
+.wf-block { border: 1px dashed var(--line); border-radius: 4px; padding: 8px; margin-bottom: 6px; font-size: 12px; text-align: center; background: var(--panel); }
+.label { font-size: 12px; color: var(--muted); display: block; margin-top: 6px; }
+.inline-input { width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.msg { font-size: 13px; margin-top: 6px; }
+.msg.bad { color: #b3261e; }
+.msg.good { color: #1f7a4d; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to studio</a>
+<div id="app"></div>
+<noscript>This studio needs JavaScript. Open this offline HTML file in a browser with scripting enabled.</noscript>
+<script>
+window.FK_BRAND = {"name":"forge-kit","tagline":"Forged in real builds. Lean by design.","specs_dir":".forge-kit/specs","state_dir":".forge-kit"};
+window.FK_STUDIO = "ui";
+window.FK_CATALOG = {"dimensions":[{"id":"artDirection","label":"Art direction","description":"A preset sets many fields at once. Override any field afterward.","default":"minimalist","options":[{"id":"minimalist","label":"Minimalist","definition":"Quiet surfaces, system sans type, generous whitespace and a single accent color.","preview":{"type":"palette","colors":["#ffffff","#f5f6f8","#16181d","#2f5fd0"]},"tags":["clean","calm","whitespace"],"sets":{"layoutType":"single-column","layoutSystem":"flex-8","composition":"generous-whitespace","color":"cool-blue-light","typography":"humanist-pair","borders":"soft-radius","elevation":"flat","texture":"none","iconography":"outline","motion":"subtle","components":"soft-controls"}},{"id":"editorial","label":"Editorial","definition":"Serif headlines, hairline rules, magazine grid and asymmetric focal points.","preview":{"type":"palette","colors":["#fdfcf8","#f3f0e8","#1a1a1a","#5b4636"]},"tags":["serif","magazine","asymmetry"],"sets":{"layoutType":"magazine","layoutSystem":"grid-12","composition":"asymmetric-focal","color":"ink-paper","typography":"serif-editorial","borders":"hairline","elevation":"flat","texture":"paper","iconography":"duotone","motion":"subtle","components":"editorial-cards"}},{"id":"brutalist","label":"Brutalist","definition":"Raw black outlines, hard shadows, dense hierarchy and no motion.","preview":{"type":"palette","colors":["#ffe600","#ffffff","#000000","#1d4ed8"]},"tags":["raw","heavy-outline","hard-shadow"],"sets":{"layoutType":"bento","layoutSystem":"grid-12","composition":"dense-hierarchy","color":"high-contrast-yellow","typography":"grotesque-display","borders":"heavy-outline","elevation":"hard-shadow","texture":"none","iconography":"filled","motion":"none","components":"sharp-outline"}},{"id":"playful","label":"Playful","definition":"Rounded geometry, candy palette, pill controls and expressive motion.","preview":{"type":"palette","colors":["#7c3aed","#fff7fb","#06b6d4","#e11d48"]},"tags":["colorful","rounded","expressive"],"sets":{"layoutType":"bento","layoutSystem":"grid-8","composition":"playful-rhythm","color":"candy-triadic","typography":"rounded-geometric","borders":"pill-radius","elevation":"soft","texture":"subtle-noise","iconography":"filled","motion":"expressive","components":"pill-actions"}},{"id":"corporate","label":"Corporate","definition":"Trustworthy blue palette, sidebar content layout, aligned grid and soft elevation.","preview":{"type":"palette","colors":["#1d4ed8","#ffffff","#0f172a","#0369a1"]},"tags":["professional","sidebar","aligned"],"sets":{"layoutType":"sidebar-content","layoutSystem":"grid-12","composition":"aligned-grid","color":"corporate-blue","typography":"neo-grotesque","borders":"soft-radius","elevation":"soft","texture":"none","iconography":"outline","motion":"subtle","components":"crisp-controls"}},{"id":"retro","label":"Retro","definition":"Warm complementary colors, slab type, film grain and hard shadows.","preview":{"type":"palette","colors":["#d9480f","#fff8e7","#1971c2","#2b1d0e"]},"tags":["vintage","slab","grain"],"sets":{"layoutType":"magazine","layoutSystem":"grid-12","composition":"centered-focal","color":"retro-complementary","typography":"slab-retro","borders":"hard-edge","elevation":"hard-shadow","texture":"film-grain","iconography":"duotone","motion":"subtle","components":"retro-controls"}},{"id":"organic","label":"Organic","definition":"Earth tones, flowing masonry, soft organic radii and tonal layers.","preview":{"type":"palette","colors":["#5b6c3f","#fbf8f1","#8a6f4d","#4f7a3a"]},"tags":["natural","masonry","tonal"],"sets":{"layoutType":"masonry","layoutSystem":"flex-4","composition":"asymmetric-flow","color":"earth-analogous","typography":"humanist-organic","borders":"organic-radius","elevation":"tonal","texture":"paper","iconography":"duotone","motion":"subtle","components":"soft-controls"}},{"id":"high-tech","label":"High-tech","definition":"Dark neon palette, mono technical type, glass surfaces and expressive motion.","preview":{"type":"palette","colors":["#5eead4","#111827","#a78bfa","#030712"]},"tags":["dark","neon","glass"],"sets":{"layoutType":"dashboard","layoutSystem":"grid-8","composition":"dense-hierarchy","color":"neon-dark","typography":"mono-technical","borders":"sharp-cut","elevation":"glass","texture":"subtle-noise","iconography":"outline","motion":"expressive","components":"glass-controls"}},{"id":"luxury","label":"Luxury","definition":"Dark monochrome with gold accent, high-contrast serif and centered cards.","preview":{"type":"palette","colors":["#0f0f0e","#1c1b19","#d4af37","#f4f1ea"]},"tags":["dark","serif","refined"],"sets":{"layoutType":"centered-card","layoutSystem":"comfortable-8","composition":"generous-whitespace","color":"luxe-monochrome-dark","typography":"luxury-serif","borders":"hairline","elevation":"flat","texture":"paper","iconography":"outline","motion":"subtle","components":"editorial-cards"}},{"id":"industrial","label":"Industrial","definition":"Steel monochrome, condensed grotesque type, halftone texture and tonal panels.","preview":{"type":"palette","colors":["#475569","#ffffff","#111827","#64748b"]},"tags":["steel","condensed","halftone"],"sets":{"layoutType":"dashboard","layoutSystem":"dense-4","composition":"aligned-grid","color":"steel-monochrome","typography":"grotesque-condensed","borders":"heavy-outline","elevation":"tonal","texture":"halftone","iconography":"filled","motion":"none","components":"sharp-outline"}}]},{"id":"borders","label":"Borders and shape","description":"Radius scale, border width and style, and outline versus hairline or heavy rules.","default":"soft-radius","options":[{"id":"soft-radius","label":"Soft radius","definition":"Medium 8px radius scale with a 1px solid hairline border.","preview":{"type":"shape","radius":8,"border":"1px solid #9aa4b2"},"tags":["radius","border","hairline"],"data":{"radius":8,"borderWidth":"1px","borderStyle":"solid","radiusScale":[0,4,8,12,16]}},{"id":"hairline","label":"Hairline outline","definition":"Sharp 2px radius with a thin outline for editorial surfaces.","preview":{"type":"shape","radius":2,"border":"1px solid #1a1a1a"},"tags":["radius","outline","hairline"],"data":{"radius":2,"borderWidth":"1px","borderStyle":"solid","radiusScale":[0,2,2,3,4]}},{"id":"heavy-outline","label":"Heavy outline","definition":"Square corners with a heavy 3px solid outline and a wide radius scale.","preview":{"type":"shape","radius":0,"border":"3px solid #000000"},"tags":["radius","border","heavy","outline"],"data":{"radius":0,"borderWidth":"3px","borderStyle":"solid","radiusScale":[0,0,0,0,0]}},{"id":"pill-radius","label":"Pill radius","definition":"Fully rounded 24px controls with a 1px solid border.","preview":{"type":"shape","radius":24,"border":"1px solid #7c3aed"},"tags":["radius","border","pill"],"data":{"radius":24,"borderWidth":"1px","borderStyle":"solid","radiusScale":[0,12,24,28,32]}},{"id":"hard-edge","label":"Hard edge","definition":"Zero radius with a 2px solid border for retro panels.","preview":{"type":"shape","radius":0,"border":"2px solid #2b1d0e"},"tags":["radius","border","heavy"],"data":{"radius":0,"borderWidth":"2px","borderStyle":"solid","radiusScale":[0,0,0,2,2]}},{"id":"organic-radius","label":"Organic radius","definition":"Asymmetric 16px radius scale with a 1px solid border.","preview":{"type":"shape","radius":16,"border":"1px solid #5b6c3f"},"tags":["radius","border","organic"],"data":{"radius":16,"borderWidth":"1px","borderStyle":"solid","radiusScale":[0,6,14,22,30]}},{"id":"sharp-cut","label":"Sharp cut","definition":"Cut 4px radius with a 1px solid outline for technical surfaces.","preview":{"type":"shape","radius":4,"border":"1px solid #5eead4"},"tags":["radius","outline","sharp"],"data":{"radius":4,"borderWidth":"1px","borderStyle":"solid","radiusScale":[0,2,4,6,8]}}]},{"id":"color","label":"Color","description":"Harmony type, semantic roles, light or dark mode, and contrast against WCAG 2.2 AA and AAA.","default":"cool-blue-light","options":[{"id":"cool-blue-light","label":"Cool blue, light","definition":"Analogous cool palette in light mode with 12.9:1 text contrast (AA and AAA pass).","preview":{"type":"palette","colors":["#2f5fd0","#ffffff","#16181d","#7a4bd1","#1f7a4d"]},"tags":["analogous","light","AA","AAA","primary","surface","text","success","warning","danger"],"data":{"primary":"#2f5fd0","surface":"#ffffff","background":"#f5f6f8","text":"#16181d","success":"#1f7a4d","warning":"#a86500","danger":"#b3261e","accent":"#7a4bd1","mode":"light"}},{"id":"ink-paper","label":"Ink on paper, light","definition":"Monochrome warm palette for editorial layouts in light mode; text contrast checked against WCAG 2.2 AA and AAA.","preview":{"type":"palette","colors":["#1f2937","#fdfcf8","#1a1a1a","#5b4636"]},"tags":["monochrome","light","AA","AAA","surface","text"],"data":{"primary":"#1f2937","surface":"#fdfcf8","background":"#f3f0e8","text":"#1a1a1a","success":"#2f6b4f","warning":"#9a6700","danger":"#a33327","accent":"#5b4636","mode":"light"}},{"id":"high-contrast-yellow","label":"High contrast yellow, light","definition":"Complementary black and yellow with contrast checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#111111","#ffffff","#ffe600","#1d4ed8"]},"tags":["complementary","light","AA","AAA","danger","warning"],"data":{"primary":"#111111","surface":"#ffffff","background":"#ffe600","text":"#000000","success":"#0b6b3a","warning":"#8a4b00","danger":"#b00020","accent":"#1d4ed8","mode":"light"}},{"id":"candy-triadic","label":"Candy triadic, light","definition":"Triadic violet, cyan and rose palette in light mode; contrast is checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#7c3aed","#fff7fb","#1f1633","#06b6d4","#e11d48"]},"tags":["triadic","light","AA","primary","accent","danger"],"data":{"primary":"#7c3aed","surface":"#ffffff","background":"#fff7fb","text":"#1f1633","success":"#059669","warning":"#d97706","danger":"#e11d48","accent":"#06b6d4","mode":"light"}},{"id":"corporate-blue","label":"Corporate blue, light","definition":"Monochrome blue roles with contrast checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#1d4ed8","#ffffff","#0f172a","#0369a1","#15803d"]},"tags":["monochrome","light","AA","AAA","primary","surface","text"],"data":{"primary":"#1d4ed8","surface":"#ffffff","background":"#f1f5f9","text":"#0f172a","success":"#15803d","warning":"#b45309","danger":"#b91c1c","accent":"#0369a1","mode":"light"}},{"id":"retro-complementary","label":"Retro complementary, light","definition":"Warm orange and blue complementary pair on cream in light mode.","preview":{"type":"palette","colors":["#d9480f","#fff8e7","#2b1d0e","#1971c2"]},"tags":["complementary","light","AA","warning","accent"],"data":{"primary":"#d9480f","surface":"#fff8e7","background":"#ffe8cc","text":"#2b1d0e","success":"#2b8a3e","warning":"#e67700","danger":"#c92a2a","accent":"#1971c2","mode":"light"}},{"id":"earth-analogous","label":"Earth analogous, light","definition":"Analogous olive and clay palette in light mode with contrast checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#5b6c3f","#fbf8f1","#26221a","#8a6f4d"]},"tags":["analogous","light","AA","AAA","surface","text"],"data":{"primary":"#5b6c3f","surface":"#fbf8f1","background":"#f0ebe0","text":"#26221a","success":"#4f7a3a","warning":"#a3691f","danger":"#9c3b2e","accent":"#8a6f4d","mode":"light"}},{"id":"neon-dark","label":"Neon analog, dark","definition":"Dark mode with contrast checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#5eead4","#111827","#e5e7eb","#a78bfa","#fb7185"]},"tags":["analogous","dark","AA","primary","surface","text","accent"],"data":{"primary":"#5eead4","surface":"#111827","background":"#030712","text":"#e5e7eb","success":"#22c55e","warning":"#f59e0b","danger":"#fb7185","accent":"#a78bfa","mode":"dark"}},{"id":"luxe-monochrome-dark","label":"Luxe monochrome, dark","definition":"Dark monochrome with contrast checked against WCAG 2.2 AA and AAA in the studio.","preview":{"type":"palette","colors":["#d4af37","#1c1b19","#f4f1ea","#c9c2b6"]},"tags":["monochrome","dark","AA","AAA","primary","surface","text"],"data":{"primary":"#d4af37","surface":"#1c1b19","background":"#0f0f0e","text":"#f4f1ea","success":"#7fa37a","warning":"#c9973f","danger":"#c05a4a","accent":"#c9c2b6","mode":"dark"}},{"id":"steel-monochrome","label":"Steel monochrome, light","definition":"Grey monochrome roles for industrial dashboards in light mode; AA and AAA pass.","preview":{"type":"palette","colors":["#475569","#ffffff","#111827","#64748b","#1f7a4d"]},"tags":["monochrome","light","AA","AAA","primary","surface","text","warning","danger"],"data":{"primary":"#475569","surface":"#ffffff","background":"#f1f3f5","text":"#111827","success":"#2f6f4f","warning":"#936a00","danger":"#a12c2c","accent":"#64748b","mode":"light"}},{"id":"dual-tone-both","label":"Dual tone, light and dark","definition":"Paired light and dark palettes (both modes) from one analogous hue family, each checked against WCAG 2.2 AA and AAA.","preview":{"type":"palette","colors":["#1d4ed8","#ffffff","#0f172a","#60a5fa","#0b1020"]},"tags":["both","light","dark","analogous","AA","AAA","primary","surface","text","success","warning","danger"],"data":{"primary":"#1d4ed8","surface":"#ffffff","background":"#f1f5f9","text":"#0f172a","success":"#15803d","warning":"#b45309","danger":"#b91c1c","accent":"#0369a1","mode":"both"}}]},{"id":"components","label":"Components","description":"Button, input, card and nav styles that follow from the choices above.","default":"soft-controls","options":[{"id":"soft-controls","label":"Soft controls","definition":"Rounded buttons and inputs, flat cards and a quiet top nav.","preview":{"type":"palette","colors":["#2f5fd0","#ffffff","#e5e7eb"]},"tags":["button","input","card","nav","soft"]},{"id":"crisp-controls","label":"Crisp controls","definition":"Squared buttons and inputs with clear borders and dense cards.","preview":{"type":"palette","colors":["#1d4ed8","#f1f5f9","#0f172a"]},"tags":["button","input","card","nav","crisp"]},{"id":"sharp-outline","label":"Sharp outline","definition":"High-contrast outlined buttons, heavy input borders and boxed cards.","preview":{"type":"shape","radius":0,"border":"3px solid #000000"},"tags":["button","input","card","nav","outline"]},{"id":"pill-actions","label":"Pill actions","definition":"Fully rounded buttons, soft inputs and rounded cards with playful nav pills.","preview":{"type":"palette","colors":["#7c3aed","#fff7fb","#06b6d4"]},"tags":["button","input","card","nav","pill"]},{"id":"editorial-cards","label":"Editorial cards","definition":"Underlined inputs, text-link buttons and cards separated by hairlines.","preview":{"type":"palette","colors":["#1a1a1a","#fdfcf8","#c7bfae"]},"tags":["button","input","card","nav","editorial"]},{"id":"glass-controls","label":"Glass controls","definition":"Translucent cards, thin bordered inputs and a compact icon nav.","preview":{"type":"palette","colors":["#ffffff33","#5eead4","#111827"]},"tags":["button","input","card","nav","glass"]},{"id":"retro-controls","label":"Retro controls","definition":"Beveled buttons, boxed inputs, thick cards and menu-bar navigation.","preview":{"type":"palette","colors":["#d9480f","#fff8e7","#1971c2"]},"tags":["button","input","card","nav","retro"]}]},{"id":"composition","label":"Composition","description":"Whitespace, hierarchy, alignment, rhythm, symmetry and focal points.","default":"generous-whitespace","options":[{"id":"generous-whitespace","label":"Generous whitespace","definition":"Large gaps and few elements per screen, clear focal point, symmetrical rhythm.","preview":{"type":"layout","layout":"center","cells":2},"tags":["whitespace","symmetry","focal"]},{"id":"balanced","label":"Balanced","definition":"Even spacing with moderate hierarchy and aligned columns.","preview":{"type":"layout","layout":"single","cells":3},"tags":["rhythm","alignment","hierarchy"]},{"id":"asymmetric-focal","label":"Asymmetric focal","definition":"Off-center focal block with strong contrast in visual hierarchy.","preview":{"type":"layout","layout":"magazine","cells":4},"tags":["asymmetry","focal","hierarchy"]},{"id":"dense-hierarchy","label":"Dense hierarchy","definition":"Many elements with tight whitespace and a clear top-down hierarchy.","preview":{"type":"layout","layout":"dashboard","cells":6},"tags":["dense","hierarchy"]},{"id":"playful-rhythm","label":"Playful rhythm","definition":"Repeating varied spacing with asymmetric offsets and a central focal point.","preview":{"type":"layout","layout":"bento","cells":5},"tags":["rhythm","playful","asymmetry"]},{"id":"aligned-grid","label":"Aligned grid","definition":"Strict column alignment with equal rhythm and predictable whitespace.","preview":{"type":"layout","layout":"dashboard","cells":4},"tags":["alignment","grid","rhythm"]},{"id":"centered-focal","label":"Centered focal","definition":"One dominant centered element with symmetrical margins.","preview":{"type":"layout","layout":"center","cells":1},"tags":["symmetry","focal","whitespace"]},{"id":"asymmetric-flow","label":"Asymmetric flow","definition":"Flowing offset columns with moderate whitespace and an off-center focal image.","preview":{"type":"layout","layout":"masonry","cells":5},"tags":["asymmetry","rhythm","flow"]}]},{"id":"elevation","label":"Elevation and surfaces","description":"Flat, soft shadow, hard shadow, glass or tonal layers.","default":"flat","options":[{"id":"flat","label":"Flat","definition":"No shadow; hierarchy comes from borders and spacing.","preview":{"type":"shape","radius":6,"border":"1px solid #9aa4b2"},"tags":["flat","surface"],"data":{"shadow":"none","style":"flat"}},{"id":"soft","label":"Soft shadow","definition":"Low-contrast blurred shadow for gentle separation.","preview":{"type":"swatch","color":"#e8ecf4","accent":"#ffffff"},"tags":["soft shadow","surface"],"data":{"shadow":"0 1px 2px rgba(0,0,0,0.08), 0 4px 14px rgba(0,0,0,0.08)","style":"soft"}},{"id":"hard-shadow","label":"Hard shadow","definition":"Offset solid shadow with no blur for bold, graphic layers.","preview":{"type":"swatch","color":"#111111","accent":"#ffe600"},"tags":["hard shadow","surface"],"data":{"shadow":"4px 4px 0 rgba(0,0,0,0.85)","style":"hard"}},{"id":"glass","label":"Glass","definition":"Translucent surface with a light ring; keep text contrast checked on the final background.","preview":{"type":"palette","colors":["#ffffff88","#5eead4","#111827"]},"tags":["glass","surface"],"data":{"shadow":"0 8px 30px rgba(0,0,0,0.18)","style":"glass"}},{"id":"tonal","label":"Tonal layers","definition":"Stacked tonal surface shades without blur or offset.","preview":{"type":"palette","colors":["#f8fafc","#e2e8f0","#cbd5e1"]},"tags":["tonal","surface"],"data":{"shadow":"none","style":"tonal"}}]},{"id":"iconography","label":"Iconography and imagery","description":"Outline, filled or duotone icons; photo, illustration, abstract or no imagery.","default":"outline","options":[{"id":"outline","label":"Outline icons","definition":"Thin stroke icons with open shapes and no image style implied.","preview":{"type":"icon","glyph":"○"},"tags":["outline","icons"]},{"id":"filled","label":"Filled icons","definition":"Solid silhouette icons with strong visual weight.","preview":{"type":"icon","glyph":"●"},"tags":["filled","icons"]},{"id":"duotone","label":"Duotone icons","definition":"Two-tone icons pairing an accent shape with a neutral base.","preview":{"type":"palette","colors":["#2f5fd0","#c7d2fe"]},"tags":["duotone","icons"]},{"id":"photo","label":"Photography","definition":"Real photography as the primary imagery; crop ratios stay consistent.","preview":{"type":"swatch","color":"#334155","accent":"#93c5fd"},"tags":["photo","imagery"]},{"id":"illustration","label":"Illustration","definition":"Drawn spot illustrations with a consistent line weight and palette.","preview":{"type":"palette","colors":["#fde68a","#fca5a5","#93c5fd"]},"tags":["illustration","imagery"]},{"id":"abstract","label":"Abstract shapes","definition":"Geometric or gradient shapes without representational subjects.","preview":{"type":"palette","colors":["#7c3aed","#06b6d4","#f472b6"]},"tags":["abstract","imagery"]},{"id":"none","label":"No imagery","definition":"Type and layout carry the page; no icons or photos are added.","preview":{"type":"shape","radius":4,"border":"1px dashed #9aa4b2"},"tags":["none","imagery","icons"]}]},{"id":"layoutSystem","label":"Layout system","description":"Grid or flex mechanics, spacing scale and density.","default":"flex-8","options":[{"id":"flex-8","label":"Flex, 8pt scale","definition":"Flexbox with an 8pt spacing scale, 2 breakpoints and comfortable density.","preview":{"type":"layout","layout":"single","cells":3},"tags":["flex","8pt","comfortable"],"data":{"containerWidth":"72rem","breakpoints":["40rem","64rem"],"spacingUnit":8,"density":"comfortable"}},{"id":"flex-4","label":"Flex, 4pt scale","definition":"Flexbox with a 4pt spacing scale and compact density for tight layouts.","preview":{"type":"layout","layout":"split","cells":2},"tags":["flex","4pt","compact"],"data":{"containerWidth":"64rem","breakpoints":["36rem","60rem"],"spacingUnit":4,"density":"compact"}},{"id":"grid-8","label":"Grid 8 columns, 8pt","definition":"8-column CSS grid with 8pt spacing, wide container and 3 breakpoints.","preview":{"type":"layout","layout":"bento","cells":4},"tags":["grid","8pt","columns-8"],"data":{"containerWidth":"80rem","breakpoints":["40rem","64rem","80rem"],"spacingUnit":8,"density":"comfortable"}},{"id":"grid-12","label":"Grid 12 columns, 8pt","definition":"12-column CSS grid with 8pt spacing for editorial and app layouts.","preview":{"type":"layout","layout":"magazine","cells":6},"tags":["grid","8pt","columns-12"],"data":{"containerWidth":"84rem","breakpoints":["40rem","64rem","88rem"],"spacingUnit":8,"density":"comfortable"}},{"id":"grid-4","label":"Grid 4 columns, 4pt","definition":"4-column grid with 4pt spacing, suitable for dense dashboards.","preview":{"type":"layout","layout":"dashboard","cells":6},"tags":["grid","4pt","columns-4"],"data":{"containerWidth":"76rem","breakpoints":["40rem","64rem","80rem"],"spacingUnit":4,"density":"compact"}},{"id":"dense-4","label":"Dense grid, custom 4pt","definition":"Custom 6-column grid with 4pt spacing and dense data tables in mind.","preview":{"type":"layout","layout":"dashboard","cells":8},"tags":["grid","custom","dense"],"data":{"containerWidth":"90rem","breakpoints":["48rem","72rem","96rem"],"spacingUnit":4,"density":"dense"}},{"id":"comfortable-8","label":"Wide flex, 8pt airy","definition":"Wide container with flex rows, 8pt spacing and airy density.","preview":{"type":"layout","layout":"center","cells":2},"tags":["flex","8pt","airy"],"data":{"containerWidth":"68rem","breakpoints":["44rem","70rem"],"spacingUnit":8,"density":"airy"}}]},{"id":"layoutType","label":"Layout type","description":"How the page is arranged at a glance.","default":"single-column","options":[{"id":"single-column","label":"Single column","definition":"One reading column with wide margins, good for articles and forms.","preview":{"type":"layout","layout":"single","cells":3},"tags":["reading","column"]},{"id":"sidebar-content","label":"Sidebar plus content","definition":"Persistent navigation sidebar with a main content pane.","preview":{"type":"layout","layout":"sidebar","cells":4},"tags":["navigation","app"]},{"id":"dashboard-grid","label":"Dashboard grid","definition":"Dense grid of cards and metrics for monitoring.","preview":{"type":"layout","layout":"dashboard","cells":6},"tags":["metrics","grid"]},{"id":"split-screen","label":"Split screen","definition":"Two equal panes side by side for comparison or preview.","preview":{"type":"layout","layout":"split","cells":2},"tags":["compare","two-pane"]},{"id":"bento","label":"Bento","definition":"Mixed-size tiles arranged in a balanced box grid.","preview":{"type":"layout","layout":"bento","cells":5},"tags":["tiles","marketing"]},{"id":"magazine","label":"Magazine","definition":"Asymmetric multi-column layout with strong focal blocks.","preview":{"type":"layout","layout":"magazine","cells":5},"tags":["editorial","columns"]},{"id":"centered-card","label":"Centered card","definition":"Single focused card in the middle of the viewport.","preview":{"type":"layout","layout":"center","cells":1},"tags":["focus","auth"]},{"id":"kanban","label":"Kanban","definition":"Columns of status cards moved by drag or menus.","preview":{"type":"layout","layout":"kanban","cells":3},"tags":["workflow","columns"]},{"id":"masonry","label":"Masonry","definition":"Variable-height tiles packed into columns.","preview":{"type":"layout","layout":"masonry","cells":5},"tags":["gallery","uneven"]},{"id":"holy-grail","label":"Holy grail","definition":"Header, footer, two sidebars and a central content column.","preview":{"type":"layout","layout":"holy","cells":5},"tags":["three-column","classic"]}]},{"id":"motion","label":"Motion","description":"None, subtle or expressive motion with an easing and duration scale.","default":"subtle","options":[{"id":"none","label":"None","definition":"No transitions or animation; duration 0ms and linear easing.","preview":{"type":"motion","duration":"0.001ms","easing":"linear"},"tags":["none","duration-0","easing-linear"],"data":{"duration":"0ms","easing":"linear"}},{"id":"subtle","label":"Subtle","definition":"Short ease-out transitions for hover and enter states; duration 160ms.","preview":{"type":"motion","duration":"160ms","easing":"cubic-bezier(0.2, 0, 0, 1)"},"tags":["subtle","duration-160ms","easing-ease-out"],"data":{"duration":"160ms","easing":"cubic-bezier(0.2, 0, 0, 1)"}},{"id":"expressive","label":"Expressive","definition":"Longer spring-like easing for emphasis; duration 320ms, respects reduced-motion.","preview":{"type":"motion","duration":"320ms","easing":"cubic-bezier(0.34, 1.56, 0.64, 1)"},"tags":["expressive","duration-320ms","easing-spring"],"data":{"duration":"320ms","easing":"cubic-bezier(0.34, 1.56, 0.64, 1)"}}]},{"id":"texture","label":"Grain and texture","description":"None, subtle noise, film grain, paper or halftone with an intensity control.","default":"none","options":[{"id":"none","label":"None","definition":"Clean surfaces with no grain; intensity 0.","preview":{"type":"swatch","color":"#f5f6f8","accent":"#ffffff"},"tags":["texture","intensity-0"],"data":{"texture":"none","intensity":0}},{"id":"subtle-noise","label":"Subtle noise","definition":"Fine grain at low intensity, visible only on large surfaces.","preview":{"type":"palette","colors":["#e5e7eb","#d1d5db","#9ca3af"]},"tags":["noise","texture","intensity-low"],"data":{"texture":"noise","intensity":0.15}},{"id":"film-grain","label":"Film grain","definition":"Medium grain reminiscent of analog film; intensity medium.","preview":{"type":"palette","colors":["#c7bfae","#9c8f7a","#4a4034"]},"tags":["film grain","texture","intensity-medium"],"data":{"texture":"film","intensity":0.35}},{"id":"paper","label":"Paper","definition":"Warm fiber texture at low intensity for editorial surfaces.","preview":{"type":"palette","colors":["#fdfcf8","#f3f0e8","#e7e1d3"]},"tags":["paper","texture","intensity-low"],"data":{"texture":"paper","intensity":0.2}},{"id":"halftone","label":"Halftone","definition":"Dot-screen texture at medium intensity for print-inspired accents.","preview":{"type":"palette","colors":["#111827","#6b7280","#e5e7eb"]},"tags":["halftone","texture","intensity-medium"],"data":{"texture":"halftone","intensity":0.45}},{"id":"heavy-grain","label":"Heavy grain","definition":"Strong grain at high intensity; use on small focal areas only.","preview":{"type":"palette","colors":["#4b5563","#1f2937","#111827"]},"tags":["noise","texture","intensity-high"],"data":{"texture":"noise","intensity":0.7}}]},{"id":"typography","label":"Typography","description":"Font-stack family, heading and body pairing, type scale ratio, weights, line height and letter spacing.","default":"humanist-pair","options":[{"id":"humanist-pair","label":"Humanist pair","definition":"Humanist sans body with matching heading; 1.25 ratio, 1.5 line height, normal letter spacing.","preview":{"type":"type","fontFamily":"'Segoe UI', system-ui, sans-serif","weight":600,"sample":"Aa Humanist"},"tags":["humanist","pairing","ratio-1.25","weights-400-700","line-height-1.5","letter-spacing-normal"],"data":{"fontFamily":"'Segoe UI', system-ui, -apple-system, sans-serif","headingFamily":"'Segoe UI', system-ui, -apple-system, sans-serif","scaleRatio":1.25,"baseSize":"16px","lineHeight":1.5,"letterSpacing":"0em","weightBody":400,"weightHeading":700}},{"id":"serif-editorial","label":"Editorial serif","definition":"Transitional serif headings over humanist body, 1.333 ratio, tight headings, 1.6 line height.","preview":{"type":"type","fontFamily":"Georgia, 'Times New Roman', serif","weight":700,"sample":"Aa Editorial"},"tags":["transitional serif","pairing","ratio-1.333","weights-400-700","line-height-1.6","letter-spacing-tight"],"data":{"fontFamily":"'Segoe UI', system-ui, sans-serif","headingFamily":"Georgia, 'Times New Roman', serif","scaleRatio":1.333,"baseSize":"17px","lineHeight":1.6,"letterSpacing":"-0.01em","weightBody":400,"weightHeading":700}},{"id":"grotesque-display","label":"Grotesque display","definition":"Heavy grotesque headings with neutral body, 1.5 ratio, tight letter spacing and 1.4 line height.","preview":{"type":"type","fontFamily":"'Arial Black', Impact, sans-serif","weight":900,"sample":"Aa Grotesque"},"tags":["grotesque","pairing","ratio-1.5","weights-400-900","line-height-1.4","letter-spacing-tight"],"data":{"fontFamily":"Arial, Helvetica, sans-serif","headingFamily":"'Arial Black', Impact, sans-serif","scaleRatio":1.5,"baseSize":"16px","lineHeight":1.4,"letterSpacing":"-0.02em","weightBody":400,"weightHeading":900}},{"id":"rounded-geometric","label":"Rounded geometric","definition":"Geometric rounded headings and body, 1.25 ratio, 600 headings and generous line height.","preview":{"type":"type","fontFamily":"ui-rounded, 'Trebuchet MS', sans-serif","weight":600,"sample":"Aa Rounded"},"tags":["geometric","pairing","ratio-1.25","weights-400-600","line-height-1.55","letter-spacing-normal"],"data":{"fontFamily":"ui-rounded, 'Trebuchet MS', 'Segoe UI', sans-serif","headingFamily":"ui-rounded, 'Trebuchet MS', 'Segoe UI', sans-serif","scaleRatio":1.25,"baseSize":"16px","lineHeight":1.55,"letterSpacing":"0.005em","weightBody":400,"weightHeading":600}},{"id":"neo-grotesque","label":"Neo-grotesque","definition":"Neutral grotesque body with semibold headings, 1.25 ratio and 1.5 line height.","preview":{"type":"type","fontFamily":"Helvetica, Arial, sans-serif","weight":600,"sample":"Aa Neo"},"tags":["grotesque","pairing","ratio-1.25","weights-400-600","line-height-1.5","letter-spacing-normal"],"data":{"fontFamily":"Helvetica, Arial, sans-serif","headingFamily":"Helvetica, Arial, sans-serif","scaleRatio":1.25,"baseSize":"16px","lineHeight":1.5,"letterSpacing":"0em","weightBody":400,"weightHeading":600}},{"id":"slab-retro","label":"Slab retro","definition":"Slab serif display headings with sans body, 1.333 ratio and wide letter spacing on headings.","preview":{"type":"type","fontFamily":"'Rockwell', 'Courier New', serif","weight":700,"sample":"Aa Slab"},"tags":["slab","pairing","ratio-1.333","weights-400-700","line-height-1.5","letter-spacing-wide"],"data":{"fontFamily":"Verdana, Geneva, sans-serif","headingFamily":"'Rockwell', 'Courier New', serif","scaleRatio":1.333,"baseSize":"16px","lineHeight":1.5,"letterSpacing":"0.02em","weightBody":400,"weightHeading":700}},{"id":"humanist-organic","label":"Humanist organic","definition":"Humanist body with light serif headings, 1.2 ratio and airy 1.65 line height.","preview":{"type":"type","fontFamily":"Optima, Candara, 'Segoe UI', sans-serif","weight":500,"sample":"Aa Organic"},"tags":["humanist","pairing","ratio-1.2","weights-400-500","line-height-1.65","letter-spacing-normal"],"data":{"fontFamily":"Candara, Optima, 'Segoe UI', sans-serif","headingFamily":"Palatino, 'Book Antiqua', Georgia, serif","scaleRatio":1.2,"baseSize":"17px","lineHeight":1.65,"letterSpacing":"0em","weightBody":400,"weightHeading":500}},{"id":"mono-technical","label":"Mono technical","definition":"Monospace headings and body, 1.25 ratio, uppercase-feel letter spacing and 1.55 line height.","preview":{"type":"type","fontFamily":"ui-monospace, Consolas, monospace","weight":600,"sample":"Aa Mono"},"tags":["mono","pairing","ratio-1.25","weights-400-600","line-height-1.55","letter-spacing-wide"],"data":{"fontFamily":"ui-monospace, SFMono-Regular, Consolas, monospace","headingFamily":"ui-monospace, SFMono-Regular, Consolas, monospace","scaleRatio":1.25,"baseSize":"15px","lineHeight":1.55,"letterSpacing":"0.01em","weightBody":400,"weightHeading":600}},{"id":"luxury-serif","label":"Luxury serif","definition":"High-contrast serif headings over light humanist body, 1.333 ratio and 1.6 line height.","preview":{"type":"type","fontFamily":"'Didot', 'Bodoni MT', Georgia, serif","weight":400,"sample":"Aa Luxe"},"tags":["transitional serif","pairing","ratio-1.333","weights-300-400","line-height-1.6","letter-spacing-wide"],"data":{"fontFamily":"'Segoe UI', system-ui, sans-serif","headingFamily":"'Didot', 'Bodoni MT', Georgia, serif","scaleRatio":1.333,"baseSize":"17px","lineHeight":1.6,"letterSpacing":"0.03em","weightBody":400,"weightHeading":400}},{"id":"grotesque-condensed","label":"Condensed grotesque","definition":"Condensed grotesque headings with compact body, 1.2 ratio and 1.4 line height.","preview":{"type":"type","fontFamily":"'Arial Narrow', Arial, sans-serif","weight":700,"sample":"Aa Condensed"},"tags":["grotesque","pairing","ratio-1.2","weights-400-700","line-height-1.4","letter-spacing-normal"],"data":{"fontFamily":"Arial, Helvetica, sans-serif","headingFamily":"'Arial Narrow', Arial, sans-serif","scaleRatio":1.2,"baseSize":"15px","lineHeight":1.4,"letterSpacing":"0em","weightBody":400,"weightHeading":700}}]}],"defaults":{},"rules":[]};
+window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"urn:forge-kit:ui-spec:1","title":"forge-kit UI spec","type":"object","additionalProperties":false,"required":["schema_version","studio","created_at","selections","tokens"],"properties":{"schema_version":{"const":1},"studio":{"const":"ui"},"created_at":{"type":"string","minLength":1},"selections":{"type":"object","additionalProperties":false,"required":["artDirection","layoutType","layoutSystem","composition","color","typography","borders","elevation","texture","iconography","motion","components"],"properties":{"artDirection":{"type":"string","minLength":1},"layoutType":{"type":"string","minLength":1},"layoutSystem":{"type":"string","minLength":1},"composition":{"type":"string","minLength":1},"color":{"type":"string","minLength":1},"typography":{"type":"string","minLength":1},"borders":{"type":"string","minLength":1},"elevation":{"type":"string","minLength":1},"texture":{"type":"string","minLength":1},"iconography":{"type":"string","minLength":1},"motion":{"type":"string","minLength":1},"components":{"type":"string","minLength":1}}},"tokens":{"type":"object","additionalProperties":true,"required":["color","typography","layout","radius","elevation","motion","contrast"],"properties":{"color":{"type":"object","additionalProperties":true},"typography":{"type":"object","additionalProperties":true},"layout":{"type":"object","additionalProperties":true},"radius":{"type":"object","additionalProperties":true},"elevation":{"type":"object","additionalProperties":true},"motion":{"type":"object","additionalProperties":true},"contrast":{"type":"object","additionalProperties":true}}}}};
+/* core/models.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function normalizeList(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  function pluralize(name) {
+    const base = String(name || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    if (base.endsWith('s')) return base;
+    if (base.endsWith('y')) return `${base.slice(0, -1)}ies`;
+    return `${base}s`;
+  }
+
+  function recommendStorage(selections, catalog) {
+    const rules = normalizeList(catalog && catalog.rules);
+    const patterns = normalizeList(selections && selections.accessPatterns);
+    let best = null;
+    let bestScore = -1;
+    let bestMatched = 0;
+    rules.forEach((rule, index) => {
+      const when = rule.when || {};
+      const matched = patterns.filter((pattern) => {
+        if (when.kind && pattern.kind !== when.kind) return false;
+        if (when.frequency && pattern.frequency !== when.frequency) return false;
+        if (when.entity && String(pattern.name || '').toLowerCase().indexOf(String(when.entity).toLowerCase()) === -1) return false;
+        return true;
+      }).length;
+      if (matched > bestScore || (matched === bestScore && best && index < (best._index || 0))) {
+        best = Object.assign({}, rule, { _index: index });
+        bestScore = matched;
+        bestMatched = matched;
+      }
+    });
+    if (!best) {
+      return {
+        storage: 'relational',
+        rule_id: 'fallback-relational',
+        rationale: 'Fallback rule: no catalog rule matched, so related entities default to relational storage.',
+        heuristic: true,
+        matched_patterns: 0,
+      };
+    }
+    return {
+      storage: best.recommend,
+      rule_id: best.id,
+      rationale: best.rationale,
+      heuristic: true,
+      matched_patterns: bestMatched,
+    };
+  }
+
+  function uniqueScreens(features) {
+    const set = new Set();
+    for (const feature of normalizeList(features)) {
+      for (const screen of normalizeList(feature.screens)) set.add(screen);
+    }
+    return [...set].sort();
+  }
+
+  function featureScreenMatrix(features, screens) {
+    const columns = normalizeList(screens);
+    const rows = normalizeList(features).map((feature) => ({
+      id: feature.id,
+      label: feature.label || feature.id,
+      priority: feature.priority || 'could',
+      phase: feature.phase || '',
+      cells: columns.map((screen) => normalizeList(feature.screens).includes(screen)),
+    }));
+    return { columns, rows };
+  }
+
+  function flowModel(selections) {
+    const screens = normalizeList(selections && selections.screens);
+    const transitions = normalizeList(selections && selections.transitions);
+    const nodes = screens.map((screen, index) => ({
+      id: screen.id,
+      name: screen.name || screen.id,
+      type: screen.type || 'screen',
+      blocks: normalizeList(screen.blocks),
+      index,
+    }));
+    const edges = transitions.map((transition) => ({
+      from: transition.from,
+      to: transition.to,
+      trigger: transition.trigger || '',
+      condition: transition.condition || '',
+    }));
+    return { nodes, edges };
+  }
+
+  function deriveApiSurface(selections) {
+    const style = (selections && selections.apiStyle) || 'REST';
+    const entities = normalizeList(selections && selections.entities);
+    const endpoints = [];
+    for (const entity of entities) {
+      const id = entity.id || 'entity';
+      const resource = pluralize(id);
+      if (style === 'REST') {
+        endpoints.push({ method: 'GET', path: `/${resource}`, label: `List ${resource}` });
+        endpoints.push({ method: 'GET', path: `/${resource}/:id`, label: `Read ${id}` });
+        endpoints.push({ method: 'POST', path: `/${resource}`, label: `Create ${id}` });
+        endpoints.push({ method: 'PATCH', path: `/${resource}/:id`, label: `Update ${id}` });
+        endpoints.push({ method: 'DELETE', path: `/${resource}/:id`, label: `Delete ${id}` });
+      } else if (style === 'GraphQL') {
+        endpoints.push({ method: 'QUERY', path: resource, label: `Query ${resource}` });
+        endpoints.push({ method: 'QUERY', path: `${id}(id: ID!)`, label: `Query ${id}` });
+        endpoints.push({ method: 'MUTATION', path: `create${id}`, label: `Create ${id}` });
+        endpoints.push({ method: 'MUTATION', path: `update${id}`, label: `Update ${id}` });
+        endpoints.push({ method: 'MUTATION', path: `delete${id}`, label: `Delete ${id}` });
+      } else if (style === 'RPC') {
+        endpoints.push({ method: 'RPC', path: `list${id}`, label: `List ${resource}` });
+        endpoints.push({ method: 'RPC', path: `get${id}`, label: `Read ${id}` });
+        endpoints.push({ method: 'RPC', path: `create${id}`, label: `Create ${id}` });
+        endpoints.push({ method: 'RPC', path: `update${id}`, label: `Update ${id}` });
+        endpoints.push({ method: 'RPC', path: `delete${id}`, label: `Delete ${id}` });
+      } else {
+        endpoints.push({ method: 'EVENT', path: `${id}.created`, label: `Publish ${id} created` });
+        endpoints.push({ method: 'EVENT', path: `${id}.updated`, label: `Publish ${id} updated` });
+        endpoints.push({ method: 'EVENT', path: `${id}.deleted`, label: `Publish ${id} deleted` });
+      }
+    }
+    return {
+      style,
+      heuristic: true,
+      rationale: 'Heuristic: derived from entity names and access patterns. Review before implementation.',
+      endpoints,
+    };
+  }
+
+  function erLayout(entities) {
+    const list = normalizeList(entities);
+    const columns = Math.max(1, Math.ceil(Math.sqrt(list.length)));
+    const width = 190;
+    const height = 120;
+    return list.map((entity, index) => ({
+      id: entity.id,
+      name: entity.name || entity.id,
+      fields: normalizeList(entity.fields),
+      x: 20 + (index % columns) * (width + 40),
+      y: 20 + Math.floor(index / columns) * (height + 50),
+      width,
+      height,
+    }));
+  }
+
+  return {
+    pluralize,
+    recommendStorage,
+    uniqueScreens,
+    featureScreenMatrix,
+    flowModel,
+    deriveApiSurface,
+    erLayout,
+  };
+});
+
+/* core/preview.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function escapeHtml(value) {
+    return String(value === undefined || value === null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderPreview(preview, fallbackLabel) {
+    const p = preview || {};
+    const type = p.type || 'swatch';
+    const label = escapeHtml(p.label || fallbackLabel || '');
+    if (type === 'palette' && Array.isArray(p.colors)) {
+      const swatches = p.colors
+        .map((color) => `<span class="pv-dot" style="background:${escapeHtml(color)}"></span>`)
+        .join('');
+      return `<span class="pv pv-palette" aria-hidden="true">${swatches}</span>`;
+    }
+    if (type === 'type') {
+      const family = escapeHtml(p.fontFamily || 'system-ui, sans-serif');
+      const weight = Number(p.weight) || 600;
+      return `<span class="pv pv-type" style="font-family:${family};font-weight:${weight}" aria-hidden="true">${escapeHtml(p.sample || 'Aa')}</span>`;
+    }
+    if (type === 'shape') {
+      const radius = escapeHtml(p.radius === undefined ? '8px' : `${p.radius}px`);
+      const border = escapeHtml(p.border || '1px solid currentColor');
+      return `<span class="pv pv-shape" style="border-radius:${radius};border:${border}" aria-hidden="true">${label}</span>`;
+    }
+    if (type === 'motion') {
+      return `<span class="pv pv-motion" aria-hidden="true"><span class="pv-motion-bar" style="animation-duration:${escapeHtml(p.duration || '300ms')};animation-timing-function:${escapeHtml(p.easing || 'ease')}"></span></span>`;
+    }
+    if (type === 'layout') {
+      const kind = escapeHtml(p.layout || 'single');
+      const cells = Array.from({ length: Number(p.cells) || 4 }, (_, i) => `<i></i>`).join('');
+      return `<span class="pv pv-layout pv-layout-${kind}" aria-hidden="true">${cells}</span>`;
+    }
+    if (type === 'wireframe') {
+      const blocks = Array.isArray(p.blocks) ? p.blocks : ['header', 'hero', 'list'];
+      return `<span class="pv pv-wireframe" aria-hidden="true">${blocks
+        .map((block) => `<i class="wf-${escapeHtml(block)}"></i>`)
+        .join('')}</span>`;
+    }
+    if (type === 'node') {
+      return `<span class="pv pv-node pv-node-${escapeHtml(p.nodeType || 'screen')}" aria-hidden="true">${label}</span>`;
+    }
+    if (type === 'badge') {
+      return `<span class="pv pv-badge" aria-hidden="true">${label}</span>`;
+    }
+    if (type === 'storage') {
+      return `<span class="pv pv-storage" aria-hidden="true"><b>${escapeHtml(p.glyph || 'DB')}</b><span>${label}</span></span>`;
+    }
+    if (type === 'chart') {
+      const bars = (Array.isArray(p.bars) ? p.bars : [3, 6, 4, 8]).map((value) =>
+        `<i style="height:${Math.max(2, Math.min(100, Number(value) || 4) * 8)}%"></i>`
+      ).join('');
+      return `<span class="pv pv-chart" aria-hidden="true">${bars}</span>`;
+    }
+    if (type === 'icon') {
+      return `<span class="pv pv-icon" aria-hidden="true">${escapeHtml(p.glyph || '◆')}</span>`;
+    }
+    const color = escapeHtml(p.color || '#9aa4b2');
+    const accent = escapeHtml(p.accent || '#2f5fd0');
+    return `<span class="pv pv-swatch" style="background:linear-gradient(135deg, ${color} 0 55%, ${accent} 55% 100%)" aria-hidden="true"></span>`;
+  }
+
+  return { escapeHtml, renderPreview };
+});
+
+/* core/spec.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const deps = isNode
+    ? Object.assign(
+        {},
+        require('./state.js'),
+        require('./tokens.js'),
+        require('./models.js')
+      )
+    : root.FK || {};
+  const api = factory(deps);
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (FK) {
+  'use strict';
+
+  function buildSpec(studio, state, catalog, options) {
+    const opts = options || {};
+    const createdAt = opts.now || new Date().toISOString();
+    const values = JSON.parse(JSON.stringify(state.values || {}));
+    const custom = JSON.parse(JSON.stringify(state.custom || {}));
+    if (studio === 'ui') {
+      const base = {
+        schema_version: 1,
+        studio: 'ui',
+        created_at: createdAt,
+        selections: values,
+      };
+      base.tokens = FK.deriveTokens(values, catalog || { dimensions: [] });
+      return base;
+    }
+    if (studio === 'flow') {
+      return {
+        schema_version: 1,
+        studio: 'flow',
+        created_at: createdAt,
+        selections: {
+          screens: custom.screens || [],
+          transitions: custom.transitions || [],
+          features: custom.features || [],
+          roles: custom.roles || [],
+        },
+      };
+    }
+    if (studio === 'data') {
+      const selections = {
+        storage: custom.storage || 'relational',
+        entities: custom.entities || [],
+        relations: custom.relations || [],
+        accessPatterns: custom.accessPatterns || [],
+        apiStyle: custom.apiStyle || 'REST',
+        nonFunctional: custom.nonFunctional || {},
+      };
+      selections.recommendation = FK.recommendStorage(selections, catalog || { rules: [] });
+      return {
+        schema_version: 1,
+        studio: 'data',
+        created_at: createdAt,
+        selections,
+      };
+    }
+    return {
+      schema_version: 1,
+      studio,
+      created_at: createdAt,
+      selections: values,
+    };
+  }
+
+  return { buildSpec };
+});
+
+/* core/state.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function selectionDimensions(catalog) {
+    return (catalog.dimensions || []).filter((dim) => !dim.kind || dim.kind === 'selection');
+  }
+
+  function paletteDimensions(catalog) {
+    return (catalog.dimensions || []).filter((dim) => dim.kind === 'palette');
+  }
+
+  function findOption(catalog, field, optionId) {
+    const dim = (catalog.dimensions || []).find((item) => item.id === field);
+    if (!dim) return null;
+    return (dim.options || []).find((option) => option.id === optionId) || null;
+  }
+
+  function createState(catalog, studio) {
+    const values = {};
+    for (const dim of selectionDimensions(catalog)) {
+      const fallback = dim.default || (dim.options && dim.options[0] && dim.options[0].id) || '';
+      values[dim.id] = fallback;
+    }
+    const custom = clone((catalog && catalog.defaults) || {});
+    return {
+      studio,
+      values,
+      custom,
+      locked: {},
+      view: 'default',
+      compare: null,
+    };
+  }
+
+  function applySets(catalog, values, option, locked) {
+    if (!option || !option.sets) return;
+    for (const [field, optionId] of Object.entries(option.sets)) {
+      if (locked && locked[field]) continue;
+      if (Object.prototype.hasOwnProperty.call(values, field)) values[field] = optionId;
+    }
+  }
+
+  function setValue(state, catalog, field, optionId) {
+    if (!Object.prototype.hasOwnProperty.call(state.values, field)) return state;
+    if (state.locked[field]) return state;
+    state.values[field] = optionId;
+    const option = findOption(catalog, field, optionId);
+    applySets(catalog, state.values, option, state.locked);
+    return state;
+  }
+
+  function toggleLock(state, field) {
+    state.locked[field] = !state.locked[field];
+    return state;
+  }
+
+  function shuffledValues(state, catalog, locked, rng) {
+    const random = rng || Math.random;
+    const next = clone(state.values);
+    const skip = locked || {};
+    for (const dim of selectionDimensions(catalog)) {
+      if (skip[dim.id] || !dim.options || dim.options.length === 0) continue;
+      const current = next[dim.id];
+      let pick = dim.options[Math.floor(random() * dim.options.length)].id;
+      if (dim.options.length > 1 && pick === current) {
+        const alternatives = dim.options.filter((option) => option.id !== current);
+        pick = alternatives[Math.floor(random() * alternatives.length)].id;
+      }
+      next[dim.id] = pick;
+      applySets(catalog, next, findOption(catalog, dim.id, pick), skip);
+    }
+    return next;
+  }
+
+  function shuffleState(state, catalog, rng) {
+    const next = clone(state);
+    next.values = shuffledValues(state, catalog, state.locked, rng);
+    return next;
+  }
+
+  return {
+    clone,
+    selectionDimensions,
+    paletteDimensions,
+    findOption,
+    createState,
+    applySets,
+    setValue,
+    toggleLock,
+    shuffledValues,
+    shuffleState,
+  };
+});
+
+/* core/tokens.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const deps = isNode ? require('./state.js') : root.FK || {};
+  const api = factory(deps);
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateApi) {
+  'use strict';
+
+  const DEFAULT_PALETTE = {
+    primary: '#2f5fd0',
+    surface: '#ffffff',
+    background: '#f5f6f8',
+    text: '#16181d',
+    success: '#1f7a4d',
+    warning: '#a86500',
+    danger: '#b3261e',
+    accent: '#7a4bd1',
+  };
+
+  function normalizeHex(hex) {
+    let value = String(hex || '').trim();
+    if (!value.startsWith('#')) value = `#${value}`;
+    if (value.length === 4) {
+      value = `#${value[1]}${value[1]}${value[2]}${value[2]}${value[3]}${value[3]}`;
+    }
+    return /^#[0-9a-fA-F]{6}$/.test(value) ? value.toLowerCase() : null;
+  }
+
+  function hexToRgb(hex) {
+    const normalized = normalizeHex(hex);
+    if (!normalized) return null;
+    return {
+      r: parseInt(normalized.slice(1, 3), 16),
+      g: parseInt(normalized.slice(3, 5), 16),
+      b: parseInt(normalized.slice(5, 7), 16),
+    };
+  }
+
+  function channelToLinear(channel) {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function luminance(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return 0;
+    return (
+      0.2126 * channelToLinear(rgb.r) +
+      0.7152 * channelToLinear(rgb.g) +
+      0.0722 * channelToLinear(rgb.b)
+    );
+  }
+
+  function contrastRatio(a, b) {
+    const la = luminance(a);
+    const lb = luminance(b);
+    const lighter = Math.max(la, lb);
+    const darker = Math.min(la, lb);
+    return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+  }
+
+  function selectionOptions(selections, catalog) {
+    const map = {};
+    for (const dim of (catalog && catalog.dimensions) || []) {
+      if (dim.kind && dim.kind !== 'selection') continue;
+      const option = (dim.options || []).find((item) => item.id === selections[dim.id]);
+      map[dim.id] = option ? option.data || {} : {};
+    }
+    return map;
+  }
+
+  function deriveTokens(selections, catalog) {
+    const data = selectionOptions(selections, catalog || { dimensions: [] });
+    const palette = Object.assign({}, DEFAULT_PALETTE, data.color || {});
+    const typography = Object.assign(
+      {
+        fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
+        headingFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
+        scaleRatio: 1.25,
+        baseSize: '16px',
+        lineHeight: 1.5,
+        letterSpacing: '0em',
+        weightBody: 400,
+        weightHeading: 700,
+      },
+      data.typography || {}
+    );
+    const layout = Object.assign(
+      {
+        containerWidth: '72rem',
+        breakpoints: ['40rem', '64rem', '80rem'],
+        spacingUnit: 8,
+        density: 'comfortable',
+      },
+      data.layoutSystem || {},
+      data.layout || {}
+    );
+    const borders = Object.assign(
+      {
+        radius: 8,
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        radiusScale: null,
+      },
+      data.borders || {}
+    );
+    const elevation = Object.assign(
+      { shadow: '0 1px 2px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06)' },
+      data.elevation || {}
+    );
+    const motion = Object.assign(
+      { duration: '160ms', easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+      data.motion || {}
+    );
+    const unit = Number(layout.spacingUnit) || 8;
+    const spacingScale = [0, 1, 2, 3, 4, 6, 8, 12].map((step) => `${step * unit}px`);
+    const baseRadius = Number(borders.radius);
+    const radiusScale =
+      Array.isArray(borders.radiusScale) && borders.radiusScale.length > 0
+        ? borders.radiusScale.map((value) => `${value}px`)
+        : [0, 0.5, 1, 1.5, 2].map((factor) => `${Math.round(baseRadius * factor)}px`);
+    const textOnSurface = contrastRatio(palette.text, palette.surface);
+    const primaryOnSurface = contrastRatio(palette.primary, palette.surface);
+    const textOnBackground = contrastRatio(palette.text, palette.background);
+
+    return {
+      color: palette,
+      typography,
+      layout: {
+        containerWidth: layout.containerWidth,
+        breakpoints: layout.breakpoints,
+        spacingUnit: `${unit}px`,
+        spacingScale,
+        density: layout.density,
+      },
+      radius: { scale: radiusScale, borderWidth: borders.borderWidth, borderStyle: borders.borderStyle },
+      elevation: { shadow: elevation.shadow, style: elevation.style || 'soft' },
+      motion: { duration: motion.duration, easing: motion.easing },
+      contrast: {
+        textOnSurface,
+        primaryOnSurface,
+        textOnBackground,
+        wcagAA: textOnSurface >= 4.5 && primaryOnSurface >= 3,
+        wcagAAA: textOnSurface >= 7 && primaryOnSurface >= 4.5,
+      },
+    };
+  }
+
+  function tokensToVars(tokens) {
+    const vars = {};
+    const color = tokens.color || {};
+    for (const role of ['primary', 'surface', 'background', 'text', 'success', 'warning', 'danger', 'accent']) {
+      if (color[role] !== undefined) vars[`color-${role}`] = String(color[role]);
+    }
+    const t = tokens.typography || {};
+    if (t.fontFamily) vars['typography-font-family'] = String(t.fontFamily);
+    if (t.headingFamily) vars['typography-heading-family'] = String(t.headingFamily);
+    if (t.scaleRatio !== undefined) vars['typography-scale-ratio'] = String(t.scaleRatio);
+    if (t.baseSize) vars['typography-base-size'] = String(t.baseSize);
+    if (t.lineHeight !== undefined) vars['typography-line-height'] = String(t.lineHeight);
+    if (t.letterSpacing !== undefined) vars['typography-letter-spacing'] = String(t.letterSpacing);
+    if (t.weightBody !== undefined) vars['typography-weight-body'] = String(t.weightBody);
+    if (t.weightHeading !== undefined) vars['typography-weight-heading'] = String(t.weightHeading);
+    const l = tokens.layout || {};
+    if (l.containerWidth) vars['layout-container-width'] = String(l.containerWidth);
+    if (Array.isArray(l.breakpoints)) {
+      const names = ['sm', 'md', 'lg', 'xl'];
+      l.breakpoints.forEach((value, index) => {
+        vars[`layout-breakpoint-${names[index] || `b${index + 1}`}`] = String(value);
+      });
+    }
+    if (l.spacingUnit) vars['layout-spacing-unit'] = String(l.spacingUnit);
+    if (l.density) vars['layout-density'] = String(l.density);
+    if (Array.isArray(l.spacingScale)) {
+      l.spacingScale.forEach((value, index) => {
+        vars[`layout-space-${index}`] = String(value);
+      });
+    }
+    const r = tokens.radius || {};
+    if (Array.isArray(r.scale)) {
+      const names = ['none', 'sm', 'md', 'lg', 'xl'];
+      r.scale.forEach((value, index) => {
+        vars[`radius-${names[index] || `r${index + 1}`}`] = String(value);
+      });
+    }
+    if (r.borderWidth) vars['border-width'] = String(r.borderWidth);
+    if (r.borderStyle) vars['border-style'] = String(r.borderStyle);
+    const e = tokens.elevation || {};
+    if (e.shadow) vars['elevation-shadow'] = String(e.shadow);
+    const m = tokens.motion || {};
+    if (m.duration) vars['motion-duration'] = String(m.duration);
+    if (m.easing) vars['motion-easing'] = String(m.easing);
+    const c = tokens.contrast || {};
+    if (c.textOnSurface !== undefined) vars['contrast-text-on-surface'] = String(c.textOnSurface);
+    if (c.primaryOnSurface !== undefined) vars['contrast-primary-on-surface'] = String(c.primaryOnSurface);
+    if (c.wcagAA !== undefined) vars['contrast-wcag-aa'] = String(c.wcagAA);
+    if (c.wcagAAA !== undefined) vars['contrast-wcag-aaa'] = String(c.wcagAAA);
+    return vars;
+  }
+
+  function toCssVariables(tokens) {
+    const vars = tokensToVars(tokens);
+    const lines = Object.keys(vars)
+      .sort()
+      .map((name) => `  --${name}: ${vars[name]};`);
+    return `:root {\n${lines.join('\n')}\n}\n`;
+  }
+
+  function parseCssVariables(cssText) {
+    const vars = {};
+    const regex = /--([a-zA-Z0-9-]+)\s*:\s*([^;]+);/g;
+    let match;
+    while ((match = regex.exec(String(cssText || ''))) !== null) {
+      vars[match[1]] = match[2].trim();
+    }
+    return vars;
+  }
+
+  function checkTokens(spec, cssText) {
+    const expected = tokensToVars((spec && spec.tokens) || {});
+    const actual = parseCssVariables(cssText);
+    const missing = [];
+    const mismatched = [];
+    for (const [name, value] of Object.entries(expected)) {
+      if (!Object.prototype.hasOwnProperty.call(actual, name)) {
+        missing.push(name);
+      } else if (actual[name].replace(/\s+/g, ' ').trim() !== String(value).replace(/\s+/g, ' ').trim()) {
+        mismatched.push({ name, expected: value, actual: actual[name] });
+      }
+    }
+    const extra = Object.keys(actual).filter((name) => !Object.prototype.hasOwnProperty.call(expected, name));
+    return { pass: missing.length === 0 && mismatched.length === 0, missing, mismatched, extra, expected };
+  }
+
+  return {
+    normalizeHex,
+    hexToRgb,
+    luminance,
+    contrastRatio,
+    deriveTokens,
+    tokensToVars,
+    toCssVariables,
+    parseCssVariables,
+    checkTokens,
+  };
+});
+
+/* core/validate.js */
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  root.FK = Object.assign(root.FK || {}, api);
+  if (isNode) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const SUPPORTED = new Set([
+    '$schema', '$id', 'title', 'description', 'default', 'type', 'const', 'enum',
+    'required', 'properties', 'additionalProperties', 'items', 'minItems', 'minLength',
+    'minimum', 'maximum', 'pattern', 'minProperties', 'maxItems', 'maxLength',
+  ]);
+
+  function deepEqual(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+
+  function typeMatches(type, data) {
+    switch (type) {
+      case 'object':
+        return data !== null && typeof data === 'object' && !Array.isArray(data);
+      case 'array':
+        return Array.isArray(data);
+      case 'string':
+        return typeof data === 'string';
+      case 'integer':
+        return typeof data === 'number' && Number.isInteger(data);
+      case 'number':
+        return typeof data === 'number' && Number.isFinite(data);
+      case 'boolean':
+        return typeof data === 'boolean';
+      case 'null':
+        return data === null;
+      default:
+        return false;
+    }
+  }
+
+  function validateSchema(schema, data, at, errors) {
+    const path = at || '$';
+    const list = errors || [];
+    if (schema === true) return list;
+    if (schema === false) {
+      list.push(`${path}: schema is false`);
+      return list;
+    }
+    if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
+      list.push(`${path}: schema node must be an object or boolean`);
+      return list;
+    }
+    for (const key of Object.keys(schema)) {
+      if (!SUPPORTED.has(key)) {
+        list.push(`${path}: unsupported schema keyword "${key}"`);
+        return list;
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(schema, 'const') && !deepEqual(data, schema.const)) {
+      list.push(`${path}: value must equal ${JSON.stringify(schema.const)}`);
+    }
+    if (Array.isArray(schema.enum) && !schema.enum.some((value) => deepEqual(value, data))) {
+      list.push(`${path}: value must be one of ${JSON.stringify(schema.enum)}`);
+    }
+    if (schema.type) {
+      const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+      if (!types.some((type) => typeMatches(type, data))) {
+        list.push(`${path}: expected type ${types.join(' or ')}`);
+        return list;
+      }
+    }
+    if (typeof data === 'string') {
+      if (typeof schema.minLength === 'number' && data.length < schema.minLength) {
+        list.push(`${path}: shorter than ${schema.minLength} characters`);
+      }
+      if (typeof schema.maxLength === 'number' && data.length > schema.maxLength) {
+        list.push(`${path}: longer than ${schema.maxLength} characters`);
+      }
+      if (typeof schema.pattern === 'string') {
+        try {
+          if (!new RegExp(schema.pattern).test(data)) {
+            list.push(`${path}: does not match pattern ${schema.pattern}`);
+          }
+        } catch (_) {
+          list.push(`${path}: invalid schema pattern`);
+        }
+      }
+    }
+    if (typeof data === 'number') {
+      if (typeof schema.minimum === 'number' && data < schema.minimum) {
+        list.push(`${path}: below minimum ${schema.minimum}`);
+      }
+      if (typeof schema.maximum === 'number' && data > schema.maximum) {
+        list.push(`${path}: above maximum ${schema.maximum}`);
+      }
+    }
+    if (Array.isArray(data)) {
+      if (typeof schema.minItems === 'number' && data.length < schema.minItems) {
+        list.push(`${path}: fewer than ${schema.minItems} items`);
+      }
+      if (typeof schema.maxItems === 'number' && data.length > schema.maxItems) {
+        list.push(`${path}: more than ${schema.maxItems} items`);
+      }
+      if (schema.items !== undefined) {
+        data.forEach((item, index) => {
+          validateSchema(schema.items, item, `${path}[${index}]`, list);
+        });
+      }
+    }
+    if (data !== null && typeof data === 'object' && !Array.isArray(data)) {
+      const keys = Object.keys(data);
+      if (typeof schema.minProperties === 'number' && keys.length < schema.minProperties) {
+        list.push(`${path}: fewer than ${schema.minProperties} properties`);
+      }
+      if (Array.isArray(schema.required)) {
+        for (const key of schema.required) {
+          if (!Object.prototype.hasOwnProperty.call(data, key)) {
+            list.push(`${path}: missing required property "${key}"`);
+          }
+        }
+      }
+      const props = schema.properties || {};
+      for (const key of Object.keys(props)) {
+        if (Object.prototype.hasOwnProperty.call(data, key)) {
+          validateSchema(props[key], data[key], `${path}.${key}`, list);
+        }
+      }
+      const extra = keys.filter((key) => !Object.prototype.hasOwnProperty.call(props, key));
+      if (schema.additionalProperties === false) {
+        for (const key of extra) {
+          list.push(`${path}: additional property "${key}" is not allowed`);
+        }
+      } else if (
+        schema.additionalProperties !== undefined &&
+        schema.additionalProperties !== true &&
+        typeof schema.additionalProperties === 'object'
+      ) {
+        for (const key of extra) {
+          validateSchema(schema.additionalProperties, data[key], `${path}.${key}`, list);
+        }
+      } else if (
+        schema.additionalProperties !== undefined &&
+        schema.additionalProperties !== true &&
+        schema.additionalProperties !== false
+      ) {
+        list.push(`${path}: unsupported additionalProperties form`);
+      }
+    }
+    return list;
+  }
+
+  return { validateSchema };
+});
+
+/* ui/app.js */
+(function () {
+  'use strict';
+
+  const brand = window.FK_BRAND || { name: 'forge-kit', tagline: '' };
+  const studio = window.FK_STUDIO || 'ui';
+  const catalog = window.FK_CATALOG || { dimensions: [], defaults: {}, rules: [] };
+  const schema = window.FK_SCHEMA || {};
+  const FK = window.FK;
+  const e = FK.escapeHtml;
+  const app = document.getElementById('app');
+
+  let state = FK.createState(catalog, studio);
+  let compareValues = null;
+  let importMessage = '';
+  const createdAt = new Date().toISOString();
+  let matrixMode = false;
+  let activeScreenId = ((state.custom.screens || [])[0] || {}).id || '';
+  let view = studio === 'ui' ? 'design' : studio === 'flow' ? 'flow' : 'storage';
+
+  const VIEWS = {
+    flow: [
+      ['flow', 'Flow'],
+      ['screens', 'Screens'],
+      ['features', 'Feature map'],
+      ['roles', 'Roles'],
+    ],
+    data: [
+      ['storage', 'Storage choice'],
+      ['entities', 'Entities'],
+      ['er', 'ER diagram'],
+      ['relations', 'Relations'],
+      ['access', 'Access patterns'],
+      ['api', 'API surface'],
+      ['nonfunctional', 'Non-functional'],
+    ],
+  };
+
+  function getPath(obj, path) {
+    return path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+  }
+
+  function setPath(obj, path, value) {
+    const parts = path.split('.');
+    let cursor = obj;
+    for (let i = 0; i < parts.length - 1; i += 1) {
+      const key = /^\d+$/.test(parts[i]) ? Number(parts[i]) : parts[i];
+      if (cursor[key] === undefined) cursor[key] = {};
+      cursor = cursor[key];
+    }
+    const last = parts[parts.length - 1];
+    cursor[/^\d+$/.test(last) ? Number(last) : last] = value;
+    return obj;
+  }
+
+  function currentSpec() {
+    return FK.buildSpec(studio, state, catalog, { now: createdAt });
+  }
+
+  function dimension(id) {
+    return (catalog.dimensions || []).find((dim) => dim.id === id) || null;
+  }
+
+  function optionLabel(field, optionId) {
+    const dim = dimension(field);
+    const opt = dim && (dim.options || []).find((item) => item.id === optionId);
+    return opt ? opt.label : optionId;
+  }
+
+  function vocabAttrs(label, definition, tags) {
+    const tagText = Array.isArray(tags) && tags.length ? ` Tags: ${tags.join(', ')}.` : '';
+    return `data-vocab-label="${e(label)}" data-vocab-definition="${e(definition || '')}" data-vocab-tags="${e(tagText)}"`;
+  }
+
+  function tile(dim, option, opts) {
+    const selected = opts.selected;
+    const action = opts.action || 'set';
+    const fieldAttr = opts.field ? `data-field="${e(opts.field)}"` : '';
+    const valueAttr = opts.value !== undefined ? `data-value="${e(opts.value)}"` : `data-value="${e(option.id)}"`;
+    const lockBtn = opts.lockable
+      ? `<button type="button" class="lock" data-action="lock" data-field="${e(dim.id)}" aria-pressed="${state.locked[dim.id] ? 'true' : 'false'}" aria-label="Lock ${e(dim.label)}">${state.locked[dim.id] ? 'locked' : 'lock'}</button>`
+      : '';
+    const typeChip = opts.badge ? `<span class="muted">${e(opts.badge)}</span>` : '';
+    return `<div class="tile">
+      ${lockBtn}
+      <button type="button" class="tile-btn" data-action="${action}" ${fieldAttr} ${valueAttr} aria-pressed="${selected ? 'true' : 'false'}" ${opts.extra || ''} style="background:transparent;border:0;padding:0;text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:4px" ${vocabAttrs(option.label, option.definition, option.tags)}>
+        ${FK.renderPreview(option.preview, option.label)}
+        <span class="tile-label">${e(option.label)}</span>
+        ${typeChip}
+        <span class="tile-def">${e(option.definition || '')}</span>
+        ${opts.extraButton || ''}
+      </button>
+    </div>`;
+  }
+
+  function renderSelectionDim(dim) {
+    const value = state.values[dim.id];
+    return `<div class="dim">
+      <div class="dim-head">
+        <h3>${e(dim.label)}</h3>
+        <button type="button" data-action="lock" data-field="${e(dim.id)}" aria-pressed="${state.locked[dim.id] ? 'true' : 'false'}">${state.locked[dim.id] ? 'Locked' : 'Unlocked'}</button>
+      </div>
+      <p class="muted">${e(dim.description || '')}</p>
+      <div class="tiles" role="group" aria-label="${e(dim.label)}">
+        ${(dim.options || []).map((option) => tile(dim, option, { selected: option.id === value, lockable: true })).join('')}
+      </div>
+    </div>`;
+  }
+
+  function renderPaletteDim(dim, action, extraForOption) {
+    return `<div class="dim">
+      <h3>${e(dim.label)}</h3>
+      <p class="muted">${e(dim.description || '')}</p>
+      <div class="tiles" role="group" aria-label="${e(dim.label)}">
+        ${(dim.options || []).map((option) => tile(dim, option, {
+          selected: false,
+          action,
+          extra: extraForOption ? extraForOption(option) : '',
+          badge: option.priority ? `${option.priority} · phase ${option.phase || '-'}` : '',
+        })).join('')}
+      </div>
+    </div>`;
+  }
+
+  function styleVars(tokens) {
+    const vars = FK.tokensToVars(tokens);
+    return Object.entries(vars).map(([key, value]) => `--${key}: ${String(value).replace(/"/g, '')}`).join('; ');
+  }
+
+  function renderUiSample(tokens) {
+    const c = tokens.contrast;
+    return `<div class="sample-app" style="${e(styleVars(tokens))}">
+      <nav><strong>Acme</strong><span>Home</span><span>Workspace</span><span style="margin-left:auto">Profile</span></nav>
+      <main>
+        <h1>${e(optionLabel('artDirection', state.values.artDirection))} workspace</h1>
+        <p class="muted">Sample application rendered from the current selections.</p>
+        <div class="row"><button class="btn" type="button">Primary action</button><input type="text" value="Input field" aria-label="Sample input"></div>
+        <div class="cards">
+          <div class="card"><strong>Card one</strong><p class="muted">${e(optionLabel('elevation', state.values.elevation))} surface</p></div>
+          <div class="card"><strong>Card two</strong><p class="muted">${e(optionLabel('typography', state.values.typography))}</p></div>
+          <div class="card"><strong>Card three</strong><p class="muted">${e(optionLabel('layoutType', state.values.layoutType))}</p></div>
+        </div>
+      </main>
+    </div>
+    <p class="muted">Contrast text/surface ${c.textOnSurface}:1 · primary/surface ${c.primaryOnSurface}:1 · text/background ${c.textOnBackground}:1 · WCAG 2.2 AA ${c.wcagAA ? 'pass' : 'fail'} · AAA ${c.wcagAAA ? 'pass' : 'fail'}</p>`;
+  }
+
+  function renderUi() {
+    const tokens = FK.deriveTokens(state.values, catalog);
+    const dims = FK.selectionDimensions(catalog).map(renderSelectionDim).join('');
+    const compare = compareValues
+      ? `<section class="panel"><h2>Compare directions</h2><div class="compare">
+          <div><h3>Current</h3>${renderUiSample(tokens)}</div>
+          <div><h3>Alternative</h3>${renderUiSample(FK.deriveTokens(compareValues, catalog))}</div>
+        </div><button type="button" data-action="clear-compare">Clear compare</button></section>`
+      : '';
+    return `<div class="layout">
+      <div>
+        <section class="panel">
+          <h2>Options</h2>
+          <div class="row"><button type="button" data-action="shuffle">Shuffle unlocked</button><button type="button" data-action="compare">Compare side by side</button></div>
+          <p class="muted">Lock a field to hold it while shuffling. Definitions appear on hover and focus.</p>
+          <div id="vocab-panel" class="muted">Focus a tile to read its plain-language definition.</div>
+          ${dims}
+        </section>
+      </div>
+      <div>
+        <section class="panel"><h2>Live preview</h2>${renderUiSample(tokens)}</section>
+        ${compare}
+      </div>
+    </div>`;
+  }
+
+  function renderFlowSvg(custom) {
+    const model = FK.flowModel(custom);
+    const colWidth = 170;
+    const rowHeight = 110;
+    const positions = {};
+    model.nodes.forEach((node, index) => {
+      const col = index % 3;
+      const row = Math.floor(index / 3);
+      positions[node.id] = { x: 20 + col * colWidth, y: 30 + row * rowHeight, w: 140, h: 62 };
+    });
+    const height = Math.max(180, (Math.ceil(model.nodes.length / 3) + 1) * rowHeight);
+    const width = 560;
+    const edges = model.edges.map((edge) => {
+      const a = positions[edge.from];
+      const b = positions[edge.to];
+      if (!a || !b) return '';
+      const x1 = a.x + a.w / 2;
+      const y1 = a.y + a.h;
+      const x2 = b.x + b.w / 2;
+      const y2 = b.y;
+      const label = e([edge.trigger, edge.condition].filter(Boolean).join(' / '));
+      return `<path class="edge" d="M ${x1} ${y1} Q ${(x1 + x2) / 2} ${(y1 + y2) / 2 + 18} ${x2} ${y2}"></path>
+        <text x="${(x1 + x2) / 2 + 4}" y="${(y1 + y2) / 2}">${label}</text>`;
+    }).join('');
+    const nodeSvg = model.nodes.map((node) => {
+      const p = positions[node.id];
+      const cls = node.type === 'error' ? 'nodebox error' : node.type === 'empty' ? 'nodebox empty' : node.type === 'end' ? 'nodebox end' : 'nodebox';
+      const fill = node.type === 'end' ? 'var(--accent-ink)' : 'var(--ink)';
+      return `<g><rect class="${cls}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${node.type === 'start' || node.type === 'end' ? 6 : 18}"></rect>
+        <text x="${p.x + 10}" y="${p.y + 22}" style="fill:${fill};font-weight:600">${e(node.name)}</text>
+        <text x="${p.x + 10}" y="${p.y + 38}" style="fill:${fill}">${e(node.type)}</text>
+        <text x="${p.x + 10}" y="${p.y + 52}" style="fill:${fill}">${e(node.blocks.join(', ').slice(0, 22))}</text></g>`;
+    }).join('');
+    return `<svg class="diagram" viewBox="0 0 ${width} ${height}" role="img" aria-label="Flow diagram with ${model.nodes.length} screens and ${model.edges.length} transitions">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"></path></marker></defs>
+      ${edges}${nodeSvg}
+    </svg>`;
+  }
+
+  function screenSelect(custom, current) {
+    return (custom.screens || []).map((screen) => `<option value="${e(screen.id)}" ${screen.id === current ? 'selected' : ''}>${e(screen.name || screen.id)}</option>`).join('');
+  }
+
+  function renderFlowEditor(custom) {
+    const screenRows = (custom.screens || []).map((screen, index) => `<tr>
+      <td><input class="inline-input" data-bind="screens.${index}.name" value="${e(screen.name)}" aria-label="Screen name"></td>
+      <td><input class="inline-input" data-bind="screens.${index}.id" value="${e(screen.id)}" aria-label="Screen id"></td>
+      <td><select data-bind="screens.${index}.type" aria-label="Screen type">${['start', 'screen', 'end', 'error', 'empty'].map((type) => `<option ${screen.type === type ? 'selected' : ''}>${type}</option>`).join('')}</select></td>
+      <td><button type="button" data-action="remove-screen" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    const transitionRows = (custom.transitions || []).map((tr, index) => `<tr>
+      <td><select data-bind="transitions.${index}.from" aria-label="From screen">${screenSelect(custom, tr.from)}</select></td>
+      <td><select data-bind="transitions.${index}.to" aria-label="To screen">${screenSelect(custom, tr.to)}</select></td>
+      <td><input class="inline-input" data-bind="transitions.${index}.trigger" value="${e(tr.trigger)}" aria-label="Trigger"></td>
+      <td><input class="inline-input" data-bind="transitions.${index}.condition" value="${e(tr.condition)}" aria-label="Condition"></td>
+      <td><button type="button" data-action="remove-transition" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    const featureRows = (custom.features || []).map((feature, index) => `<tr>
+      <td><input class="inline-input" data-bind="features.${index}.label" value="${e(feature.label || '')}" aria-label="Feature label"></td>
+      <td><input class="inline-input" data-bind="features.${index}.id" value="${e(feature.id || '')}" aria-label="Feature id"></td>
+      <td><select data-bind="features.${index}.priority" aria-label="Priority">${['must', 'should', 'could', 'not now'].map((value) => `<option ${feature.priority === value ? 'selected' : ''}>${value}</option>`).join('')}</select></td>
+      <td><input class="inline-input" data-bind="features.${index}.phase" value="${e(feature.phase || '')}" aria-label="Phase"></td>
+      <td>${(custom.screens || []).map((screen) => `<label class="muted"><input type="checkbox" data-action="toggle-feature-screen" data-index="${index}" data-screen="${e(screen.id)}" ${(feature.screens || []).includes(screen.id) ? 'checked' : ''}> ${e(screen.id)}</label>`).join(' ')}</td>
+      <td><button type="button" data-action="remove-feature" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    const roleRows = (custom.roles || []).map((role, index) => `<tr>
+      <td><input class="inline-input" data-bind="roles.${index}.id" value="${e(role.id || '')}" aria-label="Role id"></td>
+      <td><input class="inline-input" data-bind="roles.${index}.name" value="${e(role.name || '')}" aria-label="Role name"></td>
+      <td>${(custom.screens || []).map((screen) => `<label class="muted"><input type="checkbox" data-action="toggle-role-screen" data-index="${index}" data-screen="${e(screen.id)}" ${(role.reach || []).includes(screen.id) ? 'checked' : ''}> ${e(screen.id)}</label>`).join(' ')}</td>
+      <td><button type="button" data-action="remove-role" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    return `<section class="panel">
+      <h2>Edit flow</h2>
+      <h3>Screens</h3>
+      <table><thead><tr><th>Name</th><th>Id</th><th>Type</th><th></th></tr></thead><tbody>${screenRows}</tbody></table>
+      <button type="button" data-action="add-screen">Add screen</button>
+      <h3>Transitions</h3>
+      <table><thead><tr><th>From</th><th>To</th><th>Trigger</th><th>Condition</th><th></th></tr></thead><tbody>${transitionRows}</tbody></table>
+      <button type="button" data-action="add-transition">Add transition</button>
+      <h3>Features</h3>
+      <table><thead><tr><th>Label</th><th>Id</th><th>Priority</th><th>Phase</th><th>Screens</th><th></th></tr></thead><tbody>${featureRows}</tbody></table>
+      <button type="button" data-action="add-feature">Add feature</button>
+      <h3>Roles</h3>
+      <table><thead><tr><th>Id</th><th>Name</th><th>Can reach</th><th></th></tr></thead><tbody>${roleRows}</tbody></table>
+      <button type="button" data-action="add-role">Add role</button>
+    </section>`;
+  }
+
+  function renderFlowScreens(custom) {
+    const screens = custom.screens || [];
+    if (!screens.some((screen) => screen.id === activeScreenId)) {
+      activeScreenId = screens[0] ? screens[0].id : '';
+    }
+    const current = screens.find((screen) => screen.id === activeScreenId) || { blocks: [] };
+    const palette = dimension('blocks');
+    const blockButtons = palette
+      ? (palette.options || []).map((option) => `<button type="button" data-action="add-block" data-block="${e(option.id)}">${e(option.label)}</button>`).join(' ')
+      : '';
+    const screenTabs = screens.map((screen) => `<button type="button" data-action="select-screen" data-screen="${e(screen.id)}" aria-pressed="${screen.id === activeScreenId ? 'true' : 'false'}">${e(screen.name || screen.id)}</button>`).join(' ');
+    return `<section class="panel"><h2>Screens</h2>
+      <div class="tabs">${screenTabs}</div>
+      <div class="row"><span class="muted">Block palette:</span> ${blockButtons}</div>
+      <div class="wf" style="margin-top:10px">
+        ${(current.blocks || []).map((block, index) => `<div class="wf-block">${e(block)} <button type="button" data-action="remove-block" data-index="${index}" aria-label="Remove ${e(block)}">x</button></div>`).join('') || '<p class="muted">No blocks yet. Add from the palette.</p>'}
+      </div>
+    </section>`;
+  }
+
+  function renderFlowFeatures(custom) {
+    const features = custom.features || [];
+    const screens = (custom.screens || []).map((screen) => screen.id);
+    const matrix = FK.featureScreenMatrix(features, screens);
+    const tableRows = features.map((feature) => `<tr><td>${e(feature.label || feature.id)}</td><td>${e(feature.priority || '')}</td><td>${e(feature.phase || '')}</td><td>${e((feature.screens || []).join(', '))}</td></tr>`).join('');
+    const matrixHead = `<tr><th>Feature</th>${matrix.columns.map((col) => `<th>${e(col)}</th>`).join('')}</tr>`;
+    const matrixRows = matrix.rows.map((row) => `<tr><td>${e(row.label)} (${e(row.priority)})</td>${row.cells.map((cell) => `<td>${cell ? 'yes' : '-'}</td>`).join('')}</tr>`).join('');
+    return `<section class="panel"><h2>Feature map</h2>
+      <div class="tabs">
+        <button type="button" data-action="matrix-mode" data-mode="list" aria-pressed="${!matrixMode}">Feature map</button>
+        <button type="button" data-action="matrix-mode" data-mode="matrix" aria-pressed="${matrixMode}">Features x screens</button>
+      </div>
+      ${matrixMode
+        ? `<table><thead>${matrixHead}</thead><tbody>${matrixRows}</tbody></table>`
+        : `<table><thead><tr><th>Feature</th><th>Priority</th><th>Phase</th><th>Screens</th></tr></thead><tbody>${tableRows}</tbody></table>`}
+    </section>`;
+  }
+
+  function renderFlowRoles(custom) {
+    const roles = custom.roles || [];
+    const rows = roles.map((role) => `<tr><td>${e(role.name || role.id)}</td><td>${e((role.reach || []).join(', '))}</td></tr>`).join('');
+    return `<section class="panel"><h2>Roles</h2>
+      <p class="muted">Roles and the screens each can reach.</p>
+      <table><thead><tr><th>Role</th><th>Can reach</th></tr></thead><tbody>${rows}</tbody></table>
+    </section>`;
+  }
+
+  function renderFlow() {
+    const custom = state.custom;
+    const palettes = FK.paletteDimensions(catalog)
+      .filter((dim) => dim.id !== 'blocks')
+      .map((dim) => {
+        const action = dim.id === 'features' ? 'add-catalog-feature' : dim.id === 'roles' ? 'add-catalog-role' : 'add-block';
+        return renderPaletteDim(dim, action);
+      }).join('');
+    const tabs = VIEWS.flow.map(([id, label]) => `<button type="button" data-action="view" data-view="${id}" aria-pressed="${view === id}">${e(label)}</button>`).join('');
+    let body = '';
+    if (view === 'flow') body = `<section class="panel"><h2>Flow view</h2>${renderFlowSvg(custom)}</section>`;
+    else if (view === 'screens') body = renderFlowScreens(custom);
+    else if (view === 'features') body = renderFlowFeatures(custom);
+    else body = renderFlowRoles(custom);
+    return `<div class="layout">
+      <div>
+        <section class="panel"><h2>Catalog</h2><p class="muted">Pick from the palette or edit the tables below.</p>${palettes}</section>
+        ${renderFlowEditor(custom)}
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Flow views">${tabs}</div>
+        ${body}
+      </div>
+    </div>`;
+  }
+
+  function renderDataStorage(custom) {
+    const dim = dimension('storage');
+    const tiles = dim
+      ? (dim.options || []).map((option) => tile(dim, option, {
+          selected: custom.storage === option.id,
+          action: 'set-storage',
+        })).join('')
+      : '';
+    const rec = FK.recommendStorage(custom, catalog);
+    return `<section class="panel"><h2>Storage choice</h2>
+      <p class="muted">Each tile states plain-language strengths and costs. Engine names are examples, not endorsements.</p>
+      <div class="tiles">${tiles}</div>
+      <h3>Recommendation</h3>
+      <p><strong>${e(optionLabel('storage', rec.storage))}</strong> · rule <code>${e(rec.rule_id)}</code> · heuristic label: <strong>${rec.heuristic ? 'heuristic' : 'deterministic'}</strong></p>
+      <p class="muted">Rationale: ${e(rec.rationale)}</p>
+      <p class="muted">Matched access patterns: ${e(rec.matched_patterns)}. Catalog rules pick the storage; the recommendation is labeled heuristic.</p>
+    </section>`;
+  }
+
+  function renderDataEntities(custom) {
+    const typeDim = dimension('fieldTypes');
+    const typeOptions = typeDim ? typeDim.options.map((option) => option.id) : ['uuid', 'text', 'integer', 'decimal', 'boolean', 'timestamp', 'json'];
+    const entities = (custom.entities || []).map((entity, ei) => {
+      const fields = (entity.fields || []).map((field, fi) => `<tr>
+        <td><input class="inline-input" data-bind="entities.${ei}.fields.${fi}.name" value="${e(field.name)}" aria-label="Field name"></td>
+        <td><select data-bind="entities.${ei}.fields.${fi}.type" aria-label="Field type">${typeOptions.map((type) => `<option ${field.type === type ? 'selected' : ''}>${e(type)}</option>`).join('')}</select></td>
+        <td><input type="checkbox" data-bind="entities.${ei}.fields.${fi}.required" ${field.required ? 'checked' : ''} aria-label="Required"></td>
+        <td><input type="checkbox" data-bind="entities.${ei}.fields.${fi}.unique" ${field.unique ? 'checked' : ''} aria-label="Unique"></td>
+        <td><input type="checkbox" data-bind="entities.${ei}.fields.${fi}.pii" ${field.pii ? 'checked' : ''} aria-label="PII"></td>
+        <td><button type="button" data-action="remove-field" data-entity="${ei}" data-field="${fi}">Remove</button></td>
+      </tr>`).join('');
+      return `<div class="panel" style="margin-bottom:10px">
+        <div class="row"><label>Entity name <input class="inline-input" data-bind="entities.${ei}.name" value="${e(entity.name || '')}" aria-label="Entity name"></label>
+        <label>Entity id <input class="inline-input" data-bind="entities.${ei}.id" value="${e(entity.id || '')}" aria-label="Entity id"></label>
+        <button type="button" data-action="remove-entity" data-index="${ei}">Remove entity</button></div>
+        <table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Unique</th><th>PII</th><th></th></tr></thead><tbody>${fields}</tbody></table>
+        <button type="button" data-action="add-field" data-index="${ei}">Add field</button>
+      </div>`;
+    }).join('');
+    return `<section class="panel"><h2>Entities</h2>
+      <p class="muted">Table editor for entities and fields. PII flags feed privacy rules in analytics and audit skills.</p>
+      ${entities || '<p class="muted">No entities yet.</p>'}
+      <button type="button" data-action="add-entity">Add entity</button>
+    </section>`;
+  }
+
+  function renderDataEr(custom) {
+    const layout = FK.erLayout(custom.entities || []);
+    const height = Math.max(160, Math.max(0, ...layout.map((item) => item.y + item.height)) + 20);
+    const boxes = layout.map((item) => `<g>
+      <rect class="nodebox" x="${item.x}" y="${item.y}" width="${item.width}" height="${item.height}" rx="8"></rect>
+      <text x="${item.x + 10}" y="${item.y + 20}" style="font-weight:700">${e(item.name)}</text>
+      ${item.fields.slice(0, 6).map((field, index) => `<text x="${item.x + 10}" y="${item.y + 38 + index * 13}">${e(field.name)}: ${e(field.type)}${field.unique ? ' (u)' : ''}${field.pii ? ' (pii)' : ''}</text>`).join('')}
+    </g>`).join('');
+    const byId = Object.fromEntries(layout.map((item) => [item.id, item]));
+    const links = (custom.relations || []).map((rel) => {
+      const a = byId[rel.from];
+      const b = byId[rel.to];
+      if (!a || !b) return '';
+      return `<line class="edge" x1="${a.x + a.width / 2}" y1="${a.y + a.height / 2}" x2="${b.x + b.width / 2}" y2="${b.y + b.height / 2}"></line>
+        <text x="${(a.x + b.x) / 2 + 100}" y="${(a.y + b.y) / 2 + 58}">${e(rel.kind)}</text>`;
+    }).join('');
+    return `<section class="panel"><h2>ER diagram</h2>
+      <svg class="diagram" viewBox="0 0 680 ${height}" role="img" aria-label="Entity relationship diagram for ${layout.length} entities">${links}${boxes}</svg>
+    </section>`;
+  }
+
+  function renderDataRelations(custom) {
+    const entities = custom.entities || [];
+    const options = (selected) => entities.map((entity) => `<option value="${e(entity.id)}" ${entity.id === selected ? 'selected' : ''}>${e(entity.name || entity.id)}</option>`).join('');
+    const rows = (custom.relations || []).map((rel, index) => `<tr>
+      <td><select data-bind="relations.${index}.from" aria-label="From entity">${options(rel.from)}</select></td>
+      <td><select data-bind="relations.${index}.to" aria-label="To entity">${options(rel.to)}</select></td>
+      <td><select data-bind="relations.${index}.kind" aria-label="Relation kind">${['one-to-one', 'one-to-many', 'many-to-many'].map((kind) => `<option ${rel.kind === kind ? 'selected' : ''}>${kind}</option>`).join('')}</select></td>
+      <td><select data-bind="relations.${index}.owning" aria-label="Owning side">${['from', 'to'].map((side) => `<option ${rel.owning === side ? 'selected' : ''}>${side}</option>`).join('')}</select></td>
+      <td><button type="button" data-action="remove-relation" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    return `<section class="panel"><h2>Relations</h2>
+      <table><thead><tr><th>From</th><th>To</th><th>Kind</th><th>Owning side</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <button type="button" data-action="add-relation">Add relation</button>
+    </section>`;
+  }
+
+  function renderDataAccess(custom) {
+    const rows = (custom.accessPatterns || []).map((pattern, index) => `<tr>
+      <td><input class="inline-input" data-bind="accessPatterns.${index}.name" value="${e(pattern.name || '')}" aria-label="Access pattern"></td>
+      <td><select data-bind="accessPatterns.${index}.kind" aria-label="Read or write">${['read', 'write'].map((kind) => `<option ${pattern.kind === kind ? 'selected' : ''}>${kind}</option>`).join('')}</select></td>
+      <td><select data-bind="accessPatterns.${index}.frequency" aria-label="Frequency">${['high', 'medium', 'low'].map((freq) => `<option ${pattern.frequency === freq ? 'selected' : ''}>${freq}</option>`).join('')}</select></td>
+      <td><button type="button" data-action="remove-pattern" data-index="${index}">Remove</button></td>
+    </tr>`).join('');
+    return `<section class="panel"><h2>Access patterns</h2>
+      <p class="muted">Access patterns decide storage fit through catalog rules.</p>
+      <table><thead><tr><th>Pattern</th><th>Kind</th><th>Frequency</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <button type="button" data-action="add-pattern">Add access pattern</button>
+    </section>`;
+  }
+
+  function renderDataApi(custom) {
+    const surface = FK.deriveApiSurface(custom);
+    const rows = surface.endpoints.map((endpoint) => `<tr><td>${e(endpoint.method)}</td><td><code>${e(endpoint.path)}</code></td><td>${e(endpoint.label)}</td></tr>`).join('');
+    return `<section class="panel"><h2>API surface</h2>
+      <label class="label" for="api-style">Style</label>
+      <select id="api-style" data-bind="apiStyle">${['REST', 'GraphQL', 'RPC', 'events'].map((style) => `<option ${custom.apiStyle === style ? 'selected' : ''}>${style}</option>`).join('')}</select>
+      <p class="msg"><strong>Heuristic label: ${surface.heuristic ? 'heuristic' : 'deterministic'}</strong>. ${e(surface.rationale)}</p>
+      <table><thead><tr><th>Method</th><th>Path / field</th><th>Purpose</th></tr></thead><tbody>${rows}</tbody></table>
+    </section>`;
+  }
+
+  function renderDataNonFunctional(custom) {
+    const nfr = custom.nonFunctional || {};
+    const select = (path, label, values) => `<label class="label" for="nfr-${path}">${label}</label><select id="nfr-${path}" data-bind="nonFunctional.${path}">${values.map((value) => `<option ${nfr[path] === value ? 'selected' : ''}>${e(value)}</option>`).join('')}</select>`;
+    const text = (path, label) => `<label class="label" for="nfr-${path}">${label}</label><input class="inline-input" id="nfr-${path}" data-bind="nonFunctional.${path}" value="${e(nfr[path] || '')}">`;
+    return `<section class="panel"><h2>Non-functional</h2>
+      <div class="board">
+        <div>${select('consistency', 'Consistency', ['strong', 'eventual'])}${select('multiTenancy', 'Multi-tenancy', ['single', 'multi'])}${select('authModel', 'Auth model', ['sessions', 'tokens', 'OAuth'])}</div>
+        <div>${text('scale', 'Expected scale')}${text('retention', 'Retention')}${text('backup', 'Backup')}</div>
+        <div>${text('caching', 'Caching')}${text('fileStorage', 'File storage')}${text('migration', 'Migration approach')}</div>
+      </div>
+    </section>`;
+  }
+
+  function renderDataPreview(custom) {
+    const rec = FK.recommendStorage(custom, catalog);
+    const surface = FK.deriveApiSurface(custom);
+    return `<section class="panel"><h2>Live preview</h2>
+      <p><strong>Storage:</strong> ${e(optionLabel('storage', custom.storage || rec.storage))} <span class="muted">(catalog rule ${e(rec.rule_id)}; heuristic)</span></p>
+      <p><strong>Entities:</strong> ${e((custom.entities || []).map((entity) => entity.name || entity.id).join(', ') || 'none')}</p>
+      <p><strong>API:</strong> ${e(custom.apiStyle || 'REST')} · ${e(surface.endpoints.length)} derived endpoint(s) <span class="muted">(heuristic)</span></p>
+    </section>`;
+  }
+
+  function renderData() {
+    const custom = state.custom;
+    const tabs = VIEWS.data.map(([id, label]) => `<button type="button" data-action="view" data-view="${id}" aria-pressed="${view === id}">${e(label)}</button>`).join('');
+    let body = '';
+    if (view === 'storage') body = renderDataStorage(custom);
+    else if (view === 'entities') body = renderDataEntities(custom);
+    else if (view === 'er') body = renderDataEr(custom);
+    else if (view === 'relations') body = renderDataRelations(custom);
+    else if (view === 'access') body = renderDataAccess(custom);
+    else if (view === 'api') body = renderDataApi(custom);
+    else body = renderDataNonFunctional(custom);
+    return `<div class="layout">
+      <div>${renderDataPreview(custom)}</div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Data views">${tabs}</div>
+        ${body}
+      </div>
+    </div>`;
+  }
+
+  function renderFooter() {
+    let spec;
+    try {
+      spec = currentSpec();
+    } catch (error) {
+      spec = { error: String(error) };
+    }
+    const errors = FK.validateSchema(schema, spec);
+    const status = errors.length === 0
+      ? `<p class="msg good">Valid against the ${e(studio)} spec schema.</p>`
+      : `<p class="msg bad">Schema errors: ${e(errors.join('; '))}</p>`;
+    const css = studio === 'ui' ? FK.toCssVariables(spec.tokens || {}) : '';
+    return `<section class="panel" id="export-panel">
+      <h2>Export</h2>
+      <p class="muted">Save the JSON into <code>${e((brand && brand.specs_dir) || '.forge-kit/specs')}/${e(studio)}-spec.json</code>. Everything runs offline in this file.</p>
+      ${status}
+      ${importMessage ? `<p class="msg">${e(importMessage)}</p>` : ''}
+      <div class="row">
+        <button type="button" data-action="copy">Copy JSON</button>
+        <button type="button" data-action="download">Download ${e(studio)}-spec.json</button>
+        ${studio === 'ui' ? '<button type="button" data-action="download-css">Download tokens.css</button>' : ''}
+        <label>Import spec <input type="file" id="import-file" accept="application/json,.json"></label>
+      </div>
+      <label class="label" for="export-json">Spec JSON (selectable fallback when clipboard is unavailable)</label>
+      <textarea id="export-json" readonly aria-label="Exported spec JSON">${e(JSON.stringify(spec, null, 2))}</textarea>
+      ${studio === 'ui' ? `<label class="label" for="export-css">tokens.css (optional)</label><textarea id="export-css" readonly aria-label="Tokens CSS">${e(css)}</textarea>` : ''}
+    </section>`;
+  }
+
+  function render() {
+    const title = studio === 'ui' ? 'UI design studio' : studio === 'flow' ? 'Flow design studio' : 'Data design studio';
+    let main = '';
+    if (studio === 'ui') main = renderUi();
+    else if (studio === 'flow') main = renderFlow();
+    else main = renderData();
+    app.innerHTML = `<header class="top">
+        <div><h1>${e(title)}</h1><div class="brand">${e(brand.name || 'forge-kit')} · ${e(brand.tagline || '')}</div></div>
+        <span class="spacer"></span>
+        <button type="button" data-action="theme">Toggle theme</button>
+      </header>
+      ${main}
+      <div style="padding:0 18px 40px">${renderFooter()}</div>`;
+  }
+
+  function setSpecToState(spec) {
+    if (studio === 'ui') {
+      for (const dim of FK.selectionDimensions(catalog)) {
+        if (spec.selections && Object.prototype.hasOwnProperty.call(spec.selections, dim.id)) {
+          state.values[dim.id] = spec.selections[dim.id];
+        }
+      }
+    } else if (spec.selections) {
+      const copy = JSON.parse(JSON.stringify(spec.selections));
+      delete copy.recommendation;
+      state.custom = Object.assign({}, state.custom, copy);
+      if (studio === 'flow') {
+        activeScreenId = ((state.custom.screens || [])[0] || {}).id || '';
+      }
+    }
+  }
+
+  function download(name, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = name;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  app.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    if (action === 'set') {
+      FK.setValue(state, catalog, target.dataset.field, target.dataset.value);
+    } else if (action === 'lock') {
+      FK.toggleLock(state, target.dataset.field);
+    } else if (action === 'shuffle') {
+      state = FK.shuffleState(state, catalog);
+      compareValues = null;
+    } else if (action === 'compare') {
+      const next = FK.shuffleState(state, catalog);
+      compareValues = next.values;
+    } else if (action === 'clear-compare') {
+      compareValues = null;
+    } else if (action === 'theme') {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+    } else if (action === 'view') {
+      view = target.dataset.view;
+    } else if (action === 'matrix-mode') {
+      matrixMode = target.dataset.mode === 'matrix';
+    } else if (action === 'copy') {
+      const text = document.getElementById('export-json').value;
+      const fallback = () => {
+        const area = document.getElementById('export-json');
+        area.focus();
+        area.select();
+        importMessage = 'Clipboard API unavailable here. The JSON is selected in the textarea; copy it manually.';
+        render();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          importMessage = 'JSON copied to clipboard.';
+          render();
+        }).catch(fallback);
+      } else {
+        fallback();
+      }
+    } else if (action === 'download') {
+      download(`${studio}-spec.json`, JSON.stringify(currentSpec(), null, 2), 'application/json');
+    } else if (action === 'download-css') {
+      download('tokens.css', FK.toCssVariables(currentSpec().tokens || {}), 'text/css');
+    } else if (action === 'set-storage') {
+      state.custom.storage = target.dataset.value;
+    } else if (action === 'select-screen') {
+      activeScreenId = target.dataset.screen;
+    } else if (action === 'add-block') {
+      const screen = (state.custom.screens || []).find((item) => item.id === activeScreenId);
+      if (screen) {
+        screen.blocks = screen.blocks || [];
+        screen.blocks.push(target.dataset.block);
+      }
+    } else if (action === 'remove-block') {
+      const screen = (state.custom.screens || []).find((item) => item.id === activeScreenId);
+      if (screen) screen.blocks.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-screen') {
+      const n = (state.custom.screens || []).length + 1;
+      state.custom.screens = state.custom.screens || [];
+      state.custom.screens.push({ id: `screen-${n}`, name: `Screen ${n}`, type: 'screen', blocks: ['header'] });
+      activeScreenId = `screen-${n}`;
+    } else if (action === 'remove-screen') {
+      state.custom.screens.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-transition') {
+      const first = ((state.custom.screens || [])[0] || {}).id || '';
+      const second = ((state.custom.screens || [])[1] || {}).id || first;
+      state.custom.transitions = state.custom.transitions || [];
+      state.custom.transitions.push({ from: first, to: second, trigger: 'continue', condition: '' });
+    } else if (action === 'remove-transition') {
+      state.custom.transitions.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-feature') {
+      const n = (state.custom.features || []).length + 1;
+      state.custom.features = state.custom.features || [];
+      state.custom.features.push({ id: `feature-${n}`, label: `Feature ${n}`, priority: 'should', phase: '1', screens: [] });
+    } else if (action === 'remove-feature') {
+      state.custom.features.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-role') {
+      const n = (state.custom.roles || []).length + 1;
+      state.custom.roles = state.custom.roles || [];
+      state.custom.roles.push({ id: `role-${n}`, name: `Role ${n}`, reach: [] });
+    } else if (action === 'remove-role') {
+      state.custom.roles.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-catalog-feature') {
+      const dim = dimension('features');
+      const opt = dim && dim.options.find((item) => item.id === target.dataset.value);
+      if (opt) {
+        state.custom.features = state.custom.features || [];
+        if (!state.custom.features.some((f) => f.id === opt.id)) {
+          state.custom.features.push({ id: opt.id, label: opt.label, priority: 'should', phase: '1', screens: [] });
+        }
+      }
+    } else if (action === 'add-catalog-role') {
+      const dim = dimension('roles');
+      const opt = dim && dim.options.find((item) => item.id === target.dataset.value);
+      if (opt) {
+        state.custom.roles = state.custom.roles || [];
+        if (!state.custom.roles.some((r) => r.id === opt.id)) {
+          state.custom.roles.push({ id: opt.id, name: opt.label, reach: [] });
+        }
+      }
+    } else if (action === 'toggle-feature-screen') {
+      const feature = state.custom.features[Number(target.dataset.index)];
+      const set = new Set(feature.screens || []);
+      if (target.checked) set.add(target.dataset.screen); else set.delete(target.dataset.screen);
+      feature.screens = [...set];
+    } else if (action === 'toggle-role-screen') {
+      const role = state.custom.roles[Number(target.dataset.index)];
+      const set = new Set(role.reach || []);
+      if (target.checked) set.add(target.dataset.screen); else set.delete(target.dataset.screen);
+      role.reach = [...set];
+    } else if (action === 'add-entity') {
+      const n = (state.custom.entities || []).length + 1;
+      state.custom.entities = state.custom.entities || [];
+      state.custom.entities.push({ id: `entity-${n}`, name: `Entity ${n}`, fields: [{ name: 'id', type: 'uuid', required: true, unique: true, pii: false }] });
+    } else if (action === 'remove-entity') {
+      state.custom.entities.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-field') {
+      state.custom.entities[Number(target.dataset.index)].fields.push({ name: 'field', type: 'text', required: false, unique: false, pii: false });
+    } else if (action === 'remove-field') {
+      state.custom.entities[Number(target.dataset.entity)].fields.splice(Number(target.dataset.field), 1);
+    } else if (action === 'add-relation') {
+      const a = ((state.custom.entities || [])[0] || {}).id || 'entity-1';
+      const b = ((state.custom.entities || [])[1] || {}).id || a;
+      state.custom.relations = state.custom.relations || [];
+      state.custom.relations.push({ from: a, to: b, kind: 'one-to-many', owning: 'to' });
+    } else if (action === 'remove-relation') {
+      state.custom.relations.splice(Number(target.dataset.index), 1);
+    } else if (action === 'add-pattern') {
+      state.custom.accessPatterns = state.custom.accessPatterns || [];
+      state.custom.accessPatterns.push({ name: 'new pattern', kind: 'read', frequency: 'medium' });
+    } else if (action === 'remove-pattern') {
+      state.custom.accessPatterns.splice(Number(target.dataset.index), 1);
+    }
+    render();
+  });
+
+  app.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target.id === 'import-file') {
+      const file = target.files && target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const errors = FK.validateSchema(schema, parsed);
+          if (errors.length > 0) {
+            importMessage = `Import rejected: ${errors.join('; ')}`;
+          } else {
+            setSpecToState(parsed);
+            importMessage = 'Spec imported. Continue editing.';
+          }
+        } catch (error) {
+          importMessage = `Import failed: ${error.message}`;
+        }
+        render();
+      };
+      reader.readAsText(file);
+      return;
+    }
+    if (target.dataset && target.dataset.bind) {
+      const value = target.type === 'checkbox' ? target.checked : target.value;
+      setPath(state.custom, target.dataset.bind, value);
+      render();
+    }
+  });
+
+  function showVocab(event) {
+    const target = event.target.closest ? event.target.closest('[data-vocab-label]') : null;
+    const panel = document.getElementById('vocab-panel');
+    if (!target || !panel) return;
+    panel.textContent = `${target.dataset.vocabLabel}: ${target.dataset.vocabDefinition}${target.dataset.vocabTags || ''}`;
+  }
+  app.addEventListener('mouseover', showVocab);
+  app.addEventListener('focusin', showVocab);
+
+  render();
+})();
+
+</script>
+</body>
+</html>

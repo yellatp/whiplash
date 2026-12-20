@@ -14,8 +14,8 @@ Minimal mission store (JSON, zero dependencies). Commands:
   set-status <id> <compiled|approved|running|verified|failed|blocked>
   resume [--project-id id] [--root dir]
 
-State file: ~/.edict-skill/state.json (override with EDICT_STATE_FILE).
-Directives and reports stay under <repo>/.dictator/missions/<id>/; the store
+State file: ~/.forge-kit/state.json (override with FORGE_KIT_STATE_FILE).
+Directives and reports stay under <repo>/.forge-kit/missions/<id>/; the store
 keeps paths and status only.`;
 
 const STATUSES = ['compiled', 'approved', 'running', 'verified', 'failed', 'blocked'];
@@ -24,8 +24,8 @@ const ROLES = ['investigator', 'builder', 'qa'];
 const COMPLEXITIES = ['fast', 'standard', 'full'];
 
 function statePath() {
-  if (process.env.EDICT_STATE_FILE) return path.resolve(process.env.EDICT_STATE_FILE);
-  return path.join(os.homedir(), '.edict-skill', 'state.json');
+  if (process.env.FORGE_KIT_STATE_FILE) return path.resolve(process.env.FORGE_KIT_STATE_FILE);
+  return path.join(os.homedir(), '.forge-kit', 'state.json');
 }
 
 function loadState() {
@@ -65,9 +65,9 @@ function ensureGitignore(root) {
   const file = path.join(root, '.gitignore');
   let lines = [];
   if (fs.existsSync(file)) lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-  if (lines.some((line) => line.trim() === '.dictator/')) return;
+  if (lines.some((line) => line.trim() === '.forge-kit/')) return;
   const content = lines.join('\n').trimEnd();
-  fs.writeFileSync(file, `${content ? `${content}\n` : ''}.dictator/\n`);
+  fs.writeFileSync(file, `${content ? `${content}\n` : ''}.forge-kit/\n`);
 }
 
 function currentProjectId(root) {
@@ -130,7 +130,7 @@ function cmdNew(argv) {
   }
   const state = loadState();
   const id = newMissionId(state);
-  const relDir = path.posix.join('.dictator', 'missions', id);
+  const relDir = path.posix.join('.forge-kit', 'missions', id);
   fs.mkdirSync(path.join(root, relDir), { recursive: true });
   ensureGitignore(root);
   const timestamp = nowIso();

@@ -15,7 +15,7 @@ function run(args) {
 }
 
 function withSkillsCopy(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-validate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-validate-'));
   try {
     fs.cpSync(path.join(ROOT, 'skills'), path.join(dir, 'skills'), { recursive: true });
     return fn(dir);
@@ -38,7 +38,7 @@ test('repository passes validation', () => {
 
 test('missing anatomy section fails', () => {
   withSkillsCopy((dir) => {
-    const file = path.join(dir, 'skills', 'edict-skill', 'SKILL.md');
+    const file = path.join(dir, 'skills', 'compile-directive', 'SKILL.md');
     const text = fs.readFileSync(file, 'utf8').replace(/^## Verification[\s\S]*$/m, '');
     fs.writeFileSync(file, text);
     const result = run(['--root', dir]);
@@ -49,7 +49,7 @@ test('missing anatomy section fails', () => {
 
 test('line limit over 150 fails', () => {
   withSkillsCopy((dir) => {
-    const file = path.join(dir, 'skills', 'edict-skill-preview', 'SKILL.md');
+    const file = path.join(dir, 'skills', 'preview-directive', 'SKILL.md');
     fs.appendFileSync(file, `\n${'x\n'.repeat(160)}`);
     const result = run(['--root', dir]);
     assert.equal(result.status, 1);
@@ -59,7 +59,7 @@ test('line limit over 150 fails', () => {
 
 test('description without when-not guidance fails', () => {
   withSkillsCopy((dir) => {
-    const file = path.join(dir, 'skills', 'edict-skill-last', 'SKILL.md');
+    const file = path.join(dir, 'skills', 'show-last-directive', 'SKILL.md');
     const text = fs
       .readFileSync(file, 'utf8')
       .replace(/ Do not use to compile[^.]*\./, '');
@@ -72,7 +72,7 @@ test('description without when-not guidance fails', () => {
 
 test('broken relative link fails', () => {
   withSkillsCopy((dir) => {
-    const file = path.join(dir, 'skills', 'edict-skill', 'SKILL.md');
+    const file = path.join(dir, 'skills', 'compile-directive', 'SKILL.md');
     fs.appendFileSync(file, '\n[missing](does-not-exist.md)\n');
     const result = run(['--root', dir]);
     assert.equal(result.status, 1);
@@ -81,10 +81,10 @@ test('broken relative link fails', () => {
 });
 
 test('name not matching folder fails', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-validate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-validate-'));
   try {
     fs.cpSync(
-      path.join(ROOT, 'skills', 'edict-skill'),
+      path.join(ROOT, 'skills', 'compile-directive'),
       path.join(dir, 'skills', 'wrong-name'),
       { recursive: true }
     );
@@ -99,7 +99,7 @@ test('name not matching folder fails', () => {
 test('shipped file mentioning a reference clone fails', () => {
   withSkillsCopy((dir) => {
     fs.writeFileSync(
-      path.join(dir, 'skills', 'edict-skill', 'leak.cjs'),
+      path.join(dir, 'skills', 'compile-directive', 'leak.cjs'),
       "const x = require('../references/cue-skills/index.js');\n"
     );
     const result = run(['--root', dir]);

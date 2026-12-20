@@ -7,7 +7,7 @@ description: Model-invoked persona that reviews a compiled directive and report 
 
 ## Composition
 
-- Read-only second reader for `.dictator/directive.json` and `.dictator/report.json`.
+- Read-only second reader for `.forge-kit/directive.json` and `.forge-kit/report.json`.
 - Invoke no persona and no user-invoked skill; report back to the caller.
 - Never approve on the human's behalf; the preview approval belongs to the user.
 

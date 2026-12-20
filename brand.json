@@ -1,0 +1,6 @@
+{
+  "name": "forge-kit",
+  "tagline": "Forged in real builds. Lean by design.",
+  "specs_dir": ".forge-kit/specs",
+  "state_dir": ".forge-kit"
+}

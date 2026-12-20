@@ -1,9 +1,9 @@
 {
-  "skill_name": "edict-skill",
-  "description": "Routing cases for the core edict-skill command. Positive cases should trigger compilation; negative cases should pass through or stay with the host answer.",
+  "skill_name": "compile-directive",
+  "description": "Routing cases for the core compile-directive skill. Positive cases should trigger compilation; negative cases should pass through or stay with the host answer.",
   "trigger": {
     "positive": [
-      {"prompt": "/edict-skill add dark mode to settings and fix the sidebar lint errors", "top_k": 1},
+      {"prompt": "/forge-kit:compile-directive add dark mode to settings and fix the sidebar lint errors", "top_k": 1},
       {"prompt": "checkout total is wrong sometimes, fix it", "top_k": 1},
       {"prompt": "find out why checkout is slow and fix it", "top_k": 1},
       {"prompt": "add pagination to GET /items, clean up deprecation warnings, and update docs/api.md", "top_k": 1},

@@ -43,9 +43,9 @@ Optional sections such as `## Commands` or `## References` belong between
 - `SKILL.md` stays under 150 lines. Move detail into `roles/`, `schemas/`,
   `references/` and `examples/`.
 - Links are relative and resolve; `validate-skills.cjs` checks them.
-- Scripts live in `skills/edict-skill/scripts/` and run on Node 18+ with zero
+- Scripts live in `skills/compile-directive/scripts/` and run on Node 18+ with zero
   dependencies.
-- Invocation split: user-invoked commands (`edict-skill`, `-preview`, `-last`,
+- Invocation split: user-invoked commands (`forge-kit`, `-preview`, `-last`,
   `-setup`) orchestrate; model-invoked role files and scripts hold reusable
   discipline. A user-invoked skill never calls another user-invoked skill.
 - Depth cap is 2: roles never invoke roles; personas never invoke personas.

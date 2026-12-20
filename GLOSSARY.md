@@ -2,7 +2,7 @@
 
 ## directive
 
-One compiled work order stored as JSON in `.dictator/directive.json` and
+One compiled work order stored as JSON in `.forge-kit/directive.json` and
 validated against `directive.schema.json`. It carries raw intent, role, scope,
 actions, constraints, budget, acceptance and assumptions.
 
@@ -10,7 +10,7 @@ actions, constraints, budget, acceptance and assumptions.
 
 One of three capability profiles: `investigator` (read-only), `builder`
 (scoped write), `qa` (test-only). Roles are model-invoked files under
-`skills/edict-skill/roles/`; a role never invokes another role.
+`skills/compile-directive/roles/`; a role never invokes another role.
 
 ## gate
 
@@ -33,7 +33,7 @@ exceed the budget; the executor stops after one failed retry.
 Binary criteria that define done. `acceptance_commands` lists exact commands
 from the context JSON that `verify.cjs` re-runs. Avoid: "definition of done"
 for per-directive acceptance; that term belongs to the standing checklist in
-`skills/edict-skill/references/definition-of-done.md`.
+`skills/compile-directive/references/definition-of-done.md`.
 
 ## RAW_INTENT
 
@@ -53,7 +53,7 @@ stripped and the remainder passes through verbatim without compilation.
 
 ## baseline
 
-`.dictator/baseline.json`, written by a passing `verify.cjs` run with the
+`.forge-kit/baseline.json`, written by a passing `verify.cjs` run with the
 changed files and SHA-256 content ids. Later runs for the same directive fail
 on drift unless `--update-baseline` is passed.
 
@@ -65,5 +65,5 @@ runs exist.
 
 ## mission
 
-One row in `~/.edict-skill/state.json` with id, project id, raw intent, status,
+One row in `~/.forge-kit/state.json` with id, project id, raw intent, status,
 paths and optional parent id linking investigator to builder.

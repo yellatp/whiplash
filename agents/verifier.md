@@ -14,7 +14,7 @@ description: Model-invoked persona that independently verifies a finished full m
 
 ## Checks
 
-- Run `node skills/edict-skill/scripts/verify.cjs --root .` and read exit code.
+- Run `node skills/compile-directive/scripts/verify.cjs --root .` and read exit code.
 - Compare report findings with the diff and acceptance evidence.
 - Check scope, budget, authority and baseline status from verifier output.
 - Label each verdict source: script, agent or human.

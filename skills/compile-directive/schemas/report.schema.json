@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "edict-skill report",
+  "title": "forge-kit report",
   "description": "Executor report verified by scripts/verify.cjs. schema_version is first in the serialized object.",
   "type": "object",
   "additionalProperties": false,

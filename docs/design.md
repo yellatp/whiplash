@@ -1,6 +1,6 @@
 # Design and recorded assumptions
 
-This file records how edict-skill v0.1 works and every decision made where the
+This file records how forge-kit v0.1 works and every decision made where the
 build guide, the prompt, or the references left something open.
 
 ## Pipeline
@@ -25,11 +25,11 @@ only Node.
 
 ## Core skill and wrappers
 
-- `skills/edict-skill/` is the portable core. It owns roles, schemas, examples,
+- `skills/compile-directive/` is the portable core. It owns roles, schemas, examples,
   references and scripts.
-- `skills/edict-skill-preview`, `-last` and `-setup` are user-invoked wrappers
+- `skills/compile-directive-preview`, `-last` and `-setup` are user-invoked wrappers
   with `disable-model-invocation: true`. They read shared files in
-  `../edict-skill/` directly and never invoke another user-invoked skill.
+  `../compile-directive/` directly and never invoke another user-invoked skill.
 - Model-invoked discipline lives in `roles/`, the script gates and the two
   optional personas (`agents/reviewer.md`, `agents/verifier.md`). Personas
   never invoke personas. Depth cap 2 is a rule and is not enforced by code.
@@ -73,7 +73,7 @@ only Node.
 
 - Validates the report against `schemas/report.schema.json`, requires
   `schema_version` first and 1, `status: done`, and a matching `directive_id`.
-- Changed files come from `git status --porcelain -uall`, ignoring `.dictator/`.
+- Changed files come from `git status --porcelain -uall`, ignoring `.forge-kit/`.
 - Scope matching is `fnmatch`-style `*` across slashes, plus literal directory
   prefix matching for patterns without glob characters.
 - Authority: `read_only` never allows changed files; `test_only` is enforced
@@ -82,17 +82,17 @@ only Node.
   codes in `commands_run` are informational.
 - Credential scan covers `git diff HEAD` plus changed/untracked files up to
   200 KB each.
-- Baseline: a passing run writes `.dictator/baseline.json` with changed files
+- Baseline: a passing run writes `.forge-kit/baseline.json` with changed files
   and SHA-256 content ids. Later runs for the same directive compare content
   ids and fail on drift unless `--update-baseline` is passed. The baseline is
   written after a pass, not before work starts; this is an assumption because
-  the prompt said "verify.cjs writes .dictator/baseline.json" without naming a
+  the prompt said "verify.cjs writes .forge-kit/baseline.json" without naming a
   pre-work snapshot command.
-- Hidden `.dictator/` files are ignored by the diff check.
+- Hidden `.forge-kit/` files are ignored by the diff check.
 
 ### advise.cjs
 
-- Reads `.dictator/directive.json`, validates the directive schema, and prints
+- Reads `.forge-kit/directive.json`, validates the directive schema, and prints
   JSON: plan, agent breakdown, `agent_count` (2 for full: executor plus
   independent verifier; 1 otherwise), `estimate: {time, cost}` and questions.
 - No measured timing or cost data exists in v0.1, so estimates read
@@ -101,15 +101,15 @@ only Node.
 
 ### state.cjs
 
-- Zero-dependency JSON store at `~/.edict-skill/state.json` (override with
-  `EDICT_STATE_FILE`), shaped `{schema_version: 1, missions: [...]}`.
+- Zero-dependency JSON store at `~/.forge-kit/state.json` (override with
+  `FORGE_KIT_STATE_FILE`), shaped `{schema_version: 1, missions: [...]}`.
 - Assumption: the guide specified SQLite, but Node 18 has no built-in SQLite
   module and the runtime decision requires zero dependencies, so state is a
   JSON file with atomic write-then-rename.
 - Commands: `new`, `set-status`, `resume`. `resume` lists missions with status
   `compiled`, `approved` or `running` for the current project (`failed` and
   `blocked` need a human decision). `new` creates
-  `.dictator/missions/<id>/` and appends `.dictator/` to `.gitignore` once.
+  `.forge-kit/missions/<id>/` and appends `.forge-kit/` to `.gitignore` once.
 - Output for all commands is JSON.
 
 ### Repo tooling
@@ -132,8 +132,8 @@ only Node.
 
 ## Invocation and tone
 
-- User-invoked: `/edict-skill`, `/edict-skill-preview`, `/edict-skill-last`,
-  `/edict-skill-setup`. They orchestrate and carry
+- User-invoked: `/forge-kit:compile-directive`, `/forge-kit:preview-directive`, `/forge-kit:show-last-directive`,
+  `/forge-kit:setup-project`. They orchestrate and carry
   `disable-model-invocation: true`.
 - Model-invoked: role files, references, schemas, scripts, personas. They hold
   reusable discipline and are invoked without a leading slash.
@@ -164,7 +164,7 @@ only Node.
 - Added `lint-directive.cjs`, schema interpreter, `advise.cjs`, baseline,
   `validate-skills.cjs`, `lint-tone.cjs`, `bump-version.cjs` per prompt.
 - Added `schema_version: 1` as the first field of directive and report.
-- Named `edict-skill`; workspace folder remains `dictator/` due to constraints.
+- Named `forge-kit`; workspace folder remains `forge-kit/` due to constraints.
 - `evals/tasks.jsonl` holds 24 representative tasks authored for this repo, not
   personal history prompts (none were supplied).
 - Pi adapter uses only field names read from `references/superpowers`

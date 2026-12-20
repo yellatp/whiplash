@@ -10,11 +10,11 @@
 
 ## Use
 
-Ask Codex to read `skills/edict-skill/SKILL.md` and follow the request, or use
+Ask Codex to read `skills/compile-directive/SKILL.md` and follow the request, or use
 the command wrappers if your host loads `commands/`.
 
-- First run per repository: setup skill (`skills/edict-skill-setup/SKILL.md`).
-- Compile and execute: core skill with `/edict-skill <request>`.
+- First run per repository: setup skill (`skills/compile-directive-setup/SKILL.md`).
+- Compile and execute: core skill with `/forge-kit:compile-directive <request>`.
 - Show only: preview skill.
 - Reprint last: last skill.
 - `//raw` bypasses compilation.

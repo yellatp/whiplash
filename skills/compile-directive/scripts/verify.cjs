@@ -9,9 +9,9 @@ const { validateSchema } = require('./lint-directive.cjs');
 
 const HELP = `Usage: verify.cjs [--root <dir>] [--directive <file>] [--report <file>] [--baseline <file>] [--update-baseline]
 
-Verify .dictator/report.json against git reality, schema, scope, budget,
+Verify .forge-kit/report.json against git reality, schema, scope, budget,
 authority, acceptance commands and credentials. Exit 0 = pass.
-A passing run writes .dictator/baseline.json (changed files and SHA-256 content
+A passing run writes .forge-kit/baseline.json (changed files and SHA-256 content
 ids); later runs for the same directive fail on baseline drift unless
 --update-baseline is passed.`;
 
@@ -85,7 +85,7 @@ function changedFiles(root) {
     file = file.trim();
     if (file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
     file = normalizePath(file);
-    if (!file || file === '.dictator' || file.startsWith('.dictator/')) continue;
+    if (!file || file === '.forge-kit' || file.startsWith('.forge-kit/')) continue;
     files.add(file);
   }
   return { files, error: null };
@@ -128,10 +128,10 @@ function loadSchema() {
 function verify(options) {
   const root = path.resolve(options.root || process.cwd());
   const directivePath =
-    options.directive || path.join(root, '.dictator', 'directive.json');
-  const reportPath = options.report || path.join(root, '.dictator', 'report.json');
+    options.directive || path.join(root, '.forge-kit', 'directive.json');
+  const reportPath = options.report || path.join(root, '.forge-kit', 'report.json');
   const baselinePath =
-    options.baseline || path.join(root, '.dictator', 'baseline.json');
+    options.baseline || path.join(root, '.forge-kit', 'baseline.json');
   const failures = [];
   const acceptance = [];
 

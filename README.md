@@ -1,6 +1,6 @@
-# edict-skill
+# forge-kit
 
-*a dictatorial command compiler for coding agents*
+*Forged in real builds. Lean by design.*
 
 Compile a messy coding request into a short, imperative, verifiable directive
 grounded in repository facts. Show it to the human, execute it with the raw
@@ -15,11 +15,11 @@ request attached, and let scripts decide whether the work is done.
 ## Install and first compile (under 10 minutes)
 
 Nothing is published to npm, PyPI or GitHub yet. Clone or copy this repository
-into a folder named `edict-skill`.
+into a folder named `forge-kit`.
 
 1. Place the repository where your host reads skills, keeping the `skills/`
    layout. Examples:
-   - Claude Code: `~/.claude/skills/edict-skill/` (or install the plugin from
+   - Claude Code: `~/.claude/skills/compile-directive/` (or install the plugin from
      `.claude-plugin/plugin.json`). See `docs/adapters/claude-code.md`.
    - Pi: `pi install` with the local path or your repository URL;
      `package.json` declares `pi.extensions` and `pi.skills`. See
@@ -36,8 +36,8 @@ into a folder named `edict-skill`.
 3. In your agent, run setup once and then the first compile:
 
    ```text
-   /edict-skill-setup
-   /edict-skill add dark mode to the settings page and fix the sidebar lint errors
+   /forge-kit:setup-project
+   /forge-kit:compile-directive add dark mode to the settings page and fix the sidebar lint errors
    ```
 
    The agent runs triage, gathers context, compiles one directive, runs
@@ -49,7 +49,7 @@ into a folder named `edict-skill`.
    node <skill-dir>/scripts/verify.cjs --root .
    ```
 
-   Exit code 0 means the script checks passed and `.dictator/baseline.json` was
+   Exit code 0 means the script checks passed and `.forge-kit/baseline.json` was
    written.
 
 One compile pass, one lint call and one verify call complete the loop. No
@@ -59,10 +59,10 @@ package installation or build step is needed.
 
 | Command | Behavior |
 |---|---|
-| `/edict-skill <request>` | Compile, lint, preview, wait for `go`, execute, verify. |
-| `/edict-skill-preview <request>` | Compile, lint, show only. Never executes. |
-| `/edict-skill-last` | Print `.dictator/last-directive.json` as Markdown. |
-| `/edict-skill-setup` | One-time per-repo setup: `.dictator/` ignore, script check. |
+| `/forge-kit:compile-directive <request>` | Compile, lint, preview, wait for `go`, execute, verify. |
+| `/forge-kit:preview-directive <request>` | Compile, lint, show only. Never executes. |
+| `/forge-kit:show-last-directive` | Print `.forge-kit/last-directive.json` as Markdown. |
+| `/forge-kit:setup-project` | One-time per-repo setup: `.forge-kit/` ignore, script check. |
 | `//raw <message>` | Strip the token and one space; pass the remainder through verbatim. |
 
 Questions and single named edits pass through without compilation. Multi-action,
@@ -70,7 +70,7 @@ vague or risky requests compile and preview.
 
 ## Scripts
 
-Shipped scripts live in `skills/edict-skill/scripts/`:
+Shipped scripts live in `skills/compile-directive/scripts/`:
 
 | Script | Purpose |
 |---|---|
@@ -78,7 +78,7 @@ Shipped scripts live in `skills/edict-skill/scripts/`:
 | `lint-directive.cjs` | JSON Schema check, `schema_version` first, grounding of every path and command in context JSON or raw text, credential rejection. Run after compile, before preview. |
 | `verify.cjs` | Report schema, claimed-vs-actual files, scope, budget, authority, re-runs acceptance commands, credential scan, baseline write and drift check. Exit 0 = pass. |
 | `advise.cjs` | Before a full mission: prints plan, agent count, estimate (`not measured` without data) and approval questions. Starts nothing. |
-| `state.cjs` | Minimal mission store (`new`, `set-status`, `resume`) in `~/.edict-skill/state.json`. |
+| `state.cjs` | Minimal mission store (`new`, `set-status`, `resume`) in `~/.forge-kit/state.json`. |
 
 Repo tooling lives in `scripts/`:
 
@@ -98,7 +98,7 @@ node scripts/lint-tone.cjs
 
 ## Implemented in v0.1
 
-- Core skill `skills/edict-skill/SKILL.md` under 150 lines, anatomy compliant,
+- Core skill `skills/compile-directive/SKILL.md` under 150 lines, anatomy compliant,
   with triage, `//raw` bypass, one-pass compile, preview approval, execution
   with RAW_INTENT, verify and one retry.
 - Three roles: `investigator` (read-only), `builder` (scoped write), `qa`
@@ -108,14 +108,14 @@ node scripts/lint-tone.cjs
 - Schemas: `directive.schema.json`, `report.schema.json` plus human contracts;
   both formats start with `schema_version: 1`.
 - Nine before/after examples plus a multi-role sequence in
-  `skills/edict-skill/examples/`.
+  `skills/compile-directive/examples/`.
 - References: `tone-doctrine.md`, `anti-rationalization.md` (14 rows),
   `definition-of-done.md`, `injection-and-secrets.md`.
 - Zero-dependency Node 18+ scripts with `--help` and `node:test` unit tests:
   gather-context, lint-directive (with bounded JSON Schema validator), verify
   (with credential scan and baseline), advise, state.
-- User-invoked wrappers and commands: `/edict-skill`, `/edict-skill-preview`,
-  `/edict-skill-last`, `/edict-skill-setup`, plus optional prompt hook helper.
+- User-invoked wrappers and commands: `/forge-kit:compile-directive`, `/forge-kit:preview-directive`,
+  `/forge-kit:show-last-directive`, `/forge-kit:setup-project`, plus optional prompt hook helper.
 - Optional personas `agents/reviewer.md` and `agents/verifier.md`.
 - Repo tooling: `validate-skills.cjs`, `lint-tone.cjs`, `bump-version.cjs`,
   tone fixtures, routing evals, CI workflow.
@@ -166,7 +166,7 @@ script verification:
 ## Evaluation
 
 - `evals/tasks.jsonl`: 24 tasks.
-- `evals/routing/edict-skill.json`: 12 should-trigger and 12 should-not-trigger
+- `evals/routing/compile-directive.json`: 12 should-trigger and 12 should-not-trigger
   cases.
 - `evals/tone/`: soft, hard and rude calibration fixtures.
 - `evals/run-eval.md`: three arms (raw, structured-polite,
@@ -216,18 +216,18 @@ license status.
 
 ## Naming
 
-Plain candidates (Edict, Fiat, Decree, Mandate, Directive) were all taken on
-npm and PyPI, so the skill ships as `edict-skill`, derived from the recommended
-default "Edict". Availability checks and assumptions are in `docs/naming.md`.
+Plain candidates (forge-kit, Fiat, Decree, Mandate, Directive) were all taken on
+npm and PyPI, so the skill ships as `forge-kit`, derived from the recommended
+default "forge-kit". Availability checks and assumptions are in `docs/naming.md`.
 
 ## Repository layout
 
 ```text
 skills/
-  edict-skill/            core: SKILL.md, roles, schemas, examples, references, scripts
-  edict-skill-preview/    user-invoked show-only wrapper
-  edict-skill-last/       user-invoked last-directive wrapper
-  edict-skill-setup/      user-invoked one-time setup wrapper
+  forge-kit/            core: SKILL.md, roles, schemas, examples, references, scripts
+  preview-directive/    user-invoked show-only wrapper
+  show-last-directive/       user-invoked last-directive wrapper
+  setup-project/      user-invoked one-time setup wrapper
 agents/                   optional personas: reviewer, verifier
 commands/                 slash-command wrappers
 hooks/                    optional prompt-submit hint helper

@@ -1,6 +1,6 @@
 # Routing evals
 
-`edict-skill.json` holds should-trigger and should-not-trigger prompts for the
+`forge-kit.json` holds should-trigger and should-not-trigger prompts for the
 core skill. Shape follows the positive/negative trigger split from the
 agent-skills reference:
 

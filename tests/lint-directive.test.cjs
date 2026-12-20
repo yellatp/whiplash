@@ -8,10 +8,10 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SCRIPT = path.join(ROOT, 'skills', 'edict-skill', 'scripts', 'lint-directive.cjs');
+const SCRIPT = path.join(ROOT, 'skills', 'compile-directive', 'scripts', 'lint-directive.cjs');
 const { lint, validateSchema } = require(SCRIPT);
 const SCHEMA = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'skills', 'edict-skill', 'schemas', 'directive.schema.json'), 'utf8')
+  fs.readFileSync(path.join(ROOT, 'skills', 'compile-directive', 'schemas', 'directive.schema.json'), 'utf8')
 );
 
 function baseDirective() {
@@ -52,7 +52,7 @@ const CONTEXT = {
 const RAW = 'fix the bug in src/app.py but do not touch src/other.py';
 
 function withTemp(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-lint-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-lint-'));
   try {
     return fn(dir);
   } finally {
@@ -178,7 +178,7 @@ function extractBlock(markdown, heading) {
 }
 
 test('compiled JSON examples pass schema and grounding lint', () => {
-  const dir = path.join(ROOT, 'skills', 'edict-skill', 'examples');
+  const dir = path.join(ROOT, 'skills', 'compile-directive', 'examples');
   let checked = 0;
   for (const name of fs.readdirSync(dir).sort()) {
     if (!name.endsWith('.md')) continue;

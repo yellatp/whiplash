@@ -1,6 +1,6 @@
 # Report contract
 
-The executor writes one report per directive to `.dictator/report.json`. It is
+The executor writes one report per directive to `.forge-kit/report.json`. It is
 validated against `report.schema.json` by `verify.cjs`, which then checks the
 report against git reality. `schema_version` is the first field.
 
@@ -23,10 +23,10 @@ report against git reality. `schema_version` is the first field.
 ## Fields
 
 - `schema_version`: integer, always `1` and always first.
-- `directive_id`: matches `directive_id` in `.dictator/directive.json`.
+- `directive_id`: matches `directive_id` in `.forge-kit/directive.json`.
 - `status`: `done`, `blocked` or `failed`. Only `done` passes verification.
 - `files_modified`: every file changed relative to the repository root. It
-  matches the actual changed files outside `.dictator/`; both missing and extra
+  matches the actual changed files outside `.forge-kit/`; both missing and extra
   claims fail.
 - `commands_run`: commands the executor ran with exit codes. Informational
   only; `verify.cjs` re-runs `acceptance_commands` itself.
@@ -38,19 +38,19 @@ report against git reality. `schema_version` is the first field.
 
 ## Script-enforced checks
 
-`node skills/edict-skill/scripts/verify.cjs` enforces:
+`node skills/compile-directive/scripts/verify.cjs` enforces:
 
 1. Report schema, `schema_version` first and equal to 1, matching
    `directive_id`, and `status` equal to `done`.
 2. Claimed `files_modified` equals actual changed files from
-   `git status --porcelain -uall`, ignoring `.dictator/`.
+   `git status --porcelain -uall`, ignoring `.forge-kit/`.
 3. Every changed file matches `scope_in` and none matches `scope_out`.
 4. Changed file count is within `budget.max_files_changed`.
 5. `read_only` missions change no files; `test_only` is enforced for non-`qa`
    roles.
 6. Every `acceptance_commands` entry re-runs with the shell and exits 0.
 7. The diff and changed files contain no common credential pattern.
-8. A passing run writes `.dictator/baseline.json` with changed files and SHA-256
+8. A passing run writes `.forge-kit/baseline.json` with changed files and SHA-256
    content ids; later runs for the same directive fail on baseline drift unless
    `--update-baseline` is passed.
 

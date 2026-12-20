@@ -18,7 +18,7 @@ Run all three before opening a change. `npm run check` runs the same set.
   line limit, anatomy order and links.
 - Keep `SKILL.md` under 150 lines and move detail into `roles/`, `schemas/`,
   `references/` or `examples/`.
-- Apply `skills/edict-skill/references/tone-doctrine.md`; `lint-tone.cjs` fails
+- Apply `skills/compile-directive/references/tone-doctrine.md`; `lint-tone.cjs` fails
   on hedges, capitalized emphasis, insults and more than 7 `must` per file.
 - Add examples for new roles or behaviors. Add a fixture case for new gates.
 - User-invoked skills set `disable-model-invocation: true` and never call
@@ -28,7 +28,7 @@ Run all three before opening a change. `npm run check` runs the same set.
 
 ## Scripts
 
-- Shipped scripts live in `skills/edict-skill/scripts/` and are zero-dependency
+- Shipped scripts live in `skills/compile-directive/scripts/` and are zero-dependency
   `.cjs` files on Node 18+.
 - Every script supports `--help` with exit 0 and has unit tests under `tests/`
   using `node:test`.

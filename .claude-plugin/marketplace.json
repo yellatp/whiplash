@@ -1,12 +1,12 @@
 {
-  "name": "edict-skill",
-  "description": "Development marketplace for the edict-skill prompt compiler.",
+  "name": "forge-kit",
+  "description": "Development marketplace for the forge-kit prompt compiler.",
   "owner": {
-    "name": "edict-skill contributors"
+    "name": "forge-kit contributors"
   },
   "plugins": [
     {
-      "name": "edict-skill",
+      "name": "forge-kit",
       "version": "0.1.0",
       "description": "Compile, preview, execute and verify coding requests as grounded directives.",
       "source": "./",

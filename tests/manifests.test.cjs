@@ -13,7 +13,7 @@ function readJson(rel) {
 
 test('plugin manifests exist and reference existing skills and commands', () => {
   const claude = readJson('.claude-plugin/plugin.json');
-  assert.equal(claude.name, 'edict-skill');
+  assert.equal(claude.name, 'forge-kit');
   assert.ok(claude.version);
   assert.equal(claude.skills, './skills');
   assert.ok(fs.existsSync(path.join(ROOT, claude.skills)));
@@ -22,18 +22,18 @@ test('plugin manifests exist and reference existing skills and commands', () => 
   assert.ok(marketplace.name);
   assert.ok(marketplace.owner);
   assert.ok(Array.isArray(marketplace.plugins) && marketplace.plugins.length > 0);
-  assert.equal(marketplace.plugins[0].name, 'edict-skill');
+  assert.equal(marketplace.plugins[0].name, 'forge-kit');
 
   const codex = readJson('.codex-plugin/plugin.json');
-  assert.equal(codex.name, 'edict-skill');
+  assert.equal(codex.name, 'forge-kit');
   assert.ok(codex.version);
   assert.ok(fs.existsSync(path.join(ROOT, codex.skills)));
 
   for (const command of [
-    'edict-skill.md',
-    'edict-skill-preview.md',
-    'edict-skill-last.md',
-    'edict-skill-setup.md',
+    'compile-directive.md',
+    'preview-directive.md',
+    'show-last-directive.md',
+    'setup-project.md',
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, 'commands', command)), command);
   }
@@ -41,11 +41,11 @@ test('plugin manifests exist and reference existing skills and commands', () => 
 
 test('Pi adapter uses fields verified in the superpowers package manifest', () => {
   const pkg = readJson('package.json');
-  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/edict-skill.ts']);
+  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/forge-kit.ts']);
   assert.deepEqual(pkg.pi.skills, ['./skills']);
   assert.ok(pkg.keywords.includes('pi-package'));
   const extension = fs.readFileSync(
-    path.join(ROOT, '.pi', 'extensions', 'edict-skill.ts'),
+    path.join(ROOT, '.pi', 'extensions', 'forge-kit.ts'),
     'utf8'
   );
   assert.match(extension, /import type \{ ExtensionAPI \} from "@earendil-works\/pi-coding-agent"/);
@@ -57,10 +57,10 @@ test('Pi adapter uses fields verified in the superpowers package manifest', () =
 
 test('user-invoked skills mark disable-model-invocation', () => {
   for (const dir of [
-    'edict-skill',
-    'edict-skill-preview',
-    'edict-skill-last',
-    'edict-skill-setup',
+    'compile-directive',
+    'preview-directive',
+    'show-last-directive',
+    'setup-project',
   ]) {
     const text = fs.readFileSync(
       path.join(ROOT, 'skills', dir, 'SKILL.md'),

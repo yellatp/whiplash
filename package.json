@@ -1,5 +1,5 @@
 {
-  "name": "edict-skill",
+  "name": "forge-kit",
   "version": "0.1.0",
   "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
   "license": "MIT",
@@ -14,11 +14,15 @@
     "verification"
   ],
   "pi": {
-    "extensions": ["./.pi/extensions/edict-skill.ts"],
-    "skills": ["./skills"]
+    "extensions": [
+      "./.pi/extensions/forge-kit.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
   },
   "scripts": {
-    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs",
+    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs tests/rename.test.cjs",
     "validate": "node scripts/validate-skills.cjs",
     "lint-tone": "node scripts/lint-tone.cjs",
     "bump": "node scripts/bump-version.cjs",

@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const SCRIPT = path.resolve(__dirname, '..', 'skills', 'edict-skill', 'scripts', 'gather-context.cjs');
+const SCRIPT = path.resolve(__dirname, '..', 'skills', 'compile-directive', 'scripts', 'gather-context.cjs');
 
 function run(cwd, args = []) {
   return spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' });
@@ -24,7 +24,7 @@ function git(cwd, args) {
 }
 
 function withTemp(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-gather-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-gather-'));
   try {
     return fn(dir);
   } finally {

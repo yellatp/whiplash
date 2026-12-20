@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SCRIPT = path.join(ROOT, 'skills', 'edict-skill', 'scripts', 'advise.cjs');
+const SCRIPT = path.join(ROOT, 'skills', 'compile-directive', 'scripts', 'advise.cjs');
 
 function directive(overrides = {}) {
   return {
@@ -35,7 +35,7 @@ function directive(overrides = {}) {
 }
 
 function withTemp(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-advise-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-advise-'));
   try {
     return fn(dir);
   } finally {
@@ -44,8 +44,8 @@ function withTemp(fn) {
 }
 
 function run(dir, data, extra = []) {
-  fs.mkdirSync(path.join(dir, '.dictator'), { recursive: true });
-  const file = path.join(dir, '.dictator', 'directive.json');
+  fs.mkdirSync(path.join(dir, '.forge-kit'), { recursive: true });
+  const file = path.join(dir, '.forge-kit', 'directive.json');
   fs.writeFileSync(file, JSON.stringify(data));
   return spawnSync(process.execPath, [SCRIPT, '--root', dir, ...extra], {
     encoding: 'utf8',
@@ -75,7 +75,7 @@ test('full mission advises two agents with not measured estimates and starts not
     assert.ok(advice.plan.some((step) => step.includes('worktree')));
     assert.ok(advice.questions.length >= 3);
     assert.ok(advice.questions.some((q) => q.includes('2 agent')));
-    assert.deepEqual(fs.readdirSync(path.join(dir, '.dictator')), ['directive.json']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, '.forge-kit')), ['directive.json']);
   });
 });
 

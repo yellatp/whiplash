@@ -1,10 +1,10 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const REMINDER_MARKER = "edict-skill:pi-adapter reminder";
+const REMINDER_MARKER = "forge-kit:pi-adapter reminder";
 const REMINDER = `${REMINDER_MARKER}
-edict-skill is installed as a Pi package.
-Use /edict-skill for multi-action, vague or risky coding requests: compile, lint, preview, then execute after approval.
-Use /edict-skill-preview to compile and show only, /edict-skill-last to reprint the last saved directive, and /edict-skill-setup once per repository.
+forge-kit is installed as a Pi package.
+Use /forge-kit:compile-directive for multi-action, vague or risky coding requests: compile, lint, preview, then execute after approval.
+Use /forge-kit:preview-directive to compile and show only, /forge-kit:show-last-directive to reprint the last saved directive, and /forge-kit:setup-project once per repository.
 A message starting with //raw bypasses compilation.`;
 
 function messageHasReminder(message: unknown): boolean {
@@ -23,7 +23,7 @@ function messageHasReminder(message: unknown): boolean {
   return false;
 }
 
-export default function edictSkillPiExtension(pi: ExtensionAPI) {
+export default function forgeKitPiExtension(pi: ExtensionAPI) {
   let reminderTimestamp = Date.now();
 
   pi.on("session_start", async () => {

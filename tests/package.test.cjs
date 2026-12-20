@@ -38,7 +38,7 @@ const NINE_EXAMPLES = [
 ];
 
 test('all nine examples exist with raw, context, compiled and why sections', () => {
-  const dir = path.join(ROOT, 'skills', 'edict-skill', 'examples');
+  const dir = path.join(ROOT, 'skills', 'compile-directive', 'examples');
   for (const name of NINE_EXAMPLES) {
     const text = fs.readFileSync(path.join(dir, name), 'utf8');
     assert.match(text, /## Raw input/, name);
@@ -50,7 +50,7 @@ test('all nine examples exist with raw, context, compiled and why sections', () 
 
 test('multi-role example compiles the second directive only after a report', () => {
   const text = fs.readFileSync(
-    path.join(ROOT, 'skills', 'edict-skill', 'examples', '10-multi-role-sequence.md'),
+    path.join(ROOT, 'skills', 'compile-directive', 'examples', '10-multi-role-sequence.md'),
     'utf8'
   );
   assert.match(text, /investigator only/);
@@ -96,9 +96,9 @@ test('eval guide defines three arms, metrics, interpretation and is not yet run'
 
 test('routing evals have at least 20 should-trigger and should-not-trigger cases', () => {
   const data = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'evals', 'routing', 'edict-skill.json'), 'utf8')
+    fs.readFileSync(path.join(ROOT, 'evals', 'routing', 'compile-directive.json'), 'utf8')
   );
-  assert.equal(data.skill_name, 'edict-skill');
+  assert.equal(data.skill_name, 'compile-directive');
   const positive = data.trigger.positive;
   const negative = data.trigger.negative;
   assert.ok(positive.length + negative.length >= 20);
@@ -134,7 +134,7 @@ test('NOTICE matches docs/reference-notes.md for every reference project', () =>
 
 test('anti-rationalization table has at least 10 rows plus required rebuttals', () => {
   const text = fs.readFileSync(
-    path.join(ROOT, 'skills', 'edict-skill', 'references', 'anti-rationalization.md'),
+    path.join(ROOT, 'skills', 'compile-directive', 'references', 'anti-rationalization.md'),
     'utf8'
   );
   const rows = text

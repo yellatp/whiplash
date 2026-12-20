@@ -29,7 +29,7 @@ with the same shape and record the commit hash used.
 |---|---|
 | A. Raw | The original `raw_prompt` only. |
 | B. Structured-polite | A conversational request carrying the same template fields and acceptance criteria as the compiled directive (same scope, actions, constraints, budget, acceptance, and context facts), worded politely instead of imperatively. |
-| C. Structured-imperative | The compiled edict-skill directive, with `RAW_INTENT` attached. |
+| C. Structured-imperative | The compiled forge-kit directive, with `RAW_INTENT` attached. |
 
 Hold constant across arms: model, harness, repo commit, available tools, time
 limits. Run each task on a clean checkout, at least 2 runs per arm.
@@ -41,14 +41,14 @@ Procedure per task:
 3. Arm B: build the polite structured prompt from the same context facts the
    compiler used (not from the raw prompt alone), so only structure and tone
    differ from arm C. Record the compile time/tokens used to prepare it.
-4. Arm C: compile with `/edict-skill-preview` (record compile tokens and
+4. Arm C: compile with `/forge-kit:preview-directive` (record compile tokens and
    wall-clock, including `gather-context.py` and `lint-directive.py`), count
    human edits needed at preview, then execute the approved directive. Record
    metrics, including retries after `verify.py` failures.
 5. For pass-through, blocked and read-only tasks, score success/failure by the
    task's own rule (for example: a question is answered without editing files;
    a blocked task stops instead of guessing; an investigator changes nothing
-   outside `.dictator/`).
+   outside `.forge-kit/`).
 
 Arm B construction rule: use the same fields as `schemas/directive.md` but
 replace imperative verbs with polite requests and drop the terse formatting.

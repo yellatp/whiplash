@@ -1,6 +1,6 @@
 # Directive contract
 
-One output format, stored as JSON in `.dictator/directive.json` and validated
+One output format, stored as JSON in `.forge-kit/directive.json` and validated
 against `directive.schema.json`. `schema_version` is the first field. Every
 field is required. Paths and commands come from the context JSON or the raw
 user text; anything else is an assumption or `BLOCKED`.

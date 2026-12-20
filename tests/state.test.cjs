@@ -8,14 +8,14 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SCRIPT = path.join(ROOT, 'skills', 'edict-skill', 'scripts', 'state.cjs');
+const SCRIPT = path.join(ROOT, 'skills', 'compile-directive', 'scripts', 'state.cjs');
 
 function setup() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'edict-state-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-state-'));
   const repo = path.join(base, 'repo');
   fs.mkdirSync(repo);
   const stateFile = path.join(base, 'state.json');
-  const env = { ...process.env, EDICT_STATE_FILE: stateFile };
+  const env = { ...process.env, FORGE_KIT_STATE_FILE: stateFile };
   const run = (...args) =>
     spawnSync(process.execPath, [SCRIPT, ...args], {
       cwd: repo,
@@ -68,16 +68,16 @@ test('new creates mission row, directory and one .gitignore entry', () => {
     assert.equal(mission.role, 'builder');
     assert.equal(mission.complexity, 'standard');
     assert.equal(mission.retries, 0);
-    assert.ok(mission.directive_path.startsWith('.dictator/missions/'));
+    assert.ok(mission.directive_path.startsWith('.forge-kit/missions/'));
     assert.ok(mission.report_path.endsWith('/report.json'));
     assert.ok(
       fs.existsSync(path.join(repo, path.dirname(mission.directive_path)))
     );
     const gitignore = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
-    assert.deepEqual(gitignore.trim().split(/\r?\n/), ['.dictator/']);
+    assert.deepEqual(gitignore.trim().split(/\r?\n/), ['.forge-kit/']);
     newMission(run);
     const again = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
-    assert.equal(again.trim().split(/\r?\n/).filter((line) => line === '.dictator/').length, 1);
+    assert.equal(again.trim().split(/\r?\n/).filter((line) => line === '.forge-kit/').length, 1);
     const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
     assert.equal(state.schema_version, 1);
     assert.equal(state.missions.length, 2);

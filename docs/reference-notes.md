@@ -16,7 +16,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: routing eval case shape (positive triggers, negative triggers with
   an owner) and a validator that hard-requires anatomy sections while stripping
   code fences first (`scripts/lib/skill-lint.js`).
-- Different: edict-skill keeps one core skill plus three thin user-invoked
+- Different: forge-kit keeps one core skill plus three thin user-invoked
   wrappers instead of 26 skills; no shared-reference copy/sync step; no
   hand-rolled YAML/CommonMark parser, only the strict frontmatter subset the
   validator needs.
@@ -35,7 +35,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: the Pi package shape read from `package.json` (`pi.extensions` and
   `pi.skills`) and `.pi/extensions/superpowers.ts` (ExtensionAPI default export,
   `session_start`, `session_compact`, `context` handlers).
-- Different: edict-skill uses firm observable triggers instead of absolute
+- Different: forge-kit uses firm observable triggers instead of absolute
   compulsion language, and does not ship a mandatory bootstrap that overrides
   session flow. The Pi extension injects a short, non-mandatory reminder and
   performs no telemetry or remote requests.
@@ -76,7 +76,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: `advise.cjs` behavior (print plan, agent count, estimate, and
   approval questions; start nothing) and a `baseline.json` with content ids
   for later comparison.
-- Different: edict-skill estimates say "not measured" until real runs exist;
+- Different: forge-kit estimates say "not measured" until real runs exist;
   no numeric constants are invented. Verifier identity is also checked by
   workflow rule and documented as script-only authority when no second agent is
   available.
@@ -95,7 +95,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
   only `name` and `description`; description carries the trigger guidance;
   progressive disclosure keeps always-loaded metadata small and bundles
   details in references.
-- Different: edict-skill adds a small validator for its own anatomy and line
+- Different: forge-kit adds a small validator for its own anatomy and line
   limit, keeps SKILL.md well under the 500-line guidance, and does not run
   LLM-based eval loops in CI.
 - Different: no content was taken from unlicensed folders (`spec/`,
@@ -110,8 +110,8 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: the preview gate that shows the compiled prompt and waits for the
   literal reply `go`, a last-directive command, verbatim preservation of
   identifiers and numbers, and secret masking.
-- Different: `edict-skill-last` reprints the persisted
-  `.dictator/last-directive.json` instead of reconstructing from model context.
+- Different: `show-last-directive` reprints the persisted
+  `.forge-kit/last-directive.json` instead of reconstructing from model context.
 - Different: invariants are enforced by `lint-directive.cjs` and `verify.cjs`,
   not by prompt instructions alone.
 
@@ -125,7 +125,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
   `lint-directive.cjs` grounding.
 - Borrows: ask at most one clarifying question, then fold the answer back into
   the compile.
-- Different: edict-skill previews a structured directive and fails closed with
+- Different: forge-kit previews a structured directive and fails closed with
   `BLOCKED: MISSING <field>. <what to supply>.` instead of appending context.
 - Different: no proxy, hook installer or backend abstraction ships; scripts
   are zero-dependency `.cjs` files.
@@ -194,7 +194,7 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Borrows: hard output-bound gates (command exit code is the strictest),
   blocking versus advisory checks, a single owner of transitions, and retry
   budgets.
-- Different: gates are standalone scripts over `.dictator/` files, not an MCP
+- Different: gates are standalone scripts over `.forge-kit/` files, not an MCP
   runtime; snapshot rollback is not implemented in v0.1.
 
 ## pi-subagents — https://github.com/tintinweb/pi-subagents (MIT)
@@ -219,5 +219,5 @@ code was copied. Ideas only were adapted; no text or code was copied.
 - Different: no LICENSE file exists anywhere in the repository, so nothing was
   borrowed. Triage tiers, worktrees and the human-approval stop are
   independently specified by the build guide.
-- Different: edict-skill records human-approval in the preview step and roadmap;
+- Different: forge-kit records human-approval in the preview step and roadmap;
   worktree creation is a documented command, not automated in v0.1.

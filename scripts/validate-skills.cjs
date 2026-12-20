@@ -204,33 +204,33 @@ function validateNoReferenceUse(root) {
 
 function validateCoreExtras(root) {
   const errors = [];
-  const core = path.join(root, 'skills', 'edict-skill');
+  const core = path.join(root, 'skills', 'compile-directive');
   if (!fs.existsSync(core)) return errors;
   for (const role of ['investigator.md', 'builder.md', 'qa.md']) {
     const rolePath = path.join(core, 'roles', role);
     if (!fs.existsSync(rolePath)) {
-      errors.push(`skills/edict-skill/roles/${role}: missing`);
+      errors.push(`skills/compile-directive/roles/${role}: missing`);
       continue;
     }
     const roleText = fs.readFileSync(rolePath, 'utf8');
     if (!/^AUTHORITY:\s*(read_only|scoped_write|test_only)\s*$/m.test(roleText)) {
-      errors.push(`skills/edict-skill/roles/${role}: missing AUTHORITY line`);
+      errors.push(`skills/compile-directive/roles/${role}: missing AUTHORITY line`);
     }
   }
   for (const schemaName of ['directive.schema.json', 'report.schema.json']) {
     const schemaPath = path.join(core, 'schemas', schemaName);
     if (!fs.existsSync(schemaPath)) {
-      errors.push(`skills/edict-skill/schemas/${schemaName}: missing`);
+      errors.push(`skills/compile-directive/schemas/${schemaName}: missing`);
       continue;
     }
     try {
       const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
       const version = schema.properties && schema.properties.schema_version;
       if (!version || version.const !== 1) {
-        errors.push(`skills/edict-skill/schemas/${schemaName}: schema_version const is not 1`);
+        errors.push(`skills/compile-directive/schemas/${schemaName}: schema_version const is not 1`);
       }
     } catch (error) {
-      errors.push(`skills/edict-skill/schemas/${schemaName}: invalid JSON (${error.message})`);
+      errors.push(`skills/compile-directive/schemas/${schemaName}: invalid JSON (${error.message})`);
     }
   }
   return errors;

@@ -1,9 +1,9 @@
 {
-  "name": "edict-skill",
+  "name": "forge-kit",
   "version": "0.1.0",
   "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
   "author": {
-    "name": "edict-skill contributors"
+    "name": "forge-kit contributors"
   },
   "license": "MIT",
   "keywords": ["skills", "prompt-compiler", "verification", "coding-agents"],

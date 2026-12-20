@@ -2,6 +2,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const os = require('node:os');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
@@ -120,6 +121,74 @@ function sameContent(a, b) {
   return a.exists === b.exists && a.sha256 === b.sha256 && a.size === b.size;
 }
 
+function checkRegression(root, report, failures) {
+  const regression = report.regression;
+  if (!regression || typeof regression !== 'object') return;
+  const testCmd = regression.test_cmd;
+  const baseRef = regression.base_ref;
+  if (typeof testCmd !== 'string' || typeof baseRef !== 'string') return;
+  const rev = spawnSync('git', ['rev-parse', '--verify', `${baseRef}^{commit}`], {
+    cwd: root,
+    encoding: 'utf8',
+    windowsHide: true,
+  });
+  if (rev.error || rev.status !== 0) {
+    failures.push(`regression base_ref does not resolve: ${baseRef}`);
+    return;
+  }
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-regression-'));
+  const worktree = path.join(tempDir, 'wt');
+  const add = spawnSync('git', ['worktree', 'add', '--detach', worktree, rev.stdout.trim()], {
+    cwd: root,
+    encoding: 'utf8',
+    windowsHide: true,
+  });
+  if (add.error || add.status !== 0) {
+    failures.push(`regression worktree failed: ${(add.stderr || '').trim() || 'unknown error'}`);
+    fs.rmSync(tempDir, { recursive: true, force: true });
+    return;
+  }
+  try {
+    if (typeof regression.test_path === 'string' && regression.test_path) {
+      const src = path.join(root, regression.test_path);
+      const dest = path.join(worktree, regression.test_path);
+      if (fs.existsSync(src)) {
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.cpSync(src, dest, { recursive: true });
+      } else {
+        failures.push(`regression test_path not found: ${regression.test_path}`);
+      }
+    }
+    const before = spawnSync(testCmd, {
+      cwd: worktree,
+      shell: true,
+      encoding: 'utf8',
+      windowsHide: true,
+    });
+    if (before.status === 0) {
+      failures.push(
+        `regression test did not fail before the fix (${baseRef}): ${testCmd}`
+      );
+    }
+  } finally {
+    spawnSync('git', ['worktree', 'remove', '--force', worktree], {
+      cwd: root,
+      encoding: 'utf8',
+      windowsHide: true,
+    });
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+  const after = spawnSync(testCmd, {
+    cwd: root,
+    shell: true,
+    encoding: 'utf8',
+    windowsHide: true,
+  });
+  if (after.status !== 0) {
+    failures.push(`regression test failed after the fix: ${testCmd}`);
+  }
+}
+
 function loadSchema() {
   const schemaPath = path.resolve(__dirname, '..', 'schemas', 'report.schema.json');
   return JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
@@ -235,6 +304,8 @@ function verify(options) {
       failures.push(`acceptance command failed: ${cmd} (exit ${result.status})`);
     }
   }
+
+  checkRegression(root, report, failures);
 
   let scanText = '';
   const diff = spawnSync('git', ['diff', 'HEAD', '--'], {

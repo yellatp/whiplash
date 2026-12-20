@@ -22,31 +22,74 @@
       "minLength": 1
     },
     "status": {
-      "enum": ["done", "blocked", "failed"]
+      "enum": [
+        "done",
+        "blocked",
+        "failed"
+      ]
     },
     "files_modified": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "commands_run": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["cmd", "exit"],
+        "required": [
+          "cmd",
+          "exit"
+        ],
         "properties": {
-          "cmd": {"type": "string", "minLength": 1},
-          "exit": {"type": "integer"}
+          "cmd": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exit": {
+            "type": "integer"
+          }
         }
       }
     },
     "findings": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "outstanding": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "regression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_cmd",
+        "base_ref"
+      ],
+      "properties": {
+        "test_cmd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

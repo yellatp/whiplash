@@ -33,6 +33,11 @@ report against git reality. `schema_version` is the first field.
 - `findings`: evidence-backed results. Investigators rank findings with
   `file:line`, logs or measurements.
 - `outstanding`: unfinished items and the decision the human needs next.
+- `regression` (optional): for bugfixes and write-tests-first work, record
+  `{"test_cmd": "...", "base_ref": "HEAD", "test_path": "tests/x.test.js"}`.
+  `verify.cjs` runs `test_cmd` on a temporary worktree at `base_ref` (with
+  `test_path` copied in) and requires a non-zero exit before the fix, then
+  requires exit 0 in the working tree after the fix.
 - Secrets: reference environment variable names only. Literal credentials are
   rejected by the verifier credential scan.
 
@@ -53,6 +58,8 @@ report against git reality. `schema_version` is the first field.
 8. A passing run writes `.forge-kit/baseline.json` with changed files and SHA-256
    content ids; later runs for the same directive fail on baseline drift unless
    `--update-baseline` is passed.
+9. Optional `report.regression` evidence: `test_cmd` fails on a temporary
+   worktree at `base_ref` and passes in the working tree.
 
 ## Judgment, not script-enforced
 

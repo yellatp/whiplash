@@ -1,0 +1,25 @@
+{
+  "dimensions": [
+    {
+      "id": "features",
+      "kind": "palette",
+      "label": "Feature catalog",
+      "description": "Common product features. Add one to the feature map or extend this JSON file.",
+      "options": [
+        {"id": "authentication", "label": "Authentication", "definition": "Sign up, sign in, sessions and password recovery.", "preview": {"type": "badge", "label": "Auth"}, "tags": ["account", "must"]},
+        {"id": "profile", "label": "Profile", "definition": "User profile viewing and editing.", "preview": {"type": "badge", "label": "Profile"}, "tags": ["account", "should"]},
+        {"id": "search", "label": "Search", "definition": "Query input, results list and empty result state.", "preview": {"type": "badge", "label": "Search"}, "tags": ["discovery", "must"]},
+        {"id": "crud", "label": "CRUD", "definition": "Create, read, update and delete a primary record.", "preview": {"type": "badge", "label": "CRUD"}, "tags": ["core", "must"]},
+        {"id": "file-upload", "label": "File upload", "definition": "Upload, validate, store and retrieve files.", "preview": {"type": "badge", "label": "Upload"}, "tags": ["files", "should"]},
+        {"id": "payments", "label": "Payments", "definition": "Checkout, payment confirmation and receipts.", "preview": {"type": "badge", "label": "Payments"}, "tags": ["revenue", "should"]},
+        {"id": "notifications", "label": "Notifications", "definition": "In-app, email or push notices with preferences.", "preview": {"type": "badge", "label": "Notify"}, "tags": ["messaging", "could"]},
+        {"id": "settings", "label": "Settings", "definition": "User or workspace preferences.", "preview": {"type": "badge", "label": "Settings"}, "tags": ["preferences", "should"]},
+        {"id": "admin", "label": "Admin", "definition": "Privileged management screens and roles.", "preview": {"type": "badge", "label": "Admin"}, "tags": ["operations", "could"]},
+        {"id": "onboarding", "label": "Onboarding", "definition": "First-run steps that lead to the first value moment.", "preview": {"type": "badge", "label": "Onboarding"}, "tags": ["growth", "should"]},
+        {"id": "analytics", "label": "Analytics", "definition": "KPI cards, charts and dashboard views.", "preview": {"type": "chart", "bars": [3, 6, 4, 8]}, "tags": ["metrics", "could"]},
+        {"id": "i18n", "label": "Internationalization", "definition": "Translated copy, locale formats and right-to-left support.", "preview": {"type": "badge", "label": "i18n"}, "tags": ["locale", "could"]},
+        {"id": "offline", "label": "Offline", "definition": "Local cache, sync queue and conflict messaging.", "preview": {"type": "badge", "label": "Offline"}, "tags": ["resilience", "could"]}
+      ]
+    }
+  ]
+}

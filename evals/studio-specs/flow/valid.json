@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "studio": "flow",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "selections": {
+    "screens": [
+      {
+        "id": "home",
+        "name": "Home",
+        "type": "start",
+        "blocks": [
+          "header",
+          "hero",
+          "list"
+        ]
+      },
+      {
+        "id": "search",
+        "name": "Search",
+        "type": "screen",
+        "blocks": [
+          "header",
+          "nav",
+          "form",
+          "list"
+        ]
+      },
+      {
+        "id": "detail",
+        "name": "Detail",
+        "type": "screen",
+        "blocks": [
+          "header",
+          "card-grid",
+          "form"
+        ]
+      },
+      {
+        "id": "error",
+        "name": "Error",
+        "type": "error",
+        "blocks": [
+          "header",
+          "empty-state"
+        ]
+      },
+      {
+        "id": "empty",
+        "name": "No results",
+        "type": "empty",
+        "blocks": [
+          "header",
+          "form",
+          "empty-state"
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "from": "home",
+        "to": "search",
+        "trigger": "tap search",
+        "condition": ""
+      },
+      {
+        "from": "search",
+        "to": "detail",
+        "trigger": "select result",
+        "condition": "results exist"
+      },
+      {
+        "from": "search",
+        "to": "empty",
+        "trigger": "no matches",
+        "condition": "zero results"
+      },
+      {
+        "from": "search",
+        "to": "error",
+        "trigger": "request fails",
+        "condition": "network error"
+      },
+      {
+        "from": "detail",
+        "to": "home",
+        "trigger": "back",
+        "condition": ""
+      }
+    ],
+    "features": [
+      {
+        "id": "search",
+        "label": "Search",
+        "priority": "must",
+        "phase": "1",
+        "screens": [
+          "home",
+          "search",
+          "empty"
+        ]
+      },
+      {
+        "id": "authentication",
+        "label": "Authentication",
+        "priority": "must",
+        "phase": "1",
+        "screens": [
+          "home"
+        ]
+      },
+      {
+        "id": "crud",
+        "label": "CRUD",
+        "priority": "should",
+        "phase": "2",
+        "screens": [
+          "search",
+          "detail"
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "id": "guest",
+        "name": "Guest",
+        "reach": [
+          "home",
+          "search"
+        ]
+      },
+      {
+        "id": "member",
+        "name": "Member",
+        "reach": [
+          "home",
+          "search",
+          "detail"
+        ]
+      },
+      {
+        "id": "admin",
+        "name": "Admin",
+        "reach": [
+          "home",
+          "search",
+          "detail",
+          "error"
+        ]
+      }
+    ]
+  }
+}

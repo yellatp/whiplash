@@ -1,0 +1,17 @@
+{
+  "dimensions": [
+    {
+      "id": "roles",
+      "kind": "palette",
+      "label": "Role catalog",
+      "description": "Starting personas or roles. Edit reach after adding one.",
+      "options": [
+        {"id": "guest", "label": "Guest", "definition": "Unauthenticated visitor with public access only.", "preview": {"type": "node", "nodeType": "screen", "label": "Guest"}, "tags": ["persona", "public"]},
+        {"id": "member", "label": "Member", "definition": "Signed-in user acting on their own data.", "preview": {"type": "node", "nodeType": "screen", "label": "Member"}, "tags": ["persona", "user"]},
+        {"id": "editor", "label": "Editor", "definition": "User who can create and change shared content.", "preview": {"type": "node", "nodeType": "screen", "label": "Editor"}, "tags": ["persona", "content"]},
+        {"id": "admin", "label": "Admin", "definition": "Operator with management and configuration access.", "preview": {"type": "node", "nodeType": "start", "label": "Admin"}, "tags": ["persona", "operations"]},
+        {"id": "viewer", "label": "Viewer", "definition": "Read-only user for reports and shared views.", "preview": {"type": "node", "nodeType": "end", "label": "Viewer"}, "tags": ["persona", "read-only"]}
+      ]
+    }
+  ]
+}

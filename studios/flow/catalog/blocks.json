@@ -1,0 +1,22 @@
+{
+  "dimensions": [
+    {
+      "id": "blocks",
+      "kind": "palette",
+      "label": "Block palette",
+      "description": "Rough wireframe blocks for each screen. No styling.",
+      "options": [
+        {"id": "header", "label": "Header", "definition": "Top bar with title and primary action.", "preview": {"type": "wireframe", "blocks": ["header", "header"]}, "tags": ["structure", "top"]},
+        {"id": "nav", "label": "Nav", "definition": "Navigation links or tabs between areas.", "preview": {"type": "wireframe", "blocks": ["nav", "nav", "nav"]}, "tags": ["navigation"]},
+        {"id": "hero", "label": "Hero", "definition": "Large opening block with headline and call to action.", "preview": {"type": "wireframe", "blocks": ["hero", "hero", "hero"]}, "tags": ["opening", "marketing"]},
+        {"id": "list", "label": "List", "definition": "Repeating row list for scanned content.", "preview": {"type": "wireframe", "blocks": ["list", "list", "list", "list"]}, "tags": ["content", "rows"]},
+        {"id": "form", "label": "Form", "definition": "Labeled fields with submit action.", "preview": {"type": "wireframe", "blocks": ["form", "form", "form"]}, "tags": ["input", "submit"]},
+        {"id": "table", "label": "Table", "definition": "Column headers over dense rows.", "preview": {"type": "wireframe", "blocks": ["table", "table", "table"]}, "tags": ["data", "dense"]},
+        {"id": "chart", "label": "Chart", "definition": "Visual metric or trend block with a text alternative.", "preview": {"type": "chart", "bars": [2, 5, 3, 7]}, "tags": ["metric", "visual"]},
+        {"id": "card-grid", "label": "Card grid", "definition": "Grid of cards for repeatable items.", "preview": {"type": "wireframe", "blocks": ["card-grid", "card-grid"]}, "tags": ["grid", "items"]},
+        {"id": "modal", "label": "Modal", "definition": "Overlay dialog that focuses on one task.", "preview": {"type": "wireframe", "blocks": ["modal"]}, "tags": ["overlay", "focus"]},
+        {"id": "empty-state", "label": "Empty state", "definition": "Message and next action when no data exists.", "preview": {"type": "wireframe", "blocks": ["empty-state", "empty-state"]}, "tags": ["empty", "guidance"]}
+      ]
+    }
+  ]
+}

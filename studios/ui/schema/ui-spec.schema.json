@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "urn:forge-kit:ui-spec:1",
-  "title": "forge-kit UI spec",
+  "$id": "urn:whiplash:ui-spec:1",
+  "title": "whiplash UI spec",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "studio", "created_at", "selections", "tokens"],

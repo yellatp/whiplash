@@ -35,7 +35,7 @@ ${extraTerm}
 }
 
 function fixture(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-terms-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-terms-'));
   for (const [name, content] of Object.entries(files)) {
     const full = path.join(dir, name);
     fs.mkdirSync(path.dirname(full), { recursive: true });

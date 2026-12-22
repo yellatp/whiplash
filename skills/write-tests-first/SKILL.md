@@ -37,7 +37,7 @@ passes before the fix proves nothing.
    criterion: the new test and the full relevant suite exit 0.
 4. REFACTOR inside scope. Clean names and duplication inside SCOPE. Exit criterion:
    suite stays green and no public API changes without a directive note.
-5. ADD regression fields to the report. Add to `.forge-kit/report.json`:
+5. ADD regression fields to the report. Add to `.whiplash/report.json`:
 
    ```json
    "regression": {"test_cmd": "node tests/value.test.cjs", "base_ref": "HEAD", "test_path": "tests/value.test.cjs"}

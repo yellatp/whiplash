@@ -79,7 +79,7 @@ function baseSpecs() {
 }
 
 function evaluate(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-blueprint-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-blueprint-'));
   try {
     for (const [name, data] of Object.entries(files)) {
       fs.writeFileSync(path.join(dir, name), JSON.stringify(data, null, 2));
@@ -115,7 +115,7 @@ test('--help exits 0 for blueprint scripts', () => {
 
 test('base blueprint fixture has no gaps', () => {
   const files = baseSpecs();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-blueprint-base-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-blueprint-base-'));
   try {
     for (const [name, data] of Object.entries(files)) fs.writeFileSync(path.join(dir, name), JSON.stringify(data));
     const { specs, gaps: loadGaps } = readSpecs(dir);
@@ -180,7 +180,7 @@ test('gap rule: unsupported schema version', () => {
 });
 
 test('check-blueprint writes blueprint-gaps.json and build-blueprint writes offline HTML', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-blueprint-cli-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-blueprint-cli-'));
   try {
     const specsDir = path.join(dir, 'specs');
     fs.mkdirSync(specsDir);

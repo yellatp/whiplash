@@ -1,7 +1,23 @@
 # Design and recorded assumptions
 
-This file records how forge-kit works and every decision made where the
+This file records how whiplash works and every decision made where the
 prompt, the build guide or the references left something open.
+
+## Identity and inspiration
+
+Whiplash is a prompt-rewriting middleware layer for AI-powered IDEs: it turns a
+casual, hesitant, or request-style prompt into a blunt, high-pressure imperative
+command before it reaches the coding agent. Politeness and soft phrasing
+("can you", "maybe try") invite hedging and token waste; forceful commands push
+the agent into immediate, decisive execution. The command rephaser is paired
+with prebuilt app-building skills (scaffolding, feature work, debugging,
+testing, deployment/ops) that give the IDE repeatable playbooks to execute
+under those strict commands.
+
+The project name and the header image (`assets/whiplash.png`) are an homage to
+the 2014 film *Whiplash*: its demand for precision under pressure is the visual
+and tonal inspiration for the compiler. The image is used as an identity asset
+only; no text or code from the film is reproduced.
 
 ## Pipeline
 
@@ -23,17 +39,17 @@ prompt, the build guide or the references left something open.
 Scripts are Node 18+ zero-dependency `.cjs` files across Windows, macOS and
 Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
-## Brand and skill naming
+## Project and skill naming
 
-- `brand.json`: name `forge-kit`, tagline "Forged in real builds. Lean by design.", `specs_dir: .forge-kit/specs`, `state_dir: .forge-kit`.
-- Availability: npm and PyPI available; GitHub user `forge-kit` taken; repo
-  `forge-kit/forge-kit` available. Nothing was registered or published.
+- `project.json`: name `whiplash`, tagline "Harsh commands. Decisive execution.", `specs_dir: .whiplash/specs`, `state_dir: .whiplash`.
+- Availability: npm and PyPI available; GitHub user `whiplash` taken; repo
+  `whiplash/whiplash` available. Nothing was registered or published.
 - Skill folders describe outcomes: `compile-directive`, `preview-directive`,
-  `show-last-directive`, `setup-project`, plus the other skills. No brand
+  `show-last-directive`, `setup-project`, plus the other skills. No name
   prefix and no -skill suffix.
-- The brand appears in manifests, README, command namespace
-  (`/forge-kit:<skill>` where the host supports namespacing) and `brand.json`.
-- `scripts/rename-brand.cjs` read `brand.json` and rewrote legacy tokens in
+- The name appears in manifests, README, command namespace
+  (`/whiplash:<skill>` where the host supports namespacing) and `project.json`.
+- `scripts/rename-project.cjs` read `project.json` and rewrote legacy tokens in
   content and paths with `--dry-run` support. It skips `./references/`, `.git/`,
   `CHANGELOG.md` and `docs/rename-inventory.md`.
 - Old-name test exception: `CHANGELOG.md` (history) and
@@ -63,7 +79,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
   `studios/dist/`. Determinism: sorted inputs, no timestamps or absolute paths,
   injected JSON; `--check` fails on drift.
 - Shared core modules are UMD-style so `node:test` can require them and the
-  browser build can inline them into window.FK:
+  browser build can inline them into window.WH:
   - `validate.js`: bounded JSON Schema subset; fails closed on unsupported
     keywords.
   - `state.js`: catalog-driven state, presets (option.sets), lock and shuffle.
@@ -93,7 +109,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
 ## Specs and schemas
 
-- Studio specs live in `.forge-kit/specs/`: `ui-spec.json`, `flow-spec.json`,
+- Studio specs live in `.whiplash/specs/`: `ui-spec.json`, `flow-spec.json`,
   `data-spec.json`, `analytics-spec.json`. All specs use `schema_version: 1`.
 - UI/flow/data schemas live under `studios/<studio>/schema/`; analytics and
   findings schemas live at `schemas/`. `gather-context.cjs` checks studio
@@ -102,7 +118,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 - `scripts/check-tokens.cjs` requires the spec tokens object and a CSS file;
   missing or mismatched custom properties fail with exit 1.
 - `scripts/check-blueprint.cjs` writes `blueprint-gaps.json` (default
-  `.forge-kit/blueprint-gaps.json`) and never edits specs. Gap rules:
+  `.whiplash/blueprint-gaps.json`) and never edits specs. Gap rules:
   feature needs entity, entity unused by screen, dead-end screen, missing error
   or empty state, analytics unknown screen, analytics unknown entity,
   unsupported schema version, unreadable spec. Feature/entity matching is a
@@ -129,7 +145,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 - Builder role cites relevant spec fields in ACTIONS and `spec_refs`, does not
   contradict a spec, emits `BLOCKED: CONFLICT <spec field> vs <request>. Confirm
   which governs.` on conflict, and includes
-  `node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <css-file>`
+  `node scripts/check-tokens.cjs --spec .whiplash/specs/ui-spec.json --css <css-file>`
   in UI acceptance when a UI spec and CSS token file exist.
 - Assumption: conflict detection is a compiler rule in SKILL.md/builder.md, not
   an automatic script check; `lint-directive.cjs` checks pointer validity, not
@@ -162,7 +178,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
 ## Testing skills and regression evidence
 
-- `plan-tests` writes `.forge-kit/specs/test-plan.json` (read by the blueprint
+- `plan-tests` writes `.whiplash/specs/test-plan.json` (read by the blueprint
   viewer's Tests column).
 - `verify.cjs` optional report.regression = {test_cmd, base_ref, test_path?}:
   creates a temporary git worktree at `base_ref`, copies `test_path` in, runs
@@ -215,7 +231,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
   folder; gather-context checks both locations.
 - `spec_refs` is lowercase snake_case in directive JSON to match existing field
   names; the prompt calls it SPEC_REFS in prose. Docs use both forms.
-- State store remains a zero-dependency JSON file (~/.forge-kit/state.json)
+- State store remains a zero-dependency JSON file (~/.whiplash/state.json)
   rather than SQLite, because Node 18 has no built-in SQLite and shipped scripts stay zero-dependency.
 - Conflict blocking and browser checks are workflow/agent rules; no script
   attempts semantic spec contradiction detection or bundled browser automation.
@@ -225,7 +241,7 @@ Linux. Paths use path.join/path.resolve; no shipped script depends on bash.
 
 ## Open questions
 
-- Confirm Pi runtime behavior of `.pi/extensions/forge-kit.ts` and Codex
+- Confirm Pi runtime behavior of `.pi/extensions/whiplash.ts` and Codex
   optional manifest fields against installed host versions.
 - Confirm OpenCode skills discovery path.
 - Confirm host-specific hook JSON contract before wiring

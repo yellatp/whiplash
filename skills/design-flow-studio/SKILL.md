@@ -11,7 +11,7 @@ Open the offline flow studio, guide the user and save `flow-spec.json`.
 
 Open the offline flow studio, work through four views driven by one state
 (flow, screens, feature map, roles), and save `flow-spec.json` under
-`.forge-kit/specs/`. The studio exports specs only.
+`.whiplash/specs/`. The studio exports specs only.
 
 ## When to use
 
@@ -41,7 +41,7 @@ Open the offline flow studio, work through four views driven by one state
    `not now`), phase and carrying screens. Use the `Features x screens` tab
    to check coverage.
 5. LIST roles and reach. List personas or roles and the screens each can reach.
-6. EXPORT the spec. Save as `.forge-kit/specs/flow-spec.json`. The export panel
+6. EXPORT the spec. Save as `.whiplash/specs/flow-spec.json`. The export panel
    validates against `flow-spec.schema.json`; fix errors before handoff.
 7. ROUTE to the next skill or command. Report the spec path, screen count, feature priorities and
    the next step: compile a builder directive citing the flow spec.

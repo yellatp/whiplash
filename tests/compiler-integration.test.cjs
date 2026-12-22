@@ -36,25 +36,25 @@ function directiveV(version) {
 }
 
 test('gather-context adds validated specs with path, schema_version, sha256 and summary', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-specs-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-specs-'));
   try {
-    fs.mkdirSync(path.join(dir, '.forge-kit', 'specs'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.whiplash', 'specs'), { recursive: true });
     fs.copyFileSync(
       path.join(ROOT, 'evals', 'studio-specs', 'ui', 'valid.json'),
-      path.join(dir, '.forge-kit', 'specs', 'ui-spec.json')
+      path.join(dir, '.whiplash', 'specs', 'ui-spec.json')
     );
     fs.copyFileSync(
       path.join(ROOT, 'evals', 'studio-specs', 'flow', 'valid.json'),
-      path.join(dir, '.forge-kit', 'specs', 'flow-spec.json')
+      path.join(dir, '.whiplash', 'specs', 'flow-spec.json')
     );
     fs.copyFileSync(
       path.join(ROOT, 'evals', 'studio-specs', 'data', 'invalid.json'),
-      path.join(dir, '.forge-kit', 'specs', 'data-spec.json')
+      path.join(dir, '.whiplash', 'specs', 'data-spec.json')
     );
     const result = spawnSync(process.execPath, [GATHER, 'check specs'], { cwd: dir, encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
     const ctx = JSON.parse(result.stdout);
-    assert.equal(ctx.specs.ui.path, '.forge-kit/specs/ui-spec.json');
+    assert.equal(ctx.specs.ui.path, '.whiplash/specs/ui-spec.json');
     assert.equal(ctx.specs.ui.schema_version, 1);
     assert.match(ctx.specs.ui.sha256, /^[0-9a-f]{64}$/);
     assert.equal(ctx.specs.ui.valid, true);
@@ -70,22 +70,22 @@ test('gather-context adds validated specs with path, schema_version, sha256 and 
 });
 
 test('lint-directive resolves SPEC_REFS pointers and rejects broken pointers', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-spec-lint-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-spec-lint-'));
   try {
-    fs.mkdirSync(path.join(dir, '.forge-kit', 'specs'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.whiplash', 'specs'), { recursive: true });
     fs.copyFileSync(
       path.join(ROOT, 'evals', 'studio-specs', 'ui', 'valid.json'),
-      path.join(dir, '.forge-kit', 'specs', 'ui-spec.json')
+      path.join(dir, '.whiplash', 'specs', 'ui-spec.json')
     );
     const context = {
       project_id: 'p1',
       root: dir,
-      specs: { ui: { path: '.forge-kit/specs/ui-spec.json', schema_version: 1 }, flow: null, data: null, analytics: null },
+      specs: { ui: { path: '.whiplash/specs/ui-spec.json', schema_version: 1 }, flow: null, data: null, analytics: null },
     };
-    const contextFile = path.join(dir, '.forge-kit', 'context.json');
+    const contextFile = path.join(dir, '.whiplash', 'context.json');
     fs.writeFileSync(contextFile, JSON.stringify(context));
     const run = (directive) => {
-      const file = path.join(dir, '.forge-kit', 'directive.json');
+      const file = path.join(dir, '.whiplash', 'directive.json');
       fs.writeFileSync(file, JSON.stringify(directive));
       const result = spawnSync(process.execPath, [LINT, '--directive', file, '--context', contextFile, '--raw', 'do the work'], { encoding: 'utf8' });
       return { status: result.status, json: JSON.parse(result.stdout) };
@@ -109,25 +109,25 @@ test('lint-directive resolves SPEC_REFS pointers and rejects broken pointers', (
 });
 
 test('spec values count as a grounding source for paths', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-spec-ground-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-spec-ground-'));
   try {
-    fs.mkdirSync(path.join(dir, '.forge-kit', 'specs'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.whiplash', 'specs'), { recursive: true });
     fs.writeFileSync(
-      path.join(dir, '.forge-kit', 'specs', 'ui-spec.json'),
+      path.join(dir, '.whiplash', 'specs', 'ui-spec.json'),
       JSON.stringify({ schema_version: 1, studio: 'ui', created_at: 'x', selections: {}, tokens: { file: 'src/from-spec.ts' } })
     );
     const context = {
       project_id: 'p1',
       root: dir,
-      specs: { ui: { path: '.forge-kit/specs/ui-spec.json', schema_version: 1 }, flow: null, data: null, analytics: null },
+      specs: { ui: { path: '.whiplash/specs/ui-spec.json', schema_version: 1 }, flow: null, data: null, analytics: null },
     };
-    const contextFile = path.join(dir, '.forge-kit', 'context.json');
+    const contextFile = path.join(dir, '.whiplash', 'context.json');
     fs.writeFileSync(contextFile, JSON.stringify(context));
     const directive = directiveV(1);
     directive.scope_in = ['src/from-spec.ts'];
     directive.actions = ['INSPECT src/from-spec.ts'];
     directive.spec_refs = ['ui-spec#/tokens/file'];
-    const file = path.join(dir, '.forge-kit', 'directive.json');
+    const file = path.join(dir, '.whiplash', 'directive.json');
     fs.writeFileSync(file, JSON.stringify(directive));
     const result = spawnSync(process.execPath, [LINT, '--directive', file, '--context', contextFile, '--raw', 'do the work'], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stdout);
@@ -137,7 +137,7 @@ test('spec values count as a grounding source for paths', () => {
 });
 
 test('unsupported directive schema_version is rejected', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-spec-ver-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-spec-ver-'));
   try {
     const context = { project_id: 'p1', root: dir, specs: { ui: null, flow: null, data: null, analytics: null } };
     const contextFile = path.join(dir, 'context.json');

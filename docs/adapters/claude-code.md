@@ -20,11 +20,11 @@
 
 ## Use
 
-- Run `/forge-kit:setup-project` once per repository.
-- Run `/forge-kit:compile-directive <request>` to compile, lint, preview, and execute after
+- Run `/whiplash:setup-project` once per repository.
+- Run `/whiplash:compile-directive <request>` to compile, lint, preview, and execute after
   `go`.
-- Run `/forge-kit:preview-directive <request>` for a show-only preview.
-- Run `/forge-kit:show-last-directive` to reprint the saved directive.
+- Run `/whiplash:preview-directive <request>` for a show-only preview.
+- Run `/whiplash:show-last-directive` to reprint the saved directive.
 - Start a message with `//raw` to bypass compilation.
 
 ## Verification

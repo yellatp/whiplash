@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "urn:forge-kit:flow-spec:1",
-  "title": "forge-kit flow spec",
+  "$id": "urn:whiplash:flow-spec:1",
+  "title": "whiplash flow spec",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "studio", "created_at", "selections"],

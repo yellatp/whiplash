@@ -1,8 +1,20 @@
 references/
-.forge-kit/
+.whiplash/
 node_modules/
 coverage/
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Benchmark artifacts: generated work copies, results and fixture clones.
+benchmark/work/
+benchmark/results/
+benchmark/.cache/
+benchmark/.quota.json
+
+# Benchmark secrets: never commit API keys or gateway credentials.
+benchmark/.env
+.env
+.env.*
+!.env.example

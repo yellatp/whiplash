@@ -12,7 +12,7 @@
         "top_k": 1
       },
       {
-        "prompt": "/forge-kit:show-last-directive",
+        "prompt": "/whiplash:show-last-directive",
         "top_k": 1
       },
       {

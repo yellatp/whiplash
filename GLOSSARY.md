@@ -9,7 +9,7 @@
 | RAW_INTENT | The user message kept verbatim with the directive; it wins on conflict. | skills/compile-directive/SKILL.md |
 | SPEC_REFS | Optional JSON Pointers in a directive that cite saved spec fields. | skills/compile-directive/schemas/directive.md |
 | spec_refs | The JSON field that carries SPEC_REFS. | skills/compile-directive/schemas/directive.md |
-| spec | A JSON design export under .forge-kit/specs such as ui-spec.json. | docs/design.md |
+| spec | A JSON design export under .whiplash/specs such as ui-spec.json. | docs/design.md |
 | studio | An offline HTML design tool built from a catalog and schema. | docs/design.md |
 | catalog | The JSON options a studio builds itself from. | skills/design-ui-studio/SKILL.md |
 | token | A named design value such as a color, spacing or radius. | docs/design-vocabulary-sources.md |
@@ -99,6 +99,8 @@
 | lint-terms.cjs | The script that checks banned terms and backticked token resolution. | SCOPE.md |
 | lint-tone.cjs | The script that checks commandship register rules. | SCOPE.md |
 | validate-skills.cjs | The script that checks skill anatomy, frontmatter and manifests. | SCOPE.md |
+| skill | A prebuilt app-building playbook loaded into a benchmark arm; its token cost counts toward that arm's total. | benchmark/README.md |
+| thinking | Hidden reasoning tokens emitted by a model, logged separately and included in total tokens. | benchmark/README.md |
 | state.cjs | The mission state script with transitions, scope amendments and atomic writes. | SCOPE.md |
 | advise.cjs | The pre-spawn advisor that prints plan, agent count and questions. | SCOPE.md |
 | gather-context.cjs | The script that emits repo facts and validated specs as JSON. | SCOPE.md |
@@ -110,28 +112,28 @@
 | handoff note | The short state and next-command note for the next session. | evals/routing/audit-project.json |
 | test plan | The JSON plan of behaviors, levels, reasons and coverage mappings. | skills/plan-tests/SKILL.md |
 | tracking plan | The analytics events, properties, triggers, PII and consent definitions. | skills/embed-analytics/SKILL.md |
-| read-only | Authority that permits no file changes except artifacts under .forge-kit. | SCOPE.md |
+| read-only | Authority that permits no file changes except artifacts under .whiplash. | SCOPE.md |
 | test-only | Authority that permits test files only when the directive names them. | SCOPE.md |
 | user-invoked | A skill marked disable-model-invocation and run by the user. | docs/design.md |
 | model-invoked | A skill or role loaded by the host or another skill without a slash command. | AGENTS.md |
 | command wrapper | The Markdown file under commands/ that points at a user-invoked skill. | docs/adapters/codex.md |
 | dirty | Context flag that the working tree has uncommitted changes. | docs/DELEGATION.md |
-| project_id | The first root commit hash, remote URL fallback or resolved root path. | README.md |
+| project_id | The first root commit hash, remote URL fallback or resolved root path. | docs/technical-guide.md |
 | retry | One re-run after verify.cjs fails, capped by budget.max_retries. | skills/compile-directive/SKILL.md |
-| worktree | A separate git checkout at ../.forge-kit-wt for full missions. | skills/compile-directive/SKILL.md |
-| forge-kit | The project brand and package name. | .claude-plugin/marketplace.json |
-| forge-kit/forge-kit | The repository name. | docs/design.md |
-| .forge-kit/ | The local artifact directory ignored by git. | agents/reviewer.md |
-| .forge-kit/specs/ | The directory holding user-authored JSON specs. | docs/design.md |
-| .forge-kit/last-directive.json |  | skills/show-last-directive/SKILL.md |
-| .forge-kit/report.json | The executor report file verified by verify.cjs. | agents/reviewer.md |
-| .forge-kit/directive.json | The current compiled directive file. | agents/reviewer.md |
-| .forge-kit/baseline.json | The verification baseline file with changed file hashes. | README.md |
-| .forge-kit/specs/ui-spec.json | The saved UI studio spec path. | docs/design.md |
-| .forge-kit/blueprint-gaps.json | The default blueprint gap report path. | docs/design.md |
-| .forge-kit/blueprint.html | The default blueprint overview HTML path. | README.md |
-| .forge-kit/context.json | The saved gather-context output path. | skills/compile-directive/SKILL.md |
-| .forge-kit/audit-baseline.json | The default audit baseline path. | skills/audit-project/SKILL.md |
+| worktree | A separate git checkout at ../.whiplash-wt for full missions. | skills/compile-directive/SKILL.md |
+| whiplash | The project and package name. | .claude-plugin/marketplace.json |
+| whiplash/whiplash | The repository name. | docs/design.md |
+| .whiplash/ | The local artifact directory ignored by git. | agents/reviewer.md |
+| .whiplash/specs/ | The directory holding user-authored JSON specs. | docs/design.md |
+| .whiplash/last-directive.json |  | skills/show-last-directive/SKILL.md |
+| .whiplash/report.json | The executor report file verified by verify.cjs. | agents/reviewer.md |
+| .whiplash/directive.json | The current compiled directive file. | agents/reviewer.md |
+| .whiplash/baseline.json | The verification baseline file with changed file hashes. | docs/technical-guide.md |
+| .whiplash/specs/ui-spec.json | The saved UI studio spec path. | docs/design.md |
+| .whiplash/blueprint-gaps.json | The default blueprint gap report path. | docs/design.md |
+| .whiplash/blueprint.html | The default blueprint overview HTML path. | docs/technical-guide.md |
+| .whiplash/context.json | The saved gather-context output path. | skills/compile-directive/SKILL.md |
+| .whiplash/audit-baseline.json | The default audit baseline path. | skills/audit-project/SKILL.md |
 | ui-spec.json | The UI studio spec file name. | docs/design-vocabulary-sources.md |
 | flow-spec.json | The flow studio spec file name. | docs/design.md |
 | data-spec.json | The data studio spec file name. | docs/design.md |
@@ -148,10 +150,10 @@
 | file:line | The evidence format naming a file and line number. | agents/reviewer.md |
 | disable-model-invocation | Frontmatter field marking a user-invoked skill. | CONTRIBUTING.md |
 
-| .forge-kit/specs/flow-spec.json | The saved flow spec path. | README.md |
-| .forge-kit/specs/data-spec.json | The saved data spec path. | README.md |
-| .forge-kit/specs/analytics-spec.json | The saved analytics spec path. | README.md |
-| .forge-kit/specs/test-plan.json | The saved test plan path. | docs/design.md |
+| .whiplash/specs/flow-spec.json | The saved flow spec path. | docs/technical-guide.md |
+| .whiplash/specs/data-spec.json | The saved data spec path. | docs/technical-guide.md |
+| .whiplash/specs/analytics-spec.json | The saved analytics spec path. | docs/technical-guide.md |
+| .whiplash/specs/test-plan.json | The saved test plan path. | docs/design.md |
 | flow-spec | Short alias for flow-spec.json in spec_refs pointers. | docs/design.md |
 | data-spec | Short alias for data-spec.json in spec_refs pointers. | docs/design.md |
 | analytics-spec | Short alias for analytics-spec.json in spec_refs pointers. | CHANGELOG.md |
@@ -167,7 +169,7 @@
 | $API_KEY | Example environment variable name referenced instead of a literal credential. | skills/compile-directive/schemas/directive.md |
 | Features x screens | The flow studio tab crossing features against screens. | skills/design-flow-studio/SKILL.md |
 | Reply "go" to execute, or edit/reject. | The literal preview closing line that asks for approval. | skills/compile-directive/schemas/directive.md |
-| Preview only. No files changed. Run /forge-kit:compile-directive to execute. | The literal preview-only closing line. | skills/preview-directive/SKILL.md |
+| Preview only. No files changed. Run /whiplash:compile-directive to execute. | The literal preview-only closing line. | skills/preview-directive/SKILL.md |
 | skill_name | Routing case field naming the skill under test. | evals/routing/audit-project.json |
 | trigger | Routing case object holding positive and negative cases. | docs/design.md |
 | positive | Routing case list of prompts that should select the skill. | docs/reference-notes.md |
@@ -195,13 +197,13 @@
 | grid | CSS grid layout vocabulary used by the layout system catalog. | docs/design-vocabulary-sources.md |
 | toCssVariables | Token helper that renders CSS custom properties from UI tokens. | docs/design-vocabulary-sources.md |
 | pi | The Pi coding agent host adapter target. | .claude-plugin/marketplace.json |
-| ExtensionAPI | Pi extension type imported by the Pi adapter. | .pi/extensions/forge-kit.ts |
-| session_start | Pi extension event handled by the Pi adapter. | .pi/extensions/forge-kit.ts |
+| ExtensionAPI | Pi extension type imported by the Pi adapter. | .pi/extensions/whiplash.ts |
+| session_start | Pi extension event handled by the Pi adapter. | .pi/extensions/whiplash.ts |
 | pi.extensions | Root package.json field listing Pi extension entry points. | docs/reference-notes.md |
 | pi.skills | Root package.json field listing Pi skill directories. | docs/reference-notes.md |
 | .env* | Environment files never read unless the directive names them. | skills/compile-directive/references/injection-and-secrets.md |
-| specs_dir | brand.json field naming the specs directory under .forge-kit. | docs/design.md |
-| state_dir | brand.json field naming the local state directory .forge-kit. | docs/design.md |
+| specs_dir | project.json field naming the specs directory under .whiplash. | docs/design.md |
+| state_dir | project.json field naming the local state directory .whiplash. | docs/design.md |
 | verify-result.json | The file verify.cjs writes with pass, failures and mission_id. | docs/design.md |
 | approve-scope | The state.cjs command that approves a pending scope amendment after human confirmation. | docs/design.md |
 | propose-scope | The state.cjs command that records a pending scope amendment. | docs/design.md |

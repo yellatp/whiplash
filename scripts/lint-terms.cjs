@@ -120,7 +120,7 @@ function bannedScan(root, glossary) {
 
 function repoPaths(root) {
   const paths = [];
-  const skip = new Set(['.git', 'node_modules', '.forge-kit']);
+  const skip = new Set(['.git', 'node_modules', '.whiplash']);
   (function walkRepo(dir, rel = '') {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const r = rel ? `${rel}/${entry.name}` : entry.name;
@@ -282,10 +282,10 @@ function createResolver(root, file, glossary, context) {
 
   function isCommandInvocation(token) {
     const trimmed = token.trim();
-    if (/^\/forge-kit:[a-z-]+(?:\s|$)/.test(trimmed)) {
-      return context.skills.has(trimmed.slice('/forge-kit:'.length).split(/\s+/)[0]);
+    if (/^\/whiplash:[a-z-]+(?:\s|$)/.test(trimmed)) {
+      return context.skills.has(trimmed.slice('/whiplash:'.length).split(/\s+/)[0]);
     }
-    if (/^\/forge-kit:<skill>(?:\s|$)/.test(trimmed)) return true;
+    if (/^\/whiplash:<skill>(?:\s|$)/.test(trimmed)) return true;
     if (/^\/[a-z][a-z0-9-]*(?:\s|$)/.test(trimmed)) {
       return context.skills.has(trimmed.slice(1).split(/\s+/)[0]);
     }
@@ -331,7 +331,7 @@ function createResolver(root, file, glossary, context) {
     if (isCommandInvocation(raw) || isKnownFlag(raw) || isCommandLine(raw) || isScriptMention(raw)) {
       return true;
     }
-    const commandMatch = raw.match(/\/forge-kit:([a-z-]+)/);
+    const commandMatch = raw.match(/\/whiplash:([a-z-]+)/);
     if (commandMatch && context.skills.has(commandMatch[1])) return true;
     const firstWord = raw.split(/\s+/)[0];
     if (glossary.verbs.has(firstWord) && raw !== firstWord) return true;

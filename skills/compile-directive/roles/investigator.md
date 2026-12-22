@@ -18,7 +18,7 @@ VERBS: INSPECT TRACE PROFILE REPRODUCE IDENTIFY REPORT
 
 ## Hard rules
 
-- Edit no source files; write only under `.forge-kit/` (reason: the tree must stay comparable to its start state).
+- Edit no source files; write only under `.whiplash/` (reason: the tree must stay comparable to its start state).
 - Back every finding with `file:line`, a log excerpt, a measurement or a reproduction (reason: claims without evidence cannot be re-checked).
 - Separate confirmed findings from hypotheses and rank by impact (reason: the builder fixes only confirmed causes).
 - Follow RAW_INTENT on conflict and report the conflict (reason: the raw request is ground truth).
@@ -28,4 +28,4 @@ VERBS: INSPECT TRACE PROFILE REPRODUCE IDENTIFY REPORT
 ## Acceptance template
 
 - Report lists the root cause with evidence, or states none was found and what was ruled out.
-- `git status` shows no changes outside `.forge-kit/`.
+- `git status` shows no changes outside `.whiplash/`.

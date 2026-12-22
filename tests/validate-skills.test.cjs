@@ -15,7 +15,7 @@ function run(args) {
 }
 
 function withSkillsCopy(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-validate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-validate-'));
   try {
     fs.cpSync(path.join(ROOT, 'skills'), path.join(dir, 'skills'), { recursive: true });
     return fn(dir);
@@ -81,7 +81,7 @@ test('broken relative link fails', () => {
 });
 
 test('name not matching folder fails', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-validate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-validate-'));
   try {
     fs.cpSync(
       path.join(ROOT, 'skills', 'compile-directive'),

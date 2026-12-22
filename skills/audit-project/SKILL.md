@@ -52,13 +52,13 @@ guidance: it explains what to check and writes no audit files.
 7. VALIDATE findings with gate.cjs. Write findings to a JSON file and run:
 
    ```text
-   node scripts/gate.cjs --findings <findings.json> --root . --baseline .forge-kit/audit-baseline.json
+   node scripts/gate.cjs --findings <findings.json> --root . --baseline .whiplash/audit-baseline.json
    ```
 
    The gate fails closed on a missing, malformed or schema-invalid file.
    Checkpoint: exit 0.
 8. RECORD the audit baseline. The gate records SHA-256 ids for referenced and audited files
-   in `.forge-kit/audit-baseline.json` and reports unchanged files so later
+   in `.whiplash/audit-baseline.json` and reports unchanged files so later
    audits skip them.
 9. REPORT results with sources. Separate confirmed, unverified and refuted leads; state which
    checks were run by script, agent or human.

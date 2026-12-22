@@ -45,7 +45,7 @@ When not to use and Process, or after Verification.
 - Links are relative and resolve; `validate-skills.cjs` checks them.
 - Scripts live in `skills/compile-directive/scripts/` and run on Node 18+ with zero
   dependencies.
-- Invocation split: user-invoked commands (`forge-kit`, -preview, -last,
+- Invocation split: user-invoked commands (`whiplash`, -preview, -last,
   -setup) orchestrate; model-invoked role files and scripts hold reusable
   discipline. A user-invoked skill never calls another user-invoked skill.
 - Depth cap is 2: roles never invoke roles; personas never invoke personas.

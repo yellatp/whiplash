@@ -36,7 +36,7 @@ function glossary() {
 }
 
 function makeFixture(overrides = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-scope-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-scope-'));
   const scope = overrides.scope || `# Scope
 
 ## In scope
@@ -56,8 +56,8 @@ Propose the change. State the reason. Wait for approval.
   fs.writeFileSync(path.join(dir, 'SCOPE.md'), scope);
   if (overrides.brand !== false) {
     fs.writeFileSync(
-      path.join(dir, 'brand.json'),
-      JSON.stringify({ name: 'forge-kit', specs_dir: '.forge-kit/specs', state_dir: '.forge-kit' })
+      path.join(dir, 'project.json'),
+      JSON.stringify({ name: 'whiplash', specs_dir: '.whiplash/specs', state_dir: '.whiplash' })
     );
   }
   fs.mkdirSync(path.join(dir, 'skills', 'demo', 'scripts'), { recursive: true });

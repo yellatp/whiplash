@@ -12,12 +12,12 @@ const STUDIO = path.join(ROOT, 'studios', 'flow');
 const SCRIPTS = path.join(ROOT, 'scripts');
 
 function loadFK() {
-  const FK = {};
+  const WH = {};
   const base = path.join(ROOT, 'studios', 'shared', 'core');
   for (const name of ['validate.js', 'state.js', 'tokens.js', 'models.js', 'preview.js', 'spec.js']) {
-    Object.assign(FK, require(path.join(base, name)));
+    Object.assign(WH, require(path.join(base, name)));
   }
-  return FK;
+  return WH;
 }
 
 function loadCatalog() {
@@ -26,10 +26,10 @@ function loadCatalog() {
 }
 
 function defaultSpec() {
-  const FK = loadFK();
+  const WH = loadFK();
   const catalog = loadCatalog();
-  const state = FK.createState(catalog, 'flow');
-  return { FK, catalog, state, spec: FK.buildSpec('flow', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
+  const state = WH.createState(catalog, 'flow');
+  return { WH, catalog, state, spec: WH.buildSpec('flow', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
 }
 
 test('flow catalogs cover blocks and required feature examples', () => {
@@ -54,37 +54,37 @@ test('flow catalogs cover blocks and required feature examples', () => {
 });
 
 test('flow default export validates and has four views of one state', () => {
-  const { FK, catalog, state, spec } = defaultSpec();
+  const { WH, catalog, state, spec } = defaultSpec();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'flow-spec.schema.json'), 'utf8'));
-  assert.deepEqual(FK.validateSchema(schema, spec), []);
+  assert.deepEqual(WH.validateSchema(schema, spec), []);
   assert.equal(spec.studio, 'flow');
-  const model = FK.flowModel(state.custom);
+  const model = WH.flowModel(state.custom);
   assert.ok(model.nodes.length >= 5);
   assert.ok(model.edges.length >= 4);
   assert.ok(model.nodes.some((node) => node.type === 'start'));
   assert.ok(model.nodes.some((node) => node.type === 'error'));
   assert.ok(model.nodes.some((node) => node.type === 'empty'));
-  const matrix = FK.featureScreenMatrix(state.custom.features, state.custom.screens.map((s) => s.id));
+  const matrix = WH.featureScreenMatrix(state.custom.features, state.custom.screens.map((s) => s.id));
   assert.ok(matrix.columns.length >= 5);
   assert.ok(matrix.rows.length >= 3);
   for (const dim of catalog.dimensions) {
     for (const option of dim.options) {
-      assert.ok(FK.renderPreview(option.preview, option.label).includes('<'));
+      assert.ok(WH.renderPreview(option.preview, option.label).includes('<'));
     }
   }
 });
 
 test('flow fixtures validate and reject as expected', () => {
-  const FK = loadFK();
+  const WH = loadFK();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'flow-spec.schema.json'), 'utf8'));
   const valid = JSON.parse(fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'flow', 'valid.json'), 'utf8'));
   const invalid = JSON.parse(fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'flow', 'invalid.json'), 'utf8'));
-  assert.deepEqual(FK.validateSchema(schema, valid), []);
-  assert.ok(FK.validateSchema(schema, invalid).length > 0);
+  assert.deepEqual(WH.validateSchema(schema, valid), []);
+  assert.ok(WH.validateSchema(schema, invalid).length > 0);
 });
 
 test('built flow studio contains four views, matrix tab, no external requests', () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-flow-build-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-flow-build-'));
   try {
     const build = spawnSync(process.execPath, [path.join(SCRIPTS, 'build-studio.cjs'), '--studio', 'flow', '--out-dir', out], { encoding: 'utf8' });
     assert.equal(build.status, 0, build.stderr);

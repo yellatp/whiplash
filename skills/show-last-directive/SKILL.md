@@ -1,6 +1,6 @@
 ---
 name: show-last-directive
-description: Print the most recent forge-kit directive from .forge-kit/last-directive.json as a readable preview. Use when the user runs /forge-kit:show-last-directive. Do not use to compile, edit, or execute work.
+description: Print the most recent whiplash directive from .whiplash/last-directive.json as a readable preview. Use when the user runs /whiplash:show-last-directive. Do not use to compile, edit, or execute work.
 disable-model-invocation: true
 ---
 
@@ -14,28 +14,28 @@ read-only and never executes work.
 
 ## When to use
 
-- The user runs `/forge-kit:show-last-directive`.
+- The user runs `/whiplash:show-last-directive`.
 - They want to re-read the last compiled directive after compaction or edits.
 
 ## When not to use
 
-- The user wants a new compile: use `/forge-kit:preview-directive` or `/forge-kit:compile-directive`.
-- The user wants execution: use `/forge-kit:compile-directive` after approval.
+- The user wants a new compile: use `/whiplash:preview-directive` or `/whiplash:compile-directive`.
+- The user wants execution: use `/whiplash:compile-directive` after approval.
 
 ## Process
 
-1. READ the saved directive. Load `.forge-kit/last-directive.json` from the repository root.
+1. READ the saved directive. Load `.whiplash/last-directive.json` from the repository root.
 2. REPORT the missing file. If the file is absent, print:
-   `BLOCKED: MISSING saved directive. Supply a directive via /forge-kit:compile-directive and re-run.` Stop.
+   `BLOCKED: MISSING saved directive. Supply a directive via /whiplash:compile-directive and re-run.` Stop.
 3. VALIDATE the export. Confirm JSON parses and `schema_version` is 1. On failure, print
-   `BLOCKED: MISSING valid .forge-kit/last-directive.json. Supply valid .forge-kit/last-directive.json and re-run.`
+   `BLOCKED: MISSING valid .whiplash/last-directive.json. Supply valid .whiplash/last-directive.json and re-run.`
 4. SHOW the rendered directive. Format with the Preview rendering section of
    `../compile-directive/schemas/directive.md`. Print the Markdown verbatim.
 5. STOP. Change no files and run no acceptance commands.
 
 ## Hard rules
 
-- Read only `.forge-kit/last-directive.json`; the saved file is the audit copy,
+- Read only `.whiplash/last-directive.json`; the saved file is the audit copy,
   not model memory.
 - Stop without executing; replaying work needs a fresh approval.
 - Report a missing or invalid file instead of reconstructing it; a reconstructed
@@ -51,11 +51,11 @@ read-only and never executes work.
 
 ## Red flags
 
-- Output differs from `.forge-kit/last-directive.json`.
+- Output differs from `.whiplash/last-directive.json`.
 - Any source file modified.
 - Any command executed besides reading the file.
 
 ## Verification
 
-- Output is the Markdown rendering of `.forge-kit/last-directive.json`.
+- Output is the Markdown rendering of `.whiplash/last-directive.json`.
 - `git status` shows no new changes.

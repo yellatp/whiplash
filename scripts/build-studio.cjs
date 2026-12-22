@@ -47,7 +47,7 @@ function mergeCatalog(catalogDir) {
   return merged;
 }
 
-function buildHtml(root, studio, brand) {
+function buildHtml(root, studio, project) {
   const studioRoot = path.join(root, 'studios', studio);
   const sharedRoot = path.join(root, 'studios', 'shared');
   const shell = fs.readFileSync(path.join(sharedRoot, 'shell.html'), 'utf8');
@@ -61,10 +61,10 @@ function buildHtml(root, studio, brand) {
     .map((file) => `/* ui/${file.name} */\n${file.text}`)
     .join('\n');
   const boot = [
-    `window.FK_BRAND = ${escapeScript(JSON.stringify(brand))};`,
-    `window.FK_STUDIO = ${JSON.stringify(studio)};`,
-    `window.FK_CATALOG = ${escapeScript(JSON.stringify(catalog))};`,
-    `window.FK_SCHEMA = ${escapeScript(JSON.stringify(schema))};`,
+    `window.WH_PROJECT = ${escapeScript(JSON.stringify(project))};`,
+    `window.WH_STUDIO = ${JSON.stringify(studio)};`,
+    `window.WH_CATALOG = ${escapeScript(JSON.stringify(catalog))};`,
+    `window.WH_SCHEMA = ${escapeScript(JSON.stringify(schema))};`,
   ].join('\n');
   const script = [boot, core, ui].join('\n');
   return shell
@@ -123,12 +123,12 @@ function main() {
     }
   }
   const outDir = args.outDir || path.join(args.root, 'studios', 'dist');
-  let brand = { name: 'forge-kit', tagline: '', specs_dir: '.forge-kit/specs', state_dir: '.forge-kit' };
-  const brandPath = path.join(args.root, 'brand.json');
-  if (fs.existsSync(brandPath)) brand = JSON.parse(fs.readFileSync(brandPath, 'utf8'));
+  let project = { name: 'whiplash', tagline: '', specs_dir: '.whiplash/specs', state_dir: '.whiplash' };
+  const projectPath = path.join(args.root, 'project.json');
+  if (fs.existsSync(projectPath)) project = JSON.parse(fs.readFileSync(projectPath, 'utf8'));
   const results = [];
   for (const studio of studios) {
-    const html = buildHtml(args.root, studio, brand);
+    const html = buildHtml(args.root, studio, project);
     const outFile = path.join(outDir, `${studio}-studio.html`);
     if (args.check) {
       const existing = fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8') : null;

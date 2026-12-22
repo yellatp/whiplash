@@ -57,11 +57,11 @@ function makeReport(regression) {
 }
 
 function fixture(testSource, baseSource, nextSource) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-regression-'));
-  fs.mkdirSync(path.join(dir, '.forge-kit'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-regression-'));
+  fs.mkdirSync(path.join(dir, '.whiplash'));
   fs.mkdirSync(path.join(dir, 'src'));
   fs.mkdirSync(path.join(dir, 'tests'));
-  fs.writeFileSync(path.join(dir, '.gitignore'), '.forge-kit/\n');
+  fs.writeFileSync(path.join(dir, '.gitignore'), '.whiplash/\n');
   fs.writeFileSync(path.join(dir, 'src', 'app.js'), baseSource);
   fs.writeFileSync(path.join(dir, 'tests', 'value.test.cjs'), testSource);
   git(dir, ['init', '-q']);
@@ -72,8 +72,8 @@ function fixture(testSource, baseSource, nextSource) {
 }
 
 function runVerify(dir, report) {
-  fs.writeFileSync(path.join(dir, '.forge-kit', 'directive.json'), JSON.stringify(makeDirective()));
-  fs.writeFileSync(path.join(dir, '.forge-kit', 'report.json'), JSON.stringify(report));
+  fs.writeFileSync(path.join(dir, '.whiplash', 'directive.json'), JSON.stringify(makeDirective()));
+  fs.writeFileSync(path.join(dir, '.whiplash', 'report.json'), JSON.stringify(report));
   const result = spawnSync(process.execPath, [VERIFY, '--root', dir], { encoding: 'utf8' });
   return { status: result.status, json: JSON.parse(result.stdout) };
 }

@@ -27,7 +27,7 @@ covers.
 ## Process
 
 1. GATHER criteria and spec fields. List every binary acceptance condition and every
-   relevant spec field from `.forge-kit/specs/` and the directive's
+   relevant spec field from `.whiplash/specs/` and the directive's
    `spec_refs`.
 2. WRITE testable behaviors. Write one testable behavior per item in plain words.
    Include error, empty, loading and permission states from the flow spec.
@@ -37,7 +37,7 @@ covers.
 4. MAP coverage. For each item list `covers` values: feature ids, spec
    refs or acceptance indexes. The blueprint viewer reads these to fill its
    Tests layer.
-5. SAVE test-plan.json. Save `.forge-kit/specs/test-plan.json` with this shape:
+5. SAVE test-plan.json. Save `.whiplash/specs/test-plan.json` with this shape:
 
    ```json
    {
@@ -49,7 +49,7 @@ covers.
    }
    ```
 
-6. CHECK the blueprint Tests column. Run `node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html`
+6. CHECK the blueprint Tests column. Run `node scripts/build-blueprint.cjs --specs .whiplash/specs --out .whiplash/blueprint.html`
    and confirm the test plan appears in the Tests column. Checkpoint: no
    acceptance criterion is unmapped.
 7. STOP. Return the plan path and the highest-risk uncovered behavior.

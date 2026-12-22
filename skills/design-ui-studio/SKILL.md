@@ -11,7 +11,7 @@ Open the offline UI studio, guide the user and save `ui-spec.json`.
 
 Open the offline UI studio, help the user choose a visual direction from
 catalog tiles, and save the resulting `ui-spec.json` (and optional
-`tokens.css`) under `.forge-kit/specs/`. The studio exports specs only; the
+`tokens.css`) under `.whiplash/specs/`. The studio exports specs only; the
 builder role turns them into code.
 
 ## When to use
@@ -42,13 +42,13 @@ builder role turns them into code.
    2.2 AA/AAA contrast), typography, borders and shape, elevation, texture,
    iconography and imagery, motion, components.
 4. EXPORT the spec. Use Copy JSON or Download JSON. Save the file as
-   `.forge-kit/specs/ui-spec.json`. Save `tokens.css` when the user wants a
+   `.whiplash/specs/ui-spec.json`. Save `tokens.css` when the user wants a
    stylesheet from the same tokens.
 5. VALIDATE the export. The export panel must read "Valid against the ui spec schema".
    When CSS exists, run:
 
    ```text
-   node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <css-file>
+   node scripts/check-tokens.cjs --spec .whiplash/specs/ui-spec.json --css <css-file>
    ```
 
    Checkpoint: exit 0.

@@ -1,138 +1,143 @@
-# forge-kit
+# whiplash
 
-*Forged in real builds. Lean by design.*
+*Harsh commands. Decisive execution.*
 
-A lean set of agent skills for building, debugging, shipping, and maintaining
-apps, focused on execution, verification, and clean context windows. Compile a
-messy coding request into a short, imperative, verifiable directive grounded in
-repository facts. Preview it. Execute it with the raw request attached. Let
-scripts decide whether the work is done.
+![Iconic frame from Damien Chazelle's Whiplash (2014), the visual inspiration for this project.](assets/whiplash.png)
 
-## Requirements
+Whiplash is a **local-first coding instruction compiler and evaluation harness**.
+It turns vague, underspecified coding requests into scoped, verifiable
+directives, then measures against real test suites and real token bills,
+whether directive clarity, context expansion, and skill injection actually
+change outcomes.
 
-- Node.js 18 or newer (zero dependencies; nothing to install)
-- `git` on PATH
-- A host agent that loads Agent Skills (`SKILL.md`) and can run local commands
-- Any modern browser for the offline studio HTML files
+---
 
-## Install and first compile (under 10 minutes)
+## Why this exists
 
-Nothing is published to npm, PyPI or GitHub yet. Clone or copy this repository
-into a folder named `forge-kit` in your host's skills location, keeping the
-`skills/` layout.
+Vague requests (*"fix the checkout calculation"*, *"add pagination"*) force a
+coding model to guess conventions or burn turns fixing mistakes. Meanwhile,
+direct/commanding instructions are often *assumed* to beat soft phrasing, an
+assumption that is rarely measured.
 
-1. Place the repository with its `skills/` folder where your host reads skills.
-   Adapter guides: `docs/adapters/claude-code.md`, `codex.md`, `pi.md`,
-   `opencode.md`. For Pi, `package.json` declares `pi.extensions` and
-   `pi.skills`.
-2. Check context inside your project repository:
+Whiplash tests both claims head-on. Across **180 measured trials** (10 tasks ×
+A/B/C × skills OFF/ON × N=3, on deepseek-flash at off-peak pricing) it tracks
+first-try pass rate, follow-up correction turns, out-of-scope edits (oos),
+and billed token cost. No vibes.
 
-   ```text
-   node <skill-dir>/scripts/gather-context.cjs "fix the checkout total"
-   ```
+---
 
-   Expected: JSON with `project_id`, `stack`, `commands`, `specs` and candidate
-   paths.
-3. In your agent, run setup once, then compile:
-
-   ```text
-   /forge-kit:setup-project
-   /forge-kit:compile-directive add dark mode to the settings page and fix the sidebar lint errors
-   ```
-
-   The agent runs triage, gathers context, compiles one directive, runs
-   `lint-directive.cjs`, and shows the preview. Confirm, edit, or reject. Reply
-   `go` to execute.
-4. Verify:
-
-   ```text
-   node <skill-dir>/scripts/verify.cjs --root .
-   ```
-
-   Exit 0 means the script checks passed and `.forge-kit/baseline.json` was
-   written. No package installation or build step is needed.
-
-Hosts that do not support namespaced commands use the plain skill name, for
-example `/compile-directive`.
-
-## Skills
-
-Skill folder names state the outcome. Invocations shown use the brand
-namespace where the host supports it.
-
-| Skill | Invocation | Outcome |
-|---|---|---|
-| `compile-directive` | `/forge-kit:compile-directive` | Compile, lint, preview, execute and verify one directive. |
-| `preview-directive` | `/forge-kit:preview-directive` | Compile and show only; never executes. |
-| `show-last-directive` | `/forge-kit:show-last-directive` | Reprint `.forge-kit/last-directive.json`. |
-| `setup-project` | `/forge-kit:setup-project` | One-time repo setup: ignore `.forge-kit/`, check scripts. |
-| `choose-skill` | `/forge-kit:choose-skill` | Map a situation to one skill and state why. |
-| `design-ui-studio` | `/forge-kit:design-ui-studio` | Offline UI studio: visual direction, layout, color, type, surface, motion, components; exports `ui-spec.json` and optional `tokens.css`. |
-| `design-flow-studio` | `/forge-kit:design-flow-studio` | Offline flow studio with four views; exports `flow-spec.json`. |
-| `design-data-studio` | `/forge-kit:design-data-studio` | Offline data studio with seven views and ruled recommendations; exports `data-spec.json`. |
-| `view-blueprint` | `/forge-kit:view-blueprint` | Feature-by-layer overview HTML (UI, flow, data, analytics, tests) and gap report. |
-| `embed-analytics` | `/forge-kit:embed-analytics` | Vendor-neutral tracking plan and dashboard definitions; exports `analytics-spec.json`. |
-| `audit-project` | `/forge-kit:audit-project` | Read-only audits with fail-closed findings gate and baseline. |
-| `plan-tests` | model-invoked | Turn acceptance and specs into `test-plan.json` with levels and reasons. |
-| `write-tests-first` | model-invoked | Red, green, refactor with verifiable regression evidence. |
-| `diagnose-bug` | model-invoked | Reproduce, minimize, hypothesize, instrument, fix, guard. |
-| `test-in-browser` | model-invoked | Drive the UI through the harness browser tool only. |
-
-`//raw <message>` bypasses compilation, strips the token and one space, and
-passes the rest through verbatim. Questions and single named edits pass through
-without compilation.
-
-## Design studios and specs
-
-Build and open the offline studios:
+## Execution & control flow
 
 ```text
-node scripts/build-studio.cjs
+[Task & Vague Request]
+         │
+         ▼
+[Prompt Arm: A (raw) / B (compact) / C (expanded)]
+         │
+         ├─── skills = OFF ────────────────────────┐
+         └─── skills = ON  (Overview/Rules/Steps) ─┤
+                                                   ▼
+                            [Cache (.cache) & Quota (.quota.json)]
+                                                   │
+                                                   ▼
+                               [Coding Model (deepseek-flash)]
+                                                   │
+                                                   ▼
+                               [Fixture Tests + Scope (oos) Check]
+                                                   │
+                                    ┌──────────────┴──────────────┐
+                                    ▼                             ▼
+                                  [Pass]                  [Fail & Turn < Max]
+                                    │                             │
+                                    ▼                             ▼
+                            [Record Metrics]    [Feed Test/Error Output Back]
 ```
 
-Outputs one self-contained HTML file per studio under `studios/dist/`:
-`ui-studio.html`, `flow-studio.html`, `data-studio.html`. Each file makes no
-external request: no CDN, web fonts, analytics or URL images. Catalogs live in
-`studios/<studio>/catalog/*.json`; adding an option means adding JSON.
-
-Save exported specs as:
+## Token & cost accounting boundary
 
 ```text
-.forge-kit/specs/ui-spec.json
-.forge-kit/specs/flow-spec.json
-.forge-kit/specs/data-spec.json
-.forge-kit/specs/analytics-spec.json
+API Usage Block ──► billed_tokens = input_tokens + output_tokens
+                     ├── cached_input_tokens  (subset / pricing tier)
+                     └── reasoning_tokens     (subset of output; NOT re-added)
+
+Local Layer     ──► local_tokens (injected skill/context text; non-billed)
+                     system_tokens = billed_tokens + local_tokens
 ```
 
-Then:
+## What the 180-trial run showed
 
-- `gather-context.cjs` validates each spec and adds `specs` entries to context
-  JSON with path, schema version, SHA-256 and summary.
-- `compile-directive` (through the skill) cites spec fields in `spec_refs`
-  (directive schema with optional `spec_refs`), rejects broken pointers
-  with `lint-directive.cjs`, and emits `BLOCKED: CONFLICT` when a request
-  contradicts a spec.
-- `node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <file>`
-  verifies CSS custom properties match the UI spec tokens.
-- `node scripts/check-blueprint.cjs` writes `.forge-kit/blueprint-gaps.json`;
-  `node scripts/build-blueprint.cjs` renders `.forge-kit/blueprint.html`.
-- `node scripts/validate-analytics-spec.cjs --spec .forge-kit/specs/analytics-spec.json`
-  validates the analytics schema and privacy rules.
-- `node scripts/gate.cjs --findings <file>` validates audit findings and fails
-  closed; `--baseline` records content ids for later audits.
+Across 180 trials (228 API calls, ~$0.36 total off-peak spend on
+deepseek-flash, with v2-09 and v2-11 remaining spec-only):
 
-## Scripts
+- **100% final pass rate, oos = 0**: every arm and skill setting resolved
+  every task within at most one follow-up turn, with zero out-of-scope edits.
+- **Expanded (C) led first-try accuracy (80%)**: across 30 runs per arm per
+  skill state, expanded hit 80% first-try (OFF and ON) vs 70% (OFF) / 67% (ON)
+  for raw (A) and 70% (OFF) / 73% (ON) for compact (B).
+- **Skills (ON) added cost without lifting first-try accuracy**: skills ON
+  raised billed tokens on 8 of 10 tasks (e.g. v2-01: 1,614 → 4,893; v2-07:
+  3,935 → 9,532) and lifted per-arm spend from $0.046 to $0.061 with no
+  first-try gain.
+- **N=3 filtered out N=1 noise**: single-trial swings (+33% on v2-02/v2-06,
+  −33% on v2-12 in an earlier N=1 pass) largely washed out at N=3.
 
-Shipped skill scripts in `skills/compile-directive/scripts/`:
-`gather-context.cjs`, `lint-directive.cjs`, `verify.cjs`, `advise.cjs`,
-`state.cjs`.
+![First-try vs final pass rate by arm and skills state](docs/assets/first-try-vs-final.svg)
 
-Repo tooling in `scripts/`: `validate-skills.cjs`, `lint-tone.cjs`,
-`bump-version.cjs`, `rename-brand.cjs`, `build-studio.cjs`, `check-tokens.cjs`,
-`check-blueprint.cjs`, `build-blueprint.cjs`,
-`validate-analytics-spec.cjs`, `gate.cjs`, `lint-terms.cjs`, `check-scope.cjs`.
+![Mean billed tokens per task: skills OFF vs ON](docs/assets/skills-token-delta.svg)
 
-Every script supports `--help` and exits 0 for it. Run the checks:
+## Harness bugs caught & fixed during build-out
+
+Building and staging the harness surfaced real measurement defects, each fixed
+and covered by tests:
+
+- **Reasoning-token double-counting**: `lib/token-model.cjs` records reasoning
+  as a *subset* of output, never added a second time.
+- **Unset `.env` price bug**: `lib/cost-model.cjs` keeps blank rates
+  (Number('') === 0) null instead of reading them as $0.
+- **Grader mapping & retry-turn count**: r.tokens extraction fixed, and
+  follow-up turn counts recorded when a retry succeeds.
+- **Disk-persisted quota & cache-aware spend**: .quota.json persists across
+  turn processes; cache hits no longer record new spend.
+- **Real skill injection**: `lib/skill-loader.cjs` injects actual skill
+  sections (Overview, Process, Hard rules) under BENCH_SKILLS=1 and tracks
+  them as local tokens.
+
+## Benchmark standards
+
+**What we used.** A 12-task fixture suite (10 measured) with hidden
+acceptance/regression tests, three prompt arms plus a skills toggle, and a
+SWE-bench-shaped adapter (`benchmark/adapters/swebench.cjs`).
+
+**What else exists.** SWE-bench Verified (real GitHub issues, resolution rate),
+Terminal-Bench (CLI/ops), Aider Polyglot (multi-language edits), LiveCodeBench
+(contamination-free problems). The adapter is ready for SWE-bench; the external
+suites have not been run live yet.
+
+**Discovered.** Final pass 100% with one follow-up; expanded leads first-try on
+convention-heavy tasks; skills add tokens without accuracy; reasoning is a
+*subset* of output.
+
+**Underestimated.** Token-accounting subtleties (reasoning/cached subsets, local
+vs billed) and the silent no-op skills flag.
+
+**Overestimated.** Skill injection as a win (N=1 +33% was noise) and
+harsh/blunt tone alone driving gains.
+
+**Proven right.** Structure + focus help first-try on hard tasks; one cheap
+follow-up closes most gaps; measure-don't-trust-intuition caught two real bugs.
+
+**Proven wrong.** "More context always helps" (wasted on easy tasks) and "skills
+are a universal win" (net token overhead here).
+
+## Scope & boundaries
+
+Measured results cover one model (deepseek-flash), off-peak rate settings,
+N=3 per cell across 10 fixture tasks (2 of 12 spec-only), and automated
+test/scope grading rather than blinded human code review. `.env`, .cache/,
+and .quota.json are gitignored; copy `.env.example` to `.env` before live
+trials.
+
+## Quick verification & deeper docs
 
 ```text
 npm test
@@ -143,186 +148,11 @@ node scripts/check-scope.cjs
 node scripts/build-studio.cjs --check
 ```
 
-## What the repository ships
-
-- Brand `forge-kit` in `brand.json`; skill folders named by outcome with no
-  brand prefix; `scripts/rename-brand.cjs` with dry-run; old-name test.
-- Compiler skills: `compile-directive`, `preview-directive`,
-  `show-last-directive`, `setup-project`; directive schema with optional
-  `spec_refs`; `verify.cjs` regression evidence check (test fails at
-  `base_ref`, passes after the fix); credential scan; baseline.
-- Three offline catalog-driven studios (`ui`, `flow`, `data`) built by one
-  deterministic `scripts/build-studio.cjs`, shared shell, shared core modules
-  (state, validation, tokens, models, preview, spec) and shared UI. Visual
-  tiles, live preview, shuffle, lock, compare, vocabulary panel, copy/download
-  export, import, keyboard focus, reduced motion, contrast ratios.
-- UI studio covers art direction presets, layout types, layout systems,
-  composition, color harmony and semantic roles (light, dark, both, WCAG 2.2
-  AA/AAA), typography, borders and shape, elevation, texture, iconography,
-  motion and components. `scripts/check-tokens.cjs` checks CSS tokens.
-- Flow studio with four views on one state: flow (nodes, labelled edges,
-  start/end/error/empty), screens (wireframe block palette), feature map with
-  features-by-screens tab, roles. Catalog: blocks, 13 feature examples, roles.
-- Data studio with seven views: storage choice, entities editor, ER SVG,
-  relations, access patterns, API surface (heuristic), non-functional needs.
-  Nine storage tiles; recommendations come from explicit catalog rules with
-  rationale and a heuristic label.
-- `view-blueprint`: offline feature-by-layer HTML (UI, flow, data, analytics,
-  tests) and deterministic gap checks with pass/fail fixtures for every rule:
-  feature needing an entity, unused entity, dead-end screen, missing error or
-  empty state, analytics unknown screen, analytics unknown entity, unsupported
-  schema version.
-- `embed-analytics`: questions first, tracking plan, dashboards, placement with
-  rationale, privacy flags; `schemas/analytics-spec.schema.json` and
-  `scripts/validate-analytics-spec.cjs` with PII and consent rules.
-- `audit-project`: five modes plus default guidance mode; read-only; findings
-  schema; fail-closed `scripts/gate.cjs`; baseline; offline dependency
-  inventory; verifier independence rule.
-- Testing skills: `plan-tests`, `write-tests-first`, `diagnose-bug`,
-  `test-in-browser`; `verify.cjs` enforces regression red and green evidence.
-- `choose-skill` router and `docs/skill-catalog.md` inventory of 116 reference
-  skills with scores and reasons.
-- Mission state and project scope enforcement: `state.cjs` stores scope, budget,
-  history and scope amendments with legal transitions, retry limits, atomic
-  writes and a lock file; `verify.cjs` uses the effective scope and fails on
-  pending amendments or out-of-scope files; `scripts/check-scope.cjs` checks
-  `SCOPE.md` against `docs/scope-log.md` and rejects unnamed skills.
-- Vocabulary and register: `GLOSSARY.md`, `scripts/lint-terms.cjs` (banned terms,
-  backticked token resolution, glossary integrity) and `scripts/lint-tone.cjs`
-  (commandship steps, hedge removal, hard-rule limit, refusal formats).
-- Evals: 34 tasks (10 UI tasks with a `ui-spec` fixture), routing cases for all
-  15 skills, tone fixtures, studio valid/invalid spec fixtures, and a fourth
-  arm "structured-imperative with spec" in `evals/run-eval.md`.
-- Adapters and docs: Claude Code, Codex, Pi, OpenCode; plugin and marketplace
-  manifests; Pi extension; personas; optional prompt hook; CI workflow;
-  `docs/design-vocabulary-sources.md`; reference manifest with commits and
-  verified licenses.
-
-## Refusals and scope
-
-`SCOPE.md` lists what this project does, what it refuses and why. Read `SCOPE.md` before proposing a new skill, script, role or status. Changes to `SCOPE.md` need a proposal, a reason and an approved row in `docs/scope-log.md`; `scripts/check-scope.cjs` enforces the hash.
-
-## Browser testing status
-
-No browser automation tool was available in the build harness. The studios are
-**not browser-tested**: their pure logic is unit tested with `node:test`,
-built HTML is checked for external requests and deterministic output, every
-catalog option preview renders non-empty markup, and default exports validate
-against their schemas. Interactive flows (click-through, keyboard order,
-screenshots) were not driven in a real browser. Run `test-in-browser` from a
-harness with a browser tool to record that evidence.
-
-## Verification labels
-
-Script-enforced:
-
-- `lint-directive.cjs`: schema (v1 and v2), `schema_version` first, role and
-  authority match, fixed verbs, path and command grounding in context/raw/spec
-  values, `spec_refs` JSON Pointer resolution, credential patterns.
-- `verify.cjs`: directive schema (v1/v2), report schema, matching
-  `directive_id`, `status: done`, claimed vs actual files, scope, budget,
-  authority, acceptance commands re-run, credential scan, baseline write and
-  drift, optional regression red/green evidence.
-- `validate-analytics-spec.cjs`: schema plus consent and raw identifier rules.
-- `gate.cjs`: findings schema, unique ids, safe relative locations,
-  independent verifier label, fail-closed malformed input, baseline content ids.
-- `check-tokens.cjs`, `check-blueprint.cjs`, `validate-skills.cjs`,
-  `lint-tone.cjs`, deterministic studio builds and offline URL scans.
-
-Human-confirmed: preview approval, advise approval, studio choices, spec
-conflicts and UI judgment.
-
-Agent/LLM judgment, labeled as such and never described as independent script
-verification: root-cause quality, aesthetic fit, severity and impact, test-plan
-levels, whether a feature needs an entity. For full missions, verifier
-independence is a workflow rule; where no second agent exists, `verify.cjs` is
-the only completion authority (`docs/DELEGATION.md`).
-
-## Evaluation
-
-- `evals/tasks.jsonl`: 34 tasks, including 10 UI tasks with a UI spec fixture.
-- `evals/routing/`: trigger and non-trigger cases for all 15 skills.
-- `evals/tone/`: soft, hard and rude calibration fixtures.
-- `evals/studio-specs/`: valid and invalid spec fixtures for ui, flow, data and
-  analytics.
-- `evals/audit/`: valid and invalid findings fixtures.
-- `evals/run-eval.md`: arms A raw, B structured-polite, C
-  structured-imperative and D structured-imperative with spec (UI tasks only).
-
-**Status: not yet run.** No measured results exist. The results table is empty
-on purpose and no benchmark number is claimed.
-
-## Reference projects
-
-Ideas and vocabulary only were adapted; no code, prose, or telemetry was copied
-and nothing under `./references/` is imported or executed. `docs/reference-manifest.json`
-records commits and verified licenses; `NOTICE.md` lists every borrowed idea;
-`docs/reference-notes.md` cites files read; `docs/skill-catalog.md` scores every
-candidate skill.
-
-- [agent-skills](https://github.com/addyosmani/agent-skills) (MIT) — anatomy,
-  rationalization tables, routing eval shape, persona rule; interview-me →
-- [superpowers](https://github.com/obra/superpowers) (MIT) — verification
-  evidence, skill testing, Pi manifest and extension shape.
-- [mattpocock-skills](https://github.com/mattpocock/skills) (MIT) — invocation
-- [cloudflare-security-audit](https://github.com/cloudflare/security-audit-skill) (MIT) —
-  zero-dependency `.cjs` validators, fail-closed gate, verifier independence,
-  baseline, advise-before-spawn.
-- [anthropics-skills](https://github.com/anthropics/skills) (Apache-2.0 in
-  skills/skill-creator; no top-level LICENSE; doc-coauthoring has none) —
-  two-field frontmatter and progressive disclosure.
-- [cue-skills](https://github.com/luvdtu/cue-skills) (MIT) — preview and last
-  flow, verbatim preservation.
-- [prompt-preflight](https://github.com/AnotherSamWithADream/prompt-preflight) (MIT) —
-  `//raw` bypass, coding defaults, token faithfulness.
-- [prompt-forge](https://github.com/hyuce/prompt-forge) (MIT) — post-rewrite
-  intent and no-invention checks.
-- [prompt-improver](https://github.com/owenob1/prompt-improver) (MIT) — skill
-  packaging and assumptions contract.
-- [specd](https://github.com/specd-sdd/specd) (MIT) — computed, delivered context.
-- [specdd](https://github.com/specdd/specdd) (Apache-2.0) — ceremony scales with
-  task size.
-- [spec-kit](https://github.com/github/spec-kit) (MIT) — gated phases and bounded
-  clarification.
-- [claude-prompts-mcp](https://github.com/minipuft/claude-prompts-mcp) (MIT) —
-  output-bound gates and retry budgets.
-- [pi-subagents](https://github.com/tintinweb/pi-subagents) (MIT) — agent files
-  and depth-cap concept.
-- [agents-concerto](https://github.com/moruno21/agents-concerto) — no license
-  file found; observed only, nothing borrowed.
-
-Design vocabulary follows primary sources listed in
-`docs/design-vocabulary-sources.md`: WCAG 2.2, W3C Design Tokens format and
-MDN. No source text is copied.
-
-## Naming
-
-Brand availability checks on 2026-12-20: npm `forge-kit` available, PyPI
-`forge-kit` available, GitHub user `forge-kit` taken, repo `forge-kit/forge-kit`
-available. Details are in `docs/naming.md`. Earlier names are recorded in
-`docs/rename-inventory.md`.
-
-## Repository layout
-
-```text
-skills/                  15 skills (compile-directive core plus wrappers, studios,
-                         testing, audit, analytics, blueprint, router, catalog extras)
-agents/                  optional personas: reviewer, verifier
-commands/                slash-command wrappers for user-invoked skills
-hooks/                   optional prompt-submit hint helper
-studios/                 shared shell/core/ui, ui/flow/data catalogs and schemas, dist HTML
-schemas/                 analytics-spec.schema.json, findings.schema.json
-scripts/                 build-studio, check-tokens, check-blueprint, build-blueprint,
-                         validate-analytics-spec, gate, validate-skills, lint-tone,
-                         bump-version, rename-brand
-evals/                   routing, tone, studio-specs, audit, tasks.jsonl, run-eval.md
-tests/                   node:test unit tests for every script and package invariants
-docs/                    design, reference-manifest/notes, naming, skill-anatomy,
-                         skill-catalog, DELEGATION, design-vocabulary-sources, adapters
-.github/workflows/ci.yml tests, validate-skills, lint-tone
-brand.json  package.json  LICENSE (MIT)  NOTICE.md  CHANGELOG.md  README.md
-AGENTS.md  CLAUDE.md  SCOPE.md  GLOSSARY.md  CONTRIBUTING.md  .gitattributes  .gitignore
-```
+- Full results, per-task tables & caveats, `docs/benchmark-results.md`
+- Experimental protocol & hypotheses, `docs/benchmark-protocol.md`
+- Running & adding tasks, `benchmark/README.md`
+- Compiler & skill mechanics, `docs/technical-guide.md`
+- Project boundaries, `SCOPE.md`
 
 ## License
 

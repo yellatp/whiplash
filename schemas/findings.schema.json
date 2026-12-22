@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "urn:forge-kit:findings:1",
-  "title": "forge-kit audit findings",
+  "$id": "urn:whiplash:findings:1",
+  "title": "whiplash audit findings",
   "description": "Findings are leads, not proof. Each carries a source label and a verdict.",
   "type": "object",
   "additionalProperties": false,

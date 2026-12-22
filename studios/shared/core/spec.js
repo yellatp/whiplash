@@ -7,11 +7,11 @@
         require('./tokens.js'),
         require('./models.js')
       )
-    : root.FK || {};
+    : root.WH || {};
   const api = factory(deps);
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (FK) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (WH) {
   'use strict';
 
   function buildSpec(studio, state, catalog, options) {
@@ -26,7 +26,7 @@
         created_at: createdAt,
         selections: values,
       };
-      base.tokens = FK.deriveTokens(values, catalog || { dimensions: [] });
+      base.tokens = WH.deriveTokens(values, catalog || { dimensions: [] });
       return base;
     }
     if (studio === 'flow') {
@@ -51,7 +51,7 @@
         apiStyle: custom.apiStyle || 'REST',
         nonFunctional: custom.nonFunctional || {},
       };
-      selections.recommendation = FK.recommendStorage(selections, catalog || { rules: [] });
+      selections.recommendation = WH.recommendStorage(selections, catalog || { rules: [] });
       return {
         schema_version: 1,
         studio: 'data',

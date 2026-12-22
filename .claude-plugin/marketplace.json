@@ -1,12 +1,12 @@
 {
-  "name": "forge-kit",
-  "description": "Development marketplace for the forge-kit prompt compiler.",
+  "name": "whiplash",
+  "description": "Development marketplace for the whiplash prompt compiler.",
   "owner": {
-    "name": "forge-kit contributors"
+    "name": "whiplash contributors"
   },
   "plugins": [
     {
-      "name": "forge-kit",
+      "name": "whiplash",
       "version": "0.2.0",
       "description": "Compile, preview, execute and verify coding requests as grounded directives.",
       "source": "./",

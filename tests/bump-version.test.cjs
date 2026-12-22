@@ -16,7 +16,7 @@ function run(args) {
 }
 
 function withFixture(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-bump-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-bump-'));
   try {
     fs.writeFileSync(
       path.join(dir, 'package.json'),
@@ -101,7 +101,7 @@ test('invalid spec and missing package fail', () => {
     const bad = run(['--root', dir, 'nonsense-version']);
     assert.notEqual(bad.status, 0);
   });
-  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-bump-empty-'));
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-bump-empty-'));
   try {
     const missing = run(['--root', empty]);
     assert.notEqual(missing.status, 0);

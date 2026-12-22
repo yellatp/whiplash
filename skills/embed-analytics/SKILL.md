@@ -10,7 +10,7 @@ Define the analytics questions, tracking plan and dashboards in `analytics-spec.
 ## Overview
 
 Turn product questions into a vendor-neutral tracking plan and dashboard
-definitions under `.forge-kit/specs/analytics-spec.json`. The skill covers the
+definitions under `.whiplash/specs/analytics-spec.json`. The skill covers the
 analytics UI and the event instrumentation that feeds it. The builder role
 implements the UI from the spec; provider choice and keys stay with the user.
 
@@ -32,7 +32,7 @@ implements the UI from the spec; provider choice and keys stay with the user.
 ## Process
 
 1. READ the saved specs. Load any saved `ui-spec.json`, `flow-spec.json` and
-   `data-spec.json` from `.forge-kit/specs/`. Note the screens and entities that
+   `data-spec.json` from `.whiplash/specs/`. Note the screens and entities that
    exist and the UI tokens for styling.
 2. DEFINE product questions first. List the questions the user wants answered and
    the decision each drives. Add no chart before its question exists.
@@ -47,11 +47,11 @@ implements the UI from the spec; provider choice and keys stay with the user.
    `raw_identifiers_allowed` and `consent_required`. Flag every PII event and
    property with `consent_required: true`; no raw identifiers in event
    properties unless the spec flags them and the user approves.
-7. SAVE the analytics spec. Save `.forge-kit/specs/analytics-spec.json`. The schema
+7. SAVE the analytics spec. Save `.whiplash/specs/analytics-spec.json`. The schema
    is `schemas/analytics-spec.schema.json`; validate with:
 
    ```text
-   node scripts/validate-analytics-spec.cjs --spec .forge-kit/specs/analytics-spec.json
+   node scripts/validate-analytics-spec.cjs --spec .whiplash/specs/analytics-spec.json
    ```
 
    Checkpoint: exit 0.

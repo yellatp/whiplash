@@ -4,7 +4,7 @@
   "trigger": {
     "positive": [
       {
-        "prompt": "Set up forge-kit in this repo",
+        "prompt": "Set up whiplash in this repo",
         "top_k": 1
       },
       {
@@ -12,11 +12,11 @@
         "top_k": 1
       },
       {
-        "prompt": "/forge-kit:setup-project",
+        "prompt": "/whiplash:setup-project",
         "top_k": 1
       },
       {
-        "prompt": "Add .forge-kit to gitignore and check the scripts",
+        "prompt": "Add .whiplash to gitignore and check the scripts",
         "top_k": 1
       },
       {

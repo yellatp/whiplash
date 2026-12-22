@@ -24,7 +24,7 @@ function git(cwd, args) {
 }
 
 function withTemp(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-gather-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-gather-'));
   try {
     return fn(dir);
   } finally {

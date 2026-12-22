@@ -1,0 +1,6 @@
+{
+  "name": "whiplash",
+  "tagline": "Harsh commands. Decisive execution.",
+  "specs_dir": ".whiplash/specs",
+  "state_dir": ".whiplash"
+}

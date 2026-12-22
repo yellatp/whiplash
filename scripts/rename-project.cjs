@@ -4,9 +4,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const HELP = `Usage: rename-brand.cjs [--dry-run] [--root <dir>] [--json]
+const HELP = `Usage: rename-project.cjs [--dry-run] [--root <dir>] [--json]
 
-Read brand.json and rename legacy brand and skill tokens across the repository:
+Read project.json and rename legacy brand and skill tokens across the repository:
 content, directories, commands, plugin manifests and docs. Skips ./references/,
 ./.git/, CHANGELOG.md and docs/rename-inventory.md. --dry-run prints the change list
 without writing.`;
@@ -21,7 +21,7 @@ const LEGACY_ENV = ['ED', 'ICT_'].join('');
 const LEGACY_CAMEL = ['ed', 'ict', 'Skill'].join('');
 const LEGACY_CAMEL_TITLE = ['Ed', 'ict', 'Skill'].join('');
 
-const SKIP_FIRST = new Set(['.git', 'node_modules', '.forge-kit']);
+const SKIP_FIRST = new Set(['.git', 'node_modules', '.whiplash']);
 const SKIP_FILES = new Set(['CHANGELOG.md', 'docs/rename-inventory.md']);
 
 const NEW_NAMES = {
@@ -74,9 +74,9 @@ function transformContent(text, brand) {
   out = out.split(LEGACY_LAST).join(NEW_NAMES.last);
   out = out.split(LEGACY_SETUP).join(NEW_NAMES.setup);
 
-  out = out.split(LEGACY_CAMEL).join('forgeKit');
-  out = out.split(LEGACY_CAMEL_TITLE).join('ForgeKit');
-  out = out.replace(new RegExp(LEGACY_ENV, 'g'), 'FORGE_KIT_');
+  out = out.split(LEGACY_CAMEL).join('whiplash');
+  out = out.split(LEGACY_CAMEL_TITLE).join('Whiplash');
+  out = out.replace(new RegExp(LEGACY_ENV, 'g'), 'WHIPLASH_');
 
   out = out.split(LEGACY_STATE).join(brand.state_dir);
   out = out.replace(new RegExp(`a ${LEGACY_WORD}al command compiler`, 'gi'), brand.tagline);
@@ -204,13 +204,13 @@ function main() {
   }
   let brand;
   try {
-    brand = JSON.parse(fs.readFileSync(path.join(args.root, 'brand.json'), 'utf8'));
+    brand = JSON.parse(fs.readFileSync(path.join(args.root, 'project.json'), 'utf8'));
     if (!brand.name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brand.name)) {
-      throw new Error('brand.json name must be lowercase kebab-case');
+      throw new Error('project.json name must be lowercase kebab-case');
     }
-    if (!brand.state_dir) throw new Error('brand.json state_dir is required');
+    if (!brand.state_dir) throw new Error('project.json state_dir is required');
   } catch (error) {
-    process.stderr.write(`invalid brand.json: ${error.message}\n`);
+    process.stderr.write(`invalid project.json: ${error.message}\n`);
     return 2;
   }
   const result = apply(args.root, brand, args.dryRun);

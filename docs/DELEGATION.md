@@ -37,7 +37,7 @@ Every verdict names its source:
 
 ## Worktrees
 
-`full` missions work in `git worktree add ../.forge-kit-wt/<id>`. One writer per
+`full` missions work in `git worktree add ../.whiplash-wt/<id>`. One writer per
 worktree. Merge only after `verify.cjs` exits 0 and the human approves the
 merge. Cleanup happens only after the mission reaches a terminal state.
 

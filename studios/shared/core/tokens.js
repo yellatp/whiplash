@@ -1,8 +1,8 @@
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
-  const deps = isNode ? require('./state.js') : root.FK || {};
+  const deps = isNode ? require('./state.js') : root.WH || {};
   const api = factory(deps);
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (stateApi) {
   'use strict';

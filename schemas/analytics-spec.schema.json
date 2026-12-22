@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "urn:forge-kit:analytics-spec:1",
-  "title": "forge-kit analytics spec",
+  "$id": "urn:whiplash:analytics-spec:1",
+  "title": "whiplash analytics spec",
   "description": "Vendor-neutral tracking plan and dashboard definitions. Privacy rules are enforced by scripts/validate-analytics-spec.cjs.",
   "type": "object",
   "additionalProperties": false,

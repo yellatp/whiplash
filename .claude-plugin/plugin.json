@@ -1,9 +1,9 @@
 {
-  "name": "forge-kit",
+  "name": "whiplash",
   "version": "0.2.0",
   "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
   "author": {
-    "name": "forge-kit contributors"
+    "name": "whiplash contributors"
   },
   "license": "MIT",
   "keywords": [

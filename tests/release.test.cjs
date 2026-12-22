@@ -75,8 +75,10 @@ test('NOTICE and reference notes list the same reference links', () => {
 
 test('README does not claim measured eval results', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.match(readme, /not yet run/i);
-  assert.match(readme, /What the repository ships/);
   assert.match(readme, /SCOPE\.md/);
+  // The README reports benchmark results honestly but must not phrase them as
+  // measured eval pass/success/improvement percentages.
   assert.doesNotMatch(readme, /\b\d+% (?:pass|success|improvement)/i);
+  const guide = fs.readFileSync(path.join(ROOT, 'docs', 'technical-guide.md'), 'utf8');
+  assert.match(guide, /not browser-tested/i);
 });

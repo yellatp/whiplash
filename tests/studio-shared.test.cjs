@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'build-studio.cjs');
 
 function makeFixtureRoot() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-studio-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-studio-'));
   fs.cpSync(path.join(ROOT, 'studios', 'shared'), path.join(dir, 'studios', 'shared'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'studios', 'ui', 'catalog'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'studios', 'ui', 'schema'), { recursive: true });
@@ -61,7 +61,7 @@ test('build is deterministic and --check detects drift', () => {
     const b = fs.readFileSync(path.join(out2, 'ui-studio.html'));
     assert.ok(a.equals(b), 'build output differs between runs');
     const html = a.toString('utf8');
-    assert.ok(html.includes('window.FK_STUDIO = "ui"'));
+    assert.ok(html.includes('window.WH_STUDIO = "ui"'));
     assert.ok(html.includes('Alpha'));
     assert.ok(!html.includes('__BOOT__'));
     const check = run(['--root', dir, '--studio', 'ui', '--out-dir', out1, '--check']);
@@ -90,17 +90,17 @@ test('built HTML has no external requests outside schema ids', () => {
 });
 
 test('shared core exposes validate, state, tokens, preview and spec helpers', () => {
-  const FK = {};
+  const WH = {};
   const req = (name) => require(path.join(ROOT, 'studios', 'shared', 'core', name));
   for (const name of ['validate.js', 'state.js', 'tokens.js', 'models.js', 'preview.js', 'spec.js']) {
-    Object.assign(FK, req(name));
+    Object.assign(WH, req(name));
   }
-  assert.equal(typeof FK.validateSchema, 'function');
-  assert.equal(typeof FK.createState, 'function');
-  assert.equal(typeof FK.deriveTokens, 'function');
-  assert.equal(typeof FK.renderPreview, 'function');
-  assert.equal(typeof FK.buildSpec, 'function');
-  assert.ok(FK.contrastRatio('#000000', '#ffffff') > 20);
-  const markup = FK.renderPreview({ type: 'swatch', color: '#123456' }, 'Tile');
+  assert.equal(typeof WH.validateSchema, 'function');
+  assert.equal(typeof WH.createState, 'function');
+  assert.equal(typeof WH.deriveTokens, 'function');
+  assert.equal(typeof WH.renderPreview, 'function');
+  assert.equal(typeof WH.buildSpec, 'function');
+  assert.ok(WH.contrastRatio('#000000', '#ffffff') > 20);
+  const markup = WH.renderPreview({ type: 'swatch', color: '#123456' }, 'Tile');
   assert.ok(markup.includes('<span'));
 });

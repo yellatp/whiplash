@@ -104,7 +104,7 @@ function buildBlueprintHtml(specsDir) {
   const present = Object.entries(specs)
     .filter(([key, value]) => !key.endsWith('Path') && value !== null)
     .map(([key]) => key);
-  const title = 'forge-kit blueprint';
+  const title = 'whiplash blueprint';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -131,7 +131,7 @@ td.no { color: var(--muted); }
 <body>
 <main>
 <h1>${title}</h1>
-<p class="muted">Offline overview rendered from .forge-kit/specs. Present specs: ${escapeHtml(present.join(', ') || 'none')}. No network requests.</p>
+<p class="muted">Offline overview rendered from .whiplash/specs. Present specs: ${escapeHtml(present.join(', ') || 'none')}. No network requests.</p>
 <div class="card">
 <h2>Feature by layer</h2>
 <table>
@@ -150,7 +150,7 @@ ${gapList}
 }
 
 function parseArgs(argv) {
-  const args = { help: false, specs: '.forge-kit/specs', out: null };
+  const args = { help: false, specs: '.whiplash/specs', out: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') args.help = true;

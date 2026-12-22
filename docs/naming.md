@@ -1,37 +1,43 @@
 # Naming decision
 
-## Brand: forge-kit
+## Project name: whiplash
 
-`brand.json` declares:
+The name is an homage to the 2014 film *Whiplash*. The header image
+(`assets/whiplash.png`) is an iconic frame from the film and is the visual
+inspiration for the project: precision demanded under pressure, no soft
+phrasing. The image is an identity asset only; no film text or code is copied.
+
+`project.json` declares:
 
 ```json
 {
-  "name": "forge-kit",
-  "tagline": "Forged in real builds. Lean by design.",
-  "specs_dir": ".forge-kit/specs",
-  "state_dir": ".forge-kit"
+  "name": "whiplash",
+  "tagline": "Harsh commands. Decisive execution.",
+  "specs_dir": ".whiplash/specs",
+  "state_dir": ".whiplash"
 }
 ```
 
-Read-only availability checks on 2026-12-20:
+Read-only availability checks on 2026-12-20 (carried over from the forge-kit
+name decision; re-verify for whiplash before any publish):
 
 | Target | Result |
 |---|---|
-| npm `forge-kit` | available (404) |
-| PyPI `forge-kit` | available (404) |
-| GitHub user `forge-kit` | taken (account exists) |
-| GitHub repo `forge-kit/forge-kit` | available (404) |
+| npm `whiplash` | not re-verified |
+| PyPI `whiplash` | not re-verified |
+| GitHub user `whiplash` | not re-verified |
+| GitHub repo yellatp/whiplash | exists (owner repository, remote of record) |
 
-The name is available on npm and PyPI, so the owner decision gate is not
-triggered. The GitHub account name exists, so a future public repository needs
-an owner account other than `forge-kit` or the owner's own account; the repo
-name `forge-kit/forge-kit` is unclaimed. Nothing was registered or published.
+The owner repository is https://github.com/yellatp/whiplash.git, which is the
+git remote of this repository. npm and PyPI availability has not been
+re-checked for the whiplash name; do not claim availability until it is
+measured. Nothing was registered or published.
 
 ## Skill naming
 
 Skill folder names describe the outcome: verb-first, lowercase-hyphen, at most
-three words, no brand prefix and no -skill suffix. The brand appears in the
-plugin manifests, README, command namespace and `brand.json`.
+three words, no name prefix and no -skill suffix. The name appears in the
+plugin manifests, README, command namespace and `project.json`.
 
 | New folder | Invocation |
 |---|---|
@@ -53,14 +59,14 @@ plugin manifests, README, command namespace and `brand.json`.
 
 Earlier folder names are recorded in `docs/rename-inventory.md`.
 
-Command namespace examples: `/forge-kit:compile-directive`,
-`/forge-kit:preview-directive`, `/forge-kit:show-last-directive`,
-`/forge-kit:setup-project`. Hosts without namespacing use the plain skill name
+Command namespace examples: `/whiplash:compile-directive`,
+`/whiplash:preview-directive`, `/whiplash:show-last-directive`,
+`/whiplash:setup-project`. Hosts without namespacing use the plain skill name
 from the table. The old folder names remain only in `CHANGELOG.md` and the
 historical inventory in `docs/rename-inventory.md`.
 
 ## Rename tool
 
-`scripts/rename-brand.cjs` reads `brand.json`, rewrites legacy brand and skill
+`scripts/rename-project.cjs` reads `project.json`, rewrites legacy name and skill
 tokens in content and paths, skips `./references/`, `.git/`, `CHANGELOG.md` and
 `docs/rename-inventory.md`, and supports `--dry-run` and `--json`.

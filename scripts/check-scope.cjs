@@ -58,14 +58,14 @@ function scopeCheck(root) {
   });
 
   const inScope = section(text, 'In scope') || '';
-  let brand = {};
+  let project = {};
   try {
-    brand = JSON.parse(fs.readFileSync(path.join(root, 'brand.json'), 'utf8'));
+    project = JSON.parse(fs.readFileSync(path.join(root, 'project.json'), 'utf8'));
   } catch (_) {
-    brand = {};
+    project = {};
   }
-  const stateDir = (brand.state_dir || '.forge-kit').replace(/\/+$/, '');
-  const specsDir = (brand.specs_dir || '.forge-kit/specs').replace(/\/+$/, '');
+  const stateDir = (project.state_dir || '.whiplash').replace(/\/+$/, '');
+  const specsDir = (project.specs_dir || '.whiplash/specs').replace(/\/+$/, '');
   const skillsDir = path.join(root, 'skills');
   const skillNames = fs.existsSync(skillsDir)
     ? fs.readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)

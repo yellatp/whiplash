@@ -1,6 +1,6 @@
 ---
 name: compile-directive
-description: Compile a messy coding request into a short, imperative, verifiable directive grounded in repository facts, then preview, execute and verify it. Use when the user runs /forge-kit:compile-directive for a multi-action, vague, or risky coding task. Do not use for questions, discussion, or single named edits.
+description: Compile a messy coding request into a short, imperative, verifiable directive grounded in repository facts, then preview, execute and verify it. Use when the user runs /whiplash:compile-directive for a multi-action, vague, or risky coding task. Do not use for questions, discussion, or single named edits.
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
 - Multi-action requests ("add X and fix Y").
 - Vague symptoms ("checkout is wrong sometimes").
 - Risky changes: schema, auth, payments, infra, data deletion, multiple subsystems.
-- Explicit commands `/forge-kit:compile-directive`, `/forge-kit:preview-directive`, `/forge-kit:show-last-directive`, `/forge-kit:setup-project`.
+- Explicit commands `/whiplash:compile-directive`, `/whiplash:preview-directive`, `/whiplash:show-last-directive`, `/whiplash:setup-project`.
 
 ## When not to use
 
@@ -31,10 +31,10 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
 
 | Command | Behavior |
 |---|---|
-| `/forge-kit:compile-directive <request>` | Compile, lint, preview, wait for `go`, execute, verify. |
-| `/forge-kit:preview-directive <request>` | Compile, lint, show only. Never executes. |
-| `/forge-kit:show-last-directive` | Print `.forge-kit/last-directive.json` as Markdown. |
-| `/forge-kit:setup-project` | One-time repository setup. |
+| `/whiplash:compile-directive <request>` | Compile, lint, preview, wait for `go`, execute, verify. |
+| `/whiplash:preview-directive <request>` | Compile, lint, show only. Never executes. |
+| `/whiplash:show-last-directive` | Print `.whiplash/last-directive.json` as Markdown. |
+| `/whiplash:setup-project` | One-time repository setup. |
 
 ## Process
 
@@ -46,7 +46,7 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
    - Multi-action, vague symptom or risk: continue. Risk means schema, auth,
      payments, infra, data deletion or multiple subsystems; set `full`.
 3. GATHER context. Run `node scripts/gather-context.cjs "<user message>"` and save
-   stdout to `.forge-kit/context.json`. Checkpoint: valid JSON.
+   stdout to `.whiplash/context.json`. Checkpoint: valid JSON.
 4. PICK the role. Pick the first match:
    - find, explain or diagnose without a change: `investigator`
    - test, verify or review a finished change: `qa`
@@ -60,18 +60,18 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
    contradicting it. On conflict, output
    `BLOCKED: CONFLICT <spec field> vs <request>. Confirm which governs.` and
    stop. UI acceptance adds
-   `node scripts/check-tokens.cjs --spec .forge-kit/specs/ui-spec.json --css <css-file>`
+   `node scripts/check-tokens.cjs --spec .whiplash/specs/ui-spec.json --css <css-file>`
    when a UI spec and CSS token file exist. Output one directive JSON object,
    `BLOCKED: MISSING <field>. Supply <field> and re-run.`, or one clarifying question
    when two incompatible readings exist.
-6. VALIDATE the directive. Save `.forge-kit/directive.json`, then run
-   `node scripts/lint-directive.cjs --directive .forge-kit/directive.json --context .forge-kit/context.json --raw "<user message>"`.
+6. VALIDATE the directive. Save `.whiplash/directive.json`, then run
+   `node scripts/lint-directive.cjs --directive .whiplash/directive.json --context .whiplash/context.json --raw "<user message>"`.
    Resolve every failure before preview; output `BLOCKED` when grounding fails.
-   Copy the passing file to `.forge-kit/last-directive.json`. Register the mission
+   Copy the passing file to `.whiplash/last-directive.json`. Register the mission
    with `node scripts/state.cjs new ...` when state is used. Checkpoint: lint
    exit 0.
 7. PREVIEW the directive. For `full`, run
-   `node scripts/advise.cjs --directive .forge-kit/directive.json` and get user
+   `node scripts/advise.cjs --directive .whiplash/directive.json` and get user
    approval for the plan, agent count, scope and questions before spawning any
    agent. Render the preview from `schemas/directive.md`. For `standard` and
    `full`, end with `Reply "go" to execute, or edit/reject.` and wait for `go`
@@ -79,14 +79,14 @@ attached, and let `scripts/verify.cjs` decide whether the work is done.
    mission, ask the user to commit or stash first. Checkpoint: approval recorded.
 8. EXECUTE the approved directive. Pass the directive JSON, `RAW_INTENT` and context facts to the
    executor. Follow `RAW_INTENT` over the directive on conflict and report the
-   conflict. Use a git worktree for `full`: `git worktree add ../.forge-kit-wt/<id>`.
+   conflict. Use a git worktree for `full`: `git worktree add ../.whiplash-wt/<id>`.
    Keep depth at 2: roles never invoke roles and personas never invoke personas.
    For `full` work, the verifier is never the agent that did the work. Where the
    harness cannot spawn a second agent, `verify.cjs` is the only completion
    authority (see `docs/DELEGATION.md`).
-9. VERIFY the result. Write `.forge-kit/report.json` per `schemas/report.md`, then run
+9. VERIFY the result. Write `.whiplash/report.json` per `schemas/report.md`, then run
    `node scripts/verify.cjs --root .`. Exit 0 means done and writes
-   `.forge-kit/baseline.json`. On failure, retry once using the failure list.
+   `.whiplash/baseline.json`. On failure, retry once using the failure list.
    After a second failure, stop and report what was tried, the verifier output
    and the decision the human needs.
 10. UPDATE mission state. Set the mission to `verified` on exit 0, or `failed` after
@@ -130,7 +130,7 @@ The full table is in `references/anti-rationalization.md`.
 - Script-enforced: `lint-directive.cjs` exit 0 (schema, grounding, secrets);
   `verify.cjs` exit 0 (report schema, claimed vs actual files, scope, budget,
   authority, re-run acceptance commands, credential scan); baseline written to
-  `.forge-kit/baseline.json` and compared on later runs.
+  `.whiplash/baseline.json` and compared on later runs.
 - Human checkpoint: `advise.cjs` approval for `full`; preview approval for
   `standard` and `full`.
 - Judgment, not script-enforced: root-cause quality and non-command acceptance

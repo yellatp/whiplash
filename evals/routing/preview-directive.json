@@ -12,7 +12,7 @@
         "top_k": 1
       },
       {
-        "prompt": "/forge-kit:preview-directive refactor the settings page",
+        "prompt": "/whiplash:preview-directive refactor the settings page",
         "top_k": 1
       },
       {

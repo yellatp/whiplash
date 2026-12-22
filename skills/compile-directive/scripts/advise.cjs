@@ -32,7 +32,7 @@ function buildAdvice(directive) {
     `Executor (${directive.role}, authority ${directive.authority}) receives the directive, RAW_INTENT and context facts.`,
   ];
   if (full) {
-    plan.push(`Create git worktree ../.forge-kit-wt/${directive.directive_id} before any edit (full mission).`);
+    plan.push(`Create git worktree ../.whiplash-wt/${directive.directive_id} before any edit (full mission).`);
   }
   plan.push(
     `Apply ${actions.length} action(s) inside ${scopeIn.length} scope pattern(s); budget ${budget.max_files_changed} file(s) and ${budget.max_retries} retry.`
@@ -50,7 +50,7 @@ function buildAdvice(directive) {
   ];
   if (full) {
     questions.push(
-      `Approve work in git worktree ../.forge-kit-wt/${directive.directive_id}?`
+      `Approve work in git worktree ../.whiplash-wt/${directive.directive_id}?`
     );
   }
   questions.push(
@@ -112,7 +112,7 @@ function main() {
   }
   const root = path.resolve(args.root);
   const directivePath =
-    args.directive || path.join(root, '.forge-kit', 'directive.json');
+    args.directive || path.join(root, '.whiplash', 'directive.json');
   let directive;
   try {
     directive = loadJson(directivePath, 'directive');

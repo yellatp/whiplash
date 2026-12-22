@@ -9,7 +9,7 @@ Build and maintain these. Nothing else.
 - **Compile requests into directives:** `compile-directive`, `preview-directive`, `show-last-directive`, `setup-project`. Reason: the directive is the contract the agent works under, and the human reads it before anything runs.
 - **Verify completion with scripts:** `verify.cjs`, `lint-directive.cjs`, `gate.cjs`. Reason: an agent's claim of success is not proof.
 - **Three roles:** `investigator` (read-only), `builder` (scoped write), `qa` (test-only). Reason: each role has one authority level, and the boundaries stay clear.
-- **Design studios:** `design-ui-studio`, `design-flow-studio`, `design-data-studio`, with JSON specs under `.forge-kit/specs/`. Reason: the user chooses structure and style before code exists.
+- **Design studios:** `design-ui-studio`, `design-flow-studio`, `design-data-studio`, with JSON specs under `.whiplash/specs/`. Reason: the user chooses structure and style before code exists.
 - **Blueprint viewer:** `view-blueprint` and `scripts/check-blueprint.cjs`. Reason: the whole application is visible across layers, with gaps listed, before work starts.
 - **Spec references in directives:** `SPEC_REFS` and `scripts/check-tokens.cjs`. Reason: generated work follows the user's chosen specs, and conflicts block the request.
 - **Analytics embedding:** `embed-analytics` with its schema and validator. Reason: analytics UI and event instrumentation need a tracked plan and consent rules.
@@ -43,7 +43,7 @@ Refuse these. Do not build them. Do not accept them as side effects of another c
 
 - **Telemetry and network calls from shipped scripts and studios.** Reason: offline use is a feature, and auditability requires no hidden egress.
 - **Analytics provider SDK integration.** Reason: provider choice and keys belong to the user.
-- **Uploading specs anywhere.** Reason: specs stay local under `.forge-kit/specs/`.
+- **Uploading specs anywhere.** Reason: specs stay local under `.whiplash/specs/`.
 - **Publishing and pushing.** Reason: release actions stay with the owner.
 - **Agent spawning in `advise.cjs`.** Reason: advice asks the human first and starts nothing.
 - **Automatic worktree creation or cleanup.** Reason: checkouts are the human's decision, so the worktree command stays an explicit step.

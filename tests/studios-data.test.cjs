@@ -12,12 +12,12 @@ const STUDIO = path.join(ROOT, 'studios', 'data');
 const SCRIPTS = path.join(ROOT, 'scripts');
 
 function loadFK() {
-  const FK = {};
+  const WH = {};
   const base = path.join(ROOT, 'studios', 'shared', 'core');
   for (const name of ['validate.js', 'state.js', 'tokens.js', 'models.js', 'preview.js', 'spec.js']) {
-    Object.assign(FK, require(path.join(base, name)));
+    Object.assign(WH, require(path.join(base, name)));
   }
-  return FK;
+  return WH;
 }
 
 function loadCatalog() {
@@ -26,10 +26,10 @@ function loadCatalog() {
 }
 
 function defaultSpec() {
-  const FK = loadFK();
+  const WH = loadFK();
   const catalog = loadCatalog();
-  const state = FK.createState(catalog, 'data');
-  return { FK, catalog, state, spec: FK.buildSpec('data', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
+  const state = WH.createState(catalog, 'data');
+  return { WH, catalog, state, spec: WH.buildSpec('data', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
 }
 
 test('data catalog has nine storage choices, field types and ruled recommendations', () => {
@@ -56,39 +56,39 @@ test('data catalog has nine storage choices, field types and ruled recommendatio
 });
 
 test('default data export validates and recommendation carries rationale and heuristic label', () => {
-  const { FK, catalog, spec } = defaultSpec();
+  const { WH, catalog, spec } = defaultSpec();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'data-spec.schema.json'), 'utf8'));
-  assert.deepEqual(FK.validateSchema(schema, spec), []);
+  assert.deepEqual(WH.validateSchema(schema, spec), []);
   assert.equal(spec.studio, 'data');
   assert.equal(spec.selections.recommendation.heuristic, true);
   assert.ok(spec.selections.recommendation.rule_id);
   assert.match(spec.selections.recommendation.rationale, /Rule:/);
-  const writeOnly = FK.recommendStorage(
+  const writeOnly = WH.recommendStorage(
     { accessPatterns: [{ name: 'append event', kind: 'write', frequency: 'high' }] },
     catalog
   );
   assert.equal(writeOnly.storage, 'queue');
   assert.equal(writeOnly.rule_id, 'write-high-queue');
   assert.equal(writeOnly.heuristic, true);
-  const api = FK.deriveApiSurface(spec.selections);
+  const api = WH.deriveApiSurface(spec.selections);
   assert.equal(api.heuristic, true);
   assert.ok(api.endpoints.length > 0);
-  const layout = FK.erLayout(spec.selections.entities);
+  const layout = WH.erLayout(spec.selections.entities);
   assert.equal(layout.length, 2);
   assert.ok(layout[0].x >= 0);
 });
 
 test('data fixtures validate and reject as expected', () => {
-  const FK = loadFK();
+  const WH = loadFK();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'data-spec.schema.json'), 'utf8'));
   const valid = JSON.parse(fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'data', 'valid.json'), 'utf8'));
   const invalid = JSON.parse(fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'data', 'invalid.json'), 'utf8'));
-  assert.deepEqual(FK.validateSchema(schema, valid), []);
-  assert.ok(FK.validateSchema(schema, invalid).length > 0);
+  assert.deepEqual(WH.validateSchema(schema, valid), []);
+  assert.ok(WH.validateSchema(schema, invalid).length > 0);
 });
 
 test('built data studio contains seven views and no external requests', () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-data-build-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-data-build-'));
   try {
     const build = spawnSync(process.execPath, [path.join(SCRIPTS, 'build-studio.cjs'), '--studio', 'data', '--out-dir', out], { encoding: 'utf8' });
     assert.equal(build.status, 0, build.stderr);

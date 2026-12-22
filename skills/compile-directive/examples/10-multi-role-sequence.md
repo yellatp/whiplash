@@ -55,7 +55,7 @@ find out why checkout is slow and fix it
   "budget": {"max_files_changed": 0, "max_retries": 1},
   "acceptance": [
     "Report ranks confirmed findings with evidence, separate from hypotheses, or states none was found and what was ruled out",
-    "git status shows no changes outside .forge-kit/"
+    "git status shows no changes outside .whiplash/"
   ],
   "acceptance_commands": [],
   "assumptions": []
@@ -65,7 +65,7 @@ find out why checkout is slow and fix it
 Stop here. No builder directive is emitted until this one runs and a report
 exists.
 
-## Step 2 — investigator report (`.forge-kit/report.json`)
+## Step 2 — investigator report (`.whiplash/report.json`)
 
 ```json
 {

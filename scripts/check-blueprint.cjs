@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const HELP = `Usage: check-blueprint.cjs [--specs <dir>] [--out <file>] [--fail-on-gaps]
 
-Run deterministic blueprint gap checks over .forge-kit/specs and write
+Run deterministic blueprint gap checks over .whiplash/specs and write
 blueprint-gaps.json. Reads any subset of ui-spec.json, flow-spec.json,
 data-spec.json and analytics-spec.json. Reports gaps; never auto-fixes.
 Exit 0 when the report is written, 1 only with --fail-on-gaps and gaps found.`;
@@ -201,7 +201,7 @@ function checkGaps(specs) {
 }
 
 function parseArgs(argv) {
-  const args = { help: false, failOnGaps: false, specs: '.forge-kit/specs', out: null };
+  const args = { help: false, failOnGaps: false, specs: '.whiplash/specs', out: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') args.help = true;

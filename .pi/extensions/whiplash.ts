@@ -1,10 +1,10 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const REMINDER_MARKER = "forge-kit:pi-adapter reminder";
+const REMINDER_MARKER = "whiplash:pi-adapter reminder";
 const REMINDER = `${REMINDER_MARKER}
-forge-kit is installed as a Pi package.
-Use /forge-kit:compile-directive for multi-action, vague or risky coding requests: compile, lint, preview, then execute after approval.
-Use /forge-kit:preview-directive to compile and show only, /forge-kit:show-last-directive to reprint the last saved directive, and /forge-kit:setup-project once per repository.
+whiplash is installed as a Pi package.
+Use /whiplash:compile-directive for multi-action, vague or risky coding requests: compile, lint, preview, then execute after approval.
+Use /whiplash:preview-directive to compile and show only, /whiplash:show-last-directive to reprint the last saved directive, and /whiplash:setup-project once per repository.
 A message starting with //raw bypasses compilation.`;
 
 function messageHasReminder(message: unknown): boolean {
@@ -23,7 +23,7 @@ function messageHasReminder(message: unknown): boolean {
   return false;
 }
 
-export default function forgeKitPiExtension(pi: ExtensionAPI) {
+export default function whiplashPiExtension(pi: ExtensionAPI) {
   let reminderTimestamp = Date.now();
 
   pi.on("session_start", async () => {

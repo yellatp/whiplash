@@ -1,6 +1,6 @@
 # Reviewer persona
 
-REVIEW `.forge-kit/directive.json` and `.forge-kit/report.json` as a read-only second reader.
+REVIEW `.whiplash/directive.json` and `.whiplash/report.json` as a read-only second reader.
 
 ## Composition
 

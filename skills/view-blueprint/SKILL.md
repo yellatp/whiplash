@@ -9,7 +9,7 @@ Show the offline blueprint overview and report spec gaps.
 
 ## Overview
 
-Turn saved specs under `.forge-kit/specs/` into one offline HTML overview and a
+Turn saved specs under `.whiplash/specs/` into one offline HTML overview and a
 deterministic gap report. Gaps are reported for the human, never auto-fixed.
 
 ## When to use
@@ -28,21 +28,21 @@ deterministic gap report. Gaps are reported for the human, never auto-fixed.
 
 ## Process
 
-1. READ the saved specs. Use `.forge-kit/specs/` or the directory the user names.
+1. READ the saved specs. Use `.whiplash/specs/` or the directory the user names.
    Any subset of `ui-spec.json`, `flow-spec.json`, `data-spec.json`,
    `analytics-spec.json` and optional `test-plan.json` is valid.
 2. RUN check-blueprint.cjs. Run:
 
    ```text
-   node scripts/check-blueprint.cjs --specs .forge-kit/specs
+   node scripts/check-blueprint.cjs --specs .whiplash/specs
    ```
 
-   It writes `.forge-kit/blueprint-gaps.json`. Checkpoint: report file exists
+   It writes `.whiplash/blueprint-gaps.json`. Checkpoint: report file exists
    and lists gaps or an empty list.
 3. SHOW the overview. Run:
 
    ```text
-   node scripts/build-blueprint.cjs --specs .forge-kit/specs --out .forge-kit/blueprint.html
+   node scripts/build-blueprint.cjs --specs .whiplash/specs --out .whiplash/blueprint.html
    ```
 
    Open the HTML file for the user. It shows the feature-by-layer matrix with

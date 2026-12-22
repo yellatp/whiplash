@@ -11,11 +11,11 @@ const ROOT = path.resolve(__dirname, '..');
 const SCRIPT = path.join(ROOT, 'skills', 'compile-directive', 'scripts', 'state.cjs');
 
 function setup() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-state-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-state-'));
   const repo = path.join(base, 'repo');
   fs.mkdirSync(repo);
   const stateFile = path.join(base, 'state.json');
-  const env = { ...process.env, FORGE_KIT_STATE_FILE: stateFile, FORGE_KIT_LOCK_TIMEOUT_MS: '200' };
+  const env = { ...process.env, WHIPLASH_STATE_FILE: stateFile, WHIPLASH_LOCK_TIMEOUT_MS: '200' };
   const run = (...args) =>
     spawnSync(process.execPath, [SCRIPT, ...args], { cwd: repo, env, encoding: 'utf8' });
   const cleanup = () => fs.rmSync(base, { recursive: true, force: true });
@@ -84,10 +84,10 @@ test('new stores the full mission record, scope, budget, history and one ignore 
     assert.deepEqual(mission.history, []);
     assert.ok(fs.existsSync(path.join(repo, path.dirname(mission.directive_path))));
     const gitignore = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
-    assert.deepEqual(gitignore.trim().split(/\r?\n/), ['.forge-kit/']);
+    assert.deepEqual(gitignore.trim().split(/\r?\n/), ['.whiplash/']);
     newMission(run);
     const again = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
-    assert.equal(again.trim().split(/\r?\n/).filter((line) => line === '.forge-kit/').length, 1);
+    assert.equal(again.trim().split(/\r?\n/).filter((line) => line === '.whiplash/').length, 1);
     const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
     assert.equal(state.schema_version, 1);
     assert.equal(state.missions.length, 2);

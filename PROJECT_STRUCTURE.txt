@@ -1,0 +1,255 @@
+whiplash/
+├── .claude-plugin/
+│   ├── marketplace.json
+│   └── plugin.json
+├── .codex-plugin/
+│   └── plugin.json
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .pi/
+│   └── extensions/
+│       └── whiplash.ts
+├── agents/
+│   ├── reviewer.md
+│   └── verifier.md
+├── commands/
+│   ├── audit-project.md
+│   ├── choose-skill.md
+│   ├── compile-directive.md
+│   ├── design-data-studio.md
+│   ├── design-flow-studio.md
+│   ├── design-ui-studio.md
+│   ├── embed-analytics.md
+│   ├── preview-directive.md
+│   ├── setup-project.md
+│   ├── show-last-directive.md
+│   └── view-blueprint.md
+├── docs/
+│   ├── adapters/
+│   │   ├── claude-code.md
+│   │   ├── codex.md
+│   │   ├── opencode.md
+│   │   └── pi.md
+│   ├── DELEGATION.md
+│   ├── design.md
+│   ├── design-vocabulary-sources.md
+│   ├── naming.md
+│   ├── reference-manifest.json
+│   ├── reference-notes.md
+│   ├── rename-inventory.md
+│   ├── scope-log.md
+│   ├── skill-anatomy.md
+│   └── skill-catalog.md
+├── evals/
+│   ├── audit/
+│   │   ├── invalid.json
+│   │   └── valid.json
+│   ├── routing/
+│   │   ├── audit-project.json
+│   │   ├── choose-skill.json
+│   │   ├── compile-directive.json
+│   │   ├── design-data-studio.json
+│   │   ├── design-flow-studio.json
+│   │   ├── design-ui-studio.json
+│   │   ├── diagnose-bug.json
+│   │   ├── embed-analytics.json
+│   │   ├── plan-tests.json
+│   │   ├── preview-directive.json
+│   │   ├── README.md
+│   │   ├── setup-project.json
+│   │   ├── show-last-directive.json
+│   │   ├── test-in-browser.json
+│   │   ├── view-blueprint.json
+│   │   └── write-tests-first.json
+│   ├── studio-specs/
+│   │   ├── analytics/
+│   │   │   ├── invalid.json
+│   │   │   └── valid.json
+│   │   ├── data/
+│   │   │   ├── invalid.json
+│   │   │   └── valid.json
+│   │   ├── flow/
+│   │   │   ├── invalid.json
+│   │   │   └── valid.json
+│   │   └── ui/
+│   │       ├── invalid.json
+│   │       └── valid.json
+│   ├── tone/
+│   │   ├── hard.md
+│   │   ├── rude.md
+│   │   └── soft.md
+│   ├── run-eval.md
+│   └── tasks.jsonl
+├── hooks/
+│   ├── README.md
+│   └── user-prompt-submit.cjs
+├── references/                          ← read-only study clones (spec-kit, superpowers)
+├── schemas/
+│   ├── analytics-spec.schema.json
+│   └── findings.schema.json
+├── scripts/
+│   ├── build-blueprint.cjs
+│   ├── build-studio.cjs
+│   ├── bump-version.cjs
+│   ├── check-blueprint.cjs
+│   ├── check-scope.cjs
+│   ├── check-tokens.cjs
+│   ├── gate.cjs
+│   ├── lint-terms.cjs
+│   ├── lint-tone.cjs
+│   ├── rename-brand.cjs
+│   ├── validate-analytics-spec.cjs
+│   └── validate-skills.cjs
+├── skills/
+│   ├── audit-project/
+│   │   └── SKILL.md
+│   ├── choose-skill/
+│   │   └── SKILL.md
+│   ├── compile-directive/
+│   │   ├── examples/
+│   │   │   ├── 01-vague-bugfix.md
+│   │   │   ├── 02-passthrough-question.md
+│   │   │   ├── 03-trivial-one-liner.md
+│   │   │   ├── 04-multi-task-message.md
+│   │   │   ├── 05-blocked-missing-scope.md
+│   │   │   ├── 06-greenfield.md
+│   │   │   ├── 07-perf-investigation.md
+│   │   │   ├── 08-ui-change.md
+│   │   │   ├── 09-risky-destructive-request.md
+│   │   │   └── 10-multi-role-sequence.md
+│   │   ├── references/
+│   │   │   ├── anti-rationalization.md
+│   │   │   ├── definition-of-done.md
+│   │   │   ├── injection-and-secrets.md
+│   │   │   └── tone-doctrine.md
+│   │   ├── roles/
+│   │   │   ├── builder.md
+│   │   │   ├── investigator.md
+│   │   │   └── qa.md
+│   │   ├── schemas/
+│   │   │   ├── directive.md
+│   │   │   ├── directive.schema.json
+│   │   │   ├── report.md
+│   │   │   └── report.schema.json
+│   │   ├── scripts/
+│   │   │   ├── advise.cjs
+│   │   │   ├── gather-context.cjs
+│   │   │   ├── lint-directive.cjs
+│   │   │   ├── state.cjs
+│   │   │   └── verify.cjs
+│   │   └── SKILL.md
+│   ├── design-data-studio/
+│   │   └── SKILL.md
+│   ├── design-flow-studio/
+│   │   └── SKILL.md
+│   ├── design-ui-studio/
+│   │   └── SKILL.md
+│   ├── diagnose-bug/
+│   │   └── SKILL.md
+│   ├── embed-analytics/
+│   │   └── SKILL.md
+│   ├── plan-tests/
+│   │   └── SKILL.md
+│   ├── preview-directive/
+│   │   └── SKILL.md
+│   ├── setup-project/
+│   │   └── SKILL.md
+│   ├── show-last-directive/
+│   │   └── SKILL.md
+│   ├── test-in-browser/
+│   │   └── SKILL.md
+│   ├── view-blueprint/
+│   │   └── SKILL.md
+│   └── write-tests-first/
+│       └── SKILL.md
+├── studios/
+│   ├── data/
+│   │   ├── catalog/
+│   │   │   ├── defaults.json
+│   │   │   ├── fieldTypes.json
+│   │   │   ├── rules.json
+│   │   │   └── storage.json
+│   │   └── schema/
+│   │       └── data-spec.schema.json
+│   ├── dist/
+│   │   ├── data-studio.html
+│   │   ├── flow-studio.html
+│   │   └── ui-studio.html
+│   ├── flow/
+│   │   ├── catalog/
+│   │   │   ├── blocks.json
+│   │   │   ├── defaults.json
+│   │   │   ├── features.json
+│   │   │   └── roles.json
+│   │   └── schema/
+│   │       └── flow-spec.schema.json
+│   ├── shared/
+│   │   ├── core/
+│   │   │   ├── models.js
+│   │   │   ├── preview.js
+│   │   │   ├── spec.js
+│   │   │   ├── state.js
+│   │   │   ├── tokens.js
+│   │   │   └── validate.js
+│   │   ├── shell.html
+│   │   └── ui/
+│   │       └── app.js
+│   └── ui/
+│       ├── catalog/
+│       │   ├── artDirections.json
+│       │   ├── borders.json
+│       │   ├── color.json
+│       │   ├── components.json
+│       │   ├── composition.json
+│       │   ├── elevation.json
+│       │   ├── iconography.json
+│       │   ├── layoutSystem.json
+│       │   ├── layoutType.json
+│       │   ├── motion.json
+│       │   ├── texture.json
+│       │   └── typography.json
+│       └── schema/
+│           └── ui-spec.schema.json
+├── tests/
+│   ├── advise.test.cjs
+│   ├── analytics.test.cjs
+│   ├── audit.test.cjs
+│   ├── blueprint.test.cjs
+│   ├── bump-version.test.cjs
+│   ├── check-scope.test.cjs
+│   ├── compiler-integration.test.cjs
+│   ├── docs.test.cjs
+│   ├── gather-context.test.cjs
+│   ├── hooks.test.cjs
+│   ├── lint-directive.test.cjs
+│   ├── lint-terms.test.cjs
+│   ├── lint-tone.test.cjs
+│   ├── manifests.test.cjs
+│   ├── package.test.cjs
+│   ├── reference-manifest.test.cjs
+│   ├── regression.test.cjs
+│   ├── release.test.cjs
+│   ├── rename.test.cjs
+│   ├── scope-enforcement.test.cjs
+│   ├── state.test.cjs
+│   ├── studios-data.test.cjs
+│   ├── studios-flow.test.cjs
+│   ├── studio-shared.test.cjs
+│   ├── studios-ui.test.cjs
+│   ├── validate-skills.test.cjs
+│   └── verify.test.cjs
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── brand.json
+├── CHANGELOG.md
+├── CLAUDE.md
+├── CONTRIBUTING.md
+├── GLOSSARY.md
+├── LICENSE
+├── NOTICE.md
+├── package.json
+├── PROJECT_STRUCTURE.txt
+├── README.md
+└── SCOPE.md

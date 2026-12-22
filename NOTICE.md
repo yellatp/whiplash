@@ -1,6 +1,6 @@
 # NOTICE
 
-forge-kit is original work released under the MIT License (see `LICENSE`).
+whiplash is original work released under the MIT License (see `LICENSE`).
 No source code or prose was copied from the reference projects. Only
 conceptual ideas were adapted from shallow clones under `./references/`, which
 are git-ignored and never imported or executed by shipped files. Per-project

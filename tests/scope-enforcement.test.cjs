@@ -22,8 +22,8 @@ function git(cwd, args) {
 }
 
 function setup(scopeOut = []) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-scope-enf-'));
-  fs.writeFileSync(path.join(dir, '.gitignore'), '.forge-kit/\n');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-scope-enf-'));
+  fs.writeFileSync(path.join(dir, '.gitignore'), '.whiplash/\n');
   fs.mkdirSync(path.join(dir, 'src'));
   fs.writeFileSync(path.join(dir, 'src', 'app.py'), 'x = 1\n');
   fs.writeFileSync(path.join(dir, 'src', 'extra.py'), 'y = 2\n');
@@ -31,7 +31,7 @@ function setup(scopeOut = []) {
   git(dir, ['add', '-A']);
   git(dir, ['commit', '-q', '-m', 'init']);
   const stateFile = path.join(dir, '..', path.basename(dir) + '-state.json');
-  const env = { ...process.env, FORGE_KIT_STATE_FILE: stateFile, FORGE_KIT_LOCK_TIMEOUT_MS: '200' };
+  const env = { ...process.env, WHIPLASH_STATE_FILE: stateFile, WHIPLASH_LOCK_TIMEOUT_MS: '200' };
   const run = (script, args) =>
     spawnSync(process.execPath, [script, ...args], { cwd: dir, env, encoding: 'utf8' });
   const state = (args) => run(STATE, args);
@@ -132,7 +132,7 @@ test('approved add-in amendment widens scope and verify reports the amendment us
     const result = ctx.verify();
     assert.equal(result.status, 0, JSON.stringify(result.json));
     assert.deepEqual(result.json.used_amendments, ['am-1']);
-    const verifyResult = path.join(ctx.dir, '.forge-kit', 'missions', ctx.mission.id, 'verify-result.json');
+    const verifyResult = path.join(ctx.dir, '.whiplash', 'missions', ctx.mission.id, 'verify-result.json');
     assert.ok(fs.existsSync(verifyResult));
     const stored = JSON.parse(fs.readFileSync(verifyResult, 'utf8'));
     assert.equal(stored.pass, true);
@@ -187,7 +187,7 @@ test('changed file outside effective scope fails with the required message and n
       ),
       JSON.stringify(result.json.failures)
     );
-    const verifyResult = path.join(ctx.dir, '.forge-kit', 'missions', ctx.mission.id, 'verify-result.json');
+    const verifyResult = path.join(ctx.dir, '.whiplash', 'missions', ctx.mission.id, 'verify-result.json');
     assert.equal(JSON.parse(fs.readFileSync(verifyResult, 'utf8')).pass, false);
   } finally {
     ctx.cleanup();
@@ -211,7 +211,7 @@ test('state accepts verified only after verify.cjs writes a passing result for t
     assert.equal(res.status, 0, res.stderr);
     const mission = JSON.parse(res.stdout);
     assert.equal(mission.status, 'verified');
-    assert.equal(mission.verify_result_path, `.forge-kit/missions/${ctx.mission.id}/verify-result.json`);
+    assert.equal(mission.verify_result_path, `.whiplash/missions/${ctx.mission.id}/verify-result.json`);
   } finally {
     ctx.cleanup();
   }

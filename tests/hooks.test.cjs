@@ -34,7 +34,7 @@ test('CLI prints additionalContext JSON only for candidates', () => {
   );
   assert.equal(candidate.status, 0);
   const parsed = JSON.parse(candidate.stdout);
-  assert.match(parsed.additionalContext, /\/forge-kit:compile-directive/);
+  assert.match(parsed.additionalContext, /\/whiplash:compile-directive/);
 
   const question = spawnSync(process.execPath, [SCRIPT, 'What is the test command?'], {
     encoding: 'utf8',

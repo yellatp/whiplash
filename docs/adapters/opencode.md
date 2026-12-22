@@ -12,9 +12,9 @@
 ## Use
 
 - Run the setup skill once per repository.
-- Run `/forge-kit:compile-directive <request>` to compile, lint, preview and execute after
+- Run `/whiplash:compile-directive <request>` to compile, lint, preview and execute after
   `go`.
-- `/forge-kit:preview-directive`, `/forge-kit:show-last-directive`, and `//raw` match the core
+- `/whiplash:preview-directive`, `/whiplash:show-last-directive`, and `//raw` match the core
   behavior.
 - `hooks/user-prompt-submit.cjs` is an optional hint helper if your host
   supports a prompt hook; wire it per `hooks/README.md`.

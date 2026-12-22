@@ -52,7 +52,7 @@ const CONTEXT = {
 const RAW = 'fix the bug in src/app.py but do not touch src/other.py';
 
 function withTemp(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-lint-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-lint-'));
   try {
     return fn(dir);
   } finally {

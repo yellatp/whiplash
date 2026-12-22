@@ -60,7 +60,7 @@ test('eight must occurrences fail while seven pass', () => {
 });
 
 test('temp markdown file is scanned from a directory argument', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-tone-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-tone-'));
   try {
     fs.writeFileSync(path.join(dir, 'bad.md'), 'Maybe we should probably do it.\n');
     const result = run([dir]);

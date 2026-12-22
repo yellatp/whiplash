@@ -1,6 +1,6 @@
 ---
 name: choose-skill
-description: Map the user's situation to the right forge-kit skill and explain why, with one-line outcomes for every skill. Use when the user is unsure which skill or command to run. Do not use to run the chosen skill yourself, compile directives or edit code.
+description: Map the user's situation to the right whiplash skill and explain why, with one-line outcomes for every skill. Use when the user is unsure which skill or command to run. Do not use to run the chosen skill yourself, compile directives or edit code.
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,7 @@ another user-invoked skill.
 
 - The user already named a skill or command: run that skill instead.
 - The user wants the work done now: compile a directive with
-  `/forge-kit:compile-directive`.
+  `/whiplash:compile-directive`.
 - The user asks a plain question: answer directly.
 
 ## Process
@@ -42,16 +42,16 @@ another user-invoked skill.
 
 | Skill | Invocation | One-line outcome |
 |---|---|---|
-| compile-directive | `/forge-kit:compile-directive` | Compile a request into a linted directive and run it after approval. |
-| preview-directive | `/forge-kit:preview-directive` | Compile and show a directive without executing it. |
-| show-last-directive | `/forge-kit:show-last-directive` | Reprint the last saved directive. |
-| setup-project | `/forge-kit:setup-project` | Prepare a repository once: ignore `.forge-kit/` and check scripts. |
-| design-ui-studio | `/forge-kit:design-ui-studio` | Choose visual direction and export `ui-spec.json` with optional tokens. |
-| design-flow-studio | `/forge-kit:design-flow-studio` | Map screens, transitions, features and roles into `flow-spec.json`. |
-| design-data-studio | `/forge-kit:design-data-studio` | Model entities, storage, API and non-functional needs into `data-spec.json`. |
-| view-blueprint | `/forge-kit:view-blueprint` | Render the feature-by-layer overview and gap report. |
-| embed-analytics | `/forge-kit:embed-analytics` | Produce a vendor-neutral `analytics-spec.json` tracking plan and dashboards. |
-| audit-project | `/forge-kit:audit-project` | Run a read-only audit with fail-closed findings gate and baseline. |
+| compile-directive | `/whiplash:compile-directive` | Compile a request into a linted directive and run it after approval. |
+| preview-directive | `/whiplash:preview-directive` | Compile and show a directive without executing it. |
+| show-last-directive | `/whiplash:show-last-directive` | Reprint the last saved directive. |
+| setup-project | `/whiplash:setup-project` | Prepare a repository once: ignore `.whiplash/` and check scripts. |
+| design-ui-studio | `/whiplash:design-ui-studio` | Choose visual direction and export `ui-spec.json` with optional tokens. |
+| design-flow-studio | `/whiplash:design-flow-studio` | Map screens, transitions, features and roles into `flow-spec.json`. |
+| design-data-studio | `/whiplash:design-data-studio` | Model entities, storage, API and non-functional needs into `data-spec.json`. |
+| view-blueprint | `/whiplash:view-blueprint` | Render the feature-by-layer overview and gap report. |
+| embed-analytics | `/whiplash:embed-analytics` | Produce a vendor-neutral `analytics-spec.json` tracking plan and dashboards. |
+| audit-project | `/whiplash:audit-project` | Run a read-only audit with fail-closed findings gate and baseline. |
 | plan-tests | model-invoked | Turn acceptance and specs into `test-plan.json` with levels and reasons. |
 | write-tests-first | model-invoked | Drive red, green, refactor with verifiable regression evidence. |
 | diagnose-bug | model-invoked | Reproduce, minimize, hypothesize, instrument, fix and guard. |
@@ -60,7 +60,7 @@ another user-invoked skill.
 ## Routing rules
 
 - New feature with UI, flow or data choices: run the matching studio first,
-  then `view-blueprint`, then `/forge-kit:compile-directive` citing the specs.
+  then `view-blueprint`, then `/whiplash:compile-directive` citing the specs.
 - Bug with unknown cause: `diagnose-bug` or `compile-directive` with the
   investigator role.
 - Bugfix ready to implement: `write-tests-first` inside a builder directive.

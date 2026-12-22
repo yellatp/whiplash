@@ -1,15 +1,15 @@
 (function () {
   'use strict';
 
-  const brand = window.FK_BRAND || { name: 'forge-kit', tagline: '' };
-  const studio = window.FK_STUDIO || 'ui';
-  const catalog = window.FK_CATALOG || { dimensions: [], defaults: {}, rules: [] };
-  const schema = window.FK_SCHEMA || {};
-  const FK = window.FK;
-  const e = FK.escapeHtml;
+  const project = window.WH_PROJECT || { name: 'whiplash', tagline: '' };
+  const studio = window.WH_STUDIO || 'ui';
+  const catalog = window.WH_CATALOG || { dimensions: [], defaults: {}, rules: [] };
+  const schema = window.WH_SCHEMA || {};
+  const WH = window.WH;
+  const e = WH.escapeHtml;
   const app = document.getElementById('app');
 
-  let state = FK.createState(catalog, studio);
+  let state = WH.createState(catalog, studio);
   let compareValues = null;
   let importMessage = '';
   const createdAt = new Date().toISOString();
@@ -53,7 +53,7 @@
   }
 
   function currentSpec() {
-    return FK.buildSpec(studio, state, catalog, { now: createdAt });
+    return WH.buildSpec(studio, state, catalog, { now: createdAt });
   }
 
   function dimension(id) {
@@ -83,7 +83,7 @@
     return `<div class="tile">
       ${lockBtn}
       <button type="button" class="tile-btn" data-action="${action}" ${fieldAttr} ${valueAttr} aria-pressed="${selected ? 'true' : 'false'}" ${opts.extra || ''} style="background:transparent;border:0;padding:0;text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:4px" ${vocabAttrs(option.label, option.definition, option.tags)}>
-        ${FK.renderPreview(option.preview, option.label)}
+        ${WH.renderPreview(option.preview, option.label)}
         <span class="tile-label">${e(option.label)}</span>
         ${typeChip}
         <span class="tile-def">${e(option.definition || '')}</span>
@@ -122,7 +122,7 @@
   }
 
   function styleVars(tokens) {
-    const vars = FK.tokensToVars(tokens);
+    const vars = WH.tokensToVars(tokens);
     return Object.entries(vars).map(([key, value]) => `--${key}: ${String(value).replace(/"/g, '')}`).join('; ');
   }
 
@@ -145,12 +145,12 @@
   }
 
   function renderUi() {
-    const tokens = FK.deriveTokens(state.values, catalog);
-    const dims = FK.selectionDimensions(catalog).map(renderSelectionDim).join('');
+    const tokens = WH.deriveTokens(state.values, catalog);
+    const dims = WH.selectionDimensions(catalog).map(renderSelectionDim).join('');
     const compare = compareValues
       ? `<section class="panel"><h2>Compare directions</h2><div class="compare">
           <div><h3>Current</h3>${renderUiSample(tokens)}</div>
-          <div><h3>Alternative</h3>${renderUiSample(FK.deriveTokens(compareValues, catalog))}</div>
+          <div><h3>Alternative</h3>${renderUiSample(WH.deriveTokens(compareValues, catalog))}</div>
         </div><button type="button" data-action="clear-compare">Clear compare</button></section>`
       : '';
     return `<div class="layout">
@@ -171,7 +171,7 @@
   }
 
   function renderFlowSvg(custom) {
-    const model = FK.flowModel(custom);
+    const model = WH.flowModel(custom);
     const colWidth = 170;
     const rowHeight = 110;
     const positions = {};
@@ -281,7 +281,7 @@
   function renderFlowFeatures(custom) {
     const features = custom.features || [];
     const screens = (custom.screens || []).map((screen) => screen.id);
-    const matrix = FK.featureScreenMatrix(features, screens);
+    const matrix = WH.featureScreenMatrix(features, screens);
     const tableRows = features.map((feature) => `<tr><td>${e(feature.label || feature.id)}</td><td>${e(feature.priority || '')}</td><td>${e(feature.phase || '')}</td><td>${e((feature.screens || []).join(', '))}</td></tr>`).join('');
     const matrixHead = `<tr><th>Feature</th>${matrix.columns.map((col) => `<th>${e(col)}</th>`).join('')}</tr>`;
     const matrixRows = matrix.rows.map((row) => `<tr><td>${e(row.label)} (${e(row.priority)})</td>${row.cells.map((cell) => `<td>${cell ? 'yes' : '-'}</td>`).join('')}</tr>`).join('');
@@ -307,7 +307,7 @@
 
   function renderFlow() {
     const custom = state.custom;
-    const palettes = FK.paletteDimensions(catalog)
+    const palettes = WH.paletteDimensions(catalog)
       .filter((dim) => dim.id !== 'blocks')
       .map((dim) => {
         const action = dim.id === 'features' ? 'add-catalog-feature' : dim.id === 'roles' ? 'add-catalog-role' : 'add-block';
@@ -339,7 +339,7 @@
           action: 'set-storage',
         })).join('')
       : '';
-    const rec = FK.recommendStorage(custom, catalog);
+    const rec = WH.recommendStorage(custom, catalog);
     return `<section class="panel"><h2>Storage choice</h2>
       <p class="muted">Each tile states plain-language strengths and costs. Engine names are examples, not endorsements.</p>
       <div class="tiles">${tiles}</div>
@@ -378,7 +378,7 @@
   }
 
   function renderDataEr(custom) {
-    const layout = FK.erLayout(custom.entities || []);
+    const layout = WH.erLayout(custom.entities || []);
     const height = Math.max(160, Math.max(0, ...layout.map((item) => item.y + item.height)) + 20);
     const boxes = layout.map((item) => `<g>
       <rect class="nodebox" x="${item.x}" y="${item.y}" width="${item.width}" height="${item.height}" rx="8"></rect>
@@ -429,7 +429,7 @@
   }
 
   function renderDataApi(custom) {
-    const surface = FK.deriveApiSurface(custom);
+    const surface = WH.deriveApiSurface(custom);
     const rows = surface.endpoints.map((endpoint) => `<tr><td>${e(endpoint.method)}</td><td><code>${e(endpoint.path)}</code></td><td>${e(endpoint.label)}</td></tr>`).join('');
     return `<section class="panel"><h2>API surface</h2>
       <label class="label" for="api-style">Style</label>
@@ -453,8 +453,8 @@
   }
 
   function renderDataPreview(custom) {
-    const rec = FK.recommendStorage(custom, catalog);
-    const surface = FK.deriveApiSurface(custom);
+    const rec = WH.recommendStorage(custom, catalog);
+    const surface = WH.deriveApiSurface(custom);
     return `<section class="panel"><h2>Live preview</h2>
       <p><strong>Storage:</strong> ${e(optionLabel('storage', custom.storage || rec.storage))} <span class="muted">(catalog rule ${e(rec.rule_id)}; heuristic)</span></p>
       <p><strong>Entities:</strong> ${e((custom.entities || []).map((entity) => entity.name || entity.id).join(', ') || 'none')}</p>
@@ -489,14 +489,14 @@
     } catch (error) {
       spec = { error: String(error) };
     }
-    const errors = FK.validateSchema(schema, spec);
+    const errors = WH.validateSchema(schema, spec);
     const status = errors.length === 0
       ? `<p class="msg good">Valid against the ${e(studio)} spec schema.</p>`
       : `<p class="msg bad">Schema errors: ${e(errors.join('; '))}</p>`;
-    const css = studio === 'ui' ? FK.toCssVariables(spec.tokens || {}) : '';
+    const css = studio === 'ui' ? WH.toCssVariables(spec.tokens || {}) : '';
     return `<section class="panel" id="export-panel">
       <h2>Export</h2>
-      <p class="muted">Save the JSON into <code>${e((brand && brand.specs_dir) || '.forge-kit/specs')}/${e(studio)}-spec.json</code>. Everything runs offline in this file.</p>
+      <p class="muted">Save the JSON into <code>${e((project && project.specs_dir) || '.whiplash/specs')}/${e(studio)}-spec.json</code>. Everything runs offline in this file.</p>
       ${status}
       ${importMessage ? `<p class="msg">${e(importMessage)}</p>` : ''}
       <div class="row">
@@ -518,7 +518,7 @@
     else if (studio === 'flow') main = renderFlow();
     else main = renderData();
     app.innerHTML = `<header class="top">
-        <div><h1>${e(title)}</h1><div class="brand">${e(brand.name || 'forge-kit')} · ${e(brand.tagline || '')}</div></div>
+        <div><h1>${e(title)}</h1><div class="project-tag">${e(project.name || 'whiplash')} · ${e(project.tagline || '')}</div></div>
         <span class="spacer"></span>
         <button type="button" data-action="theme">Toggle theme</button>
       </header>
@@ -528,7 +528,7 @@
 
   function setSpecToState(spec) {
     if (studio === 'ui') {
-      for (const dim of FK.selectionDimensions(catalog)) {
+      for (const dim of WH.selectionDimensions(catalog)) {
         if (spec.selections && Object.prototype.hasOwnProperty.call(spec.selections, dim.id)) {
           state.values[dim.id] = spec.selections[dim.id];
         }
@@ -560,14 +560,14 @@
     if (!target) return;
     const action = target.dataset.action;
     if (action === 'set') {
-      FK.setValue(state, catalog, target.dataset.field, target.dataset.value);
+      WH.setValue(state, catalog, target.dataset.field, target.dataset.value);
     } else if (action === 'lock') {
-      FK.toggleLock(state, target.dataset.field);
+      WH.toggleLock(state, target.dataset.field);
     } else if (action === 'shuffle') {
-      state = FK.shuffleState(state, catalog);
+      state = WH.shuffleState(state, catalog);
       compareValues = null;
     } else if (action === 'compare') {
-      const next = FK.shuffleState(state, catalog);
+      const next = WH.shuffleState(state, catalog);
       compareValues = next.values;
     } else if (action === 'clear-compare') {
       compareValues = null;
@@ -599,7 +599,7 @@
     } else if (action === 'download') {
       download(`${studio}-spec.json`, JSON.stringify(currentSpec(), null, 2), 'application/json');
     } else if (action === 'download-css') {
-      download('tokens.css', FK.toCssVariables(currentSpec().tokens || {}), 'text/css');
+      download('tokens.css', WH.toCssVariables(currentSpec().tokens || {}), 'text/css');
     } else if (action === 'set-storage') {
       state.custom.storage = target.dataset.value;
     } else if (action === 'select-screen') {
@@ -702,7 +702,7 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          const errors = FK.validateSchema(schema, parsed);
+          const errors = WH.validateSchema(schema, parsed);
           if (errors.length > 0) {
             importMessage = `Import rejected: ${errors.join('; ')}`;
           } else {

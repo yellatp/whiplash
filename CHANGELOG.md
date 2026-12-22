@@ -4,7 +4,7 @@
 
 ### Added
 
-- Brand `forge-kit` in `brand.json`; skills named by outcome; `scripts/rename-brand.cjs` with dry-run; old-name test.
+- Name `whiplash` in `project.json`; skills named by outcome; `scripts/rename-project.cjs` with dry-run; old-name test.
 - Offline catalog-driven studios for UI, flow and data, built by one deterministic `scripts/build-studio.cjs`; shared shell, core, UI, catalogs and schemas.
 - Scripts: `check-tokens.cjs`, `check-blueprint.cjs`, `build-blueprint.cjs`, `validate-analytics-spec.cjs`, `gate.cjs`, `rename-brand.cjs`, `lint-terms.cjs`, `check-scope.cjs`.
 - Directive schema at `schema_version: 1` with optional `spec_refs`; gather-context validates specs and adds `specs` to context; lint resolves pointers and treats spec values as grounding.

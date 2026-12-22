@@ -6,7 +6,7 @@ const HELP = `Usage: user-prompt-submit.cjs [prompt] [--raw-input-file <file>]
 Optional zero-dependency hook helper. Reads a prompt from argv, stdin text or a
 JSON stdin object with a "prompt" or "message" field. Prints nothing for //raw
 or simple requests. Prints {"additionalContext":"..."} when a request looks
-multi-action or risky so the host can suggest /forge-kit:compile-directive. Makes no network
+multi-action or risky so the host can suggest /whiplash:compile-directive. Makes no network
 calls and changes no files.`;
 
 function classify(text) {
@@ -23,7 +23,7 @@ function classify(text) {
       kind: 'candidate',
       output: {
         additionalContext:
-          'This request looks multi-action or risky. Run /forge-kit:compile-directive to compile, lint and preview a directive before execution.',
+          'This request looks multi-action or risky. Run /whiplash:compile-directive to compile, lint and preview a directive before execution.',
       },
     };
   }

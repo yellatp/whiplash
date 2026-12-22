@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SCRIPT = path.join(ROOT, 'scripts', 'rename-brand.cjs');
+const SCRIPT = path.join(ROOT, 'scripts', 'rename-project.cjs');
 
 const OLD_BRAND = ['ed', 'ict', '-skill'].join('');
 const OLD_WORD = ['dic', 'tator'].join('');
@@ -21,7 +21,7 @@ function walk(dir, rel = '') {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const childRel = rel ? `${rel}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      if (['.git', 'node_modules', '.forge-kit'].includes(entry.name)) continue;
+      if (['.git', 'node_modules', '.whiplash'].includes(entry.name)) continue;
       if (rel === '' && entry.name === 'references') continue;
       out.push(...walk(path.join(dir, entry.name), childRel));
     } else if (!/\.(?:png|jpg|woff2?)$/i.test(entry.name)) {
@@ -42,22 +42,22 @@ test('no old brand or skill names remain outside references, CHANGELOG and inven
   assert.deepEqual(hits, []);
 });
 
-test('rename-brand --help exits 0', () => {
+test('rename-project --help exits 0', () => {
   const result = spawnSync(process.execPath, [SCRIPT, '--help'], { encoding: 'utf8' });
   assert.equal(result.status, 0);
   assert.match(result.stdout.toLowerCase(), /usage/);
 });
 
-test('rename-brand dry-run changes nothing and apply rewrites content and paths', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-rename-'));
+test('rename-project dry-run changes nothing and apply rewrites content and paths', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-rename-'));
   try {
     fs.writeFileSync(
-      path.join(dir, 'brand.json'),
+      path.join(dir, 'project.json'),
       JSON.stringify({
-        name: 'forge-kit',
-        tagline: 'Forged in real builds. Lean by design.',
-        specs_dir: '.forge-kit/specs',
-        state_dir: '.forge-kit',
+        name: 'whiplash',
+        tagline: 'Harsh commands. Decisive execution.',
+        specs_dir: '.whiplash/specs',
+        state_dir: '.whiplash',
       })
     );
     fs.mkdirSync(path.join(dir, 'skills', OLD_BRAND), { recursive: true });
@@ -81,9 +81,9 @@ test('rename-brand dry-run changes nothing and apply rewrites content and paths'
     assert.ok(fs.existsSync(moved));
     const text = fs.readFileSync(moved, 'utf8');
     assert.match(text, /^name: compile-directive$/m);
-    assert.ok(text.includes('/forge-kit:compile-directive'));
-    assert.ok(text.includes('/forge-kit:preview-directive'));
-    assert.ok(text.includes('.forge-kit/'));
+    assert.ok(text.includes('/whiplash:compile-directive'));
+    assert.ok(text.includes('/whiplash:preview-directive'));
+    assert.ok(text.includes('.whiplash/'));
     assert.ok(!LEGACY_RE.test(text.replace(/^# .*$/m, '')));
     assert.ok(fs.existsSync(path.join(dir, 'commands', 'compile-directive.md')));
     assert.equal(

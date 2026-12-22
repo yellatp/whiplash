@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "note": "Synthetic SWE-bench-shaped example. Fabricated to prove the adapter mapping; NOT a measured result.",
+  "instances": [
+    {
+      "instance_id": "django__django-11099",
+      "repo": "django/django",
+      "group": "A",
+      "resolved": false,
+      "fail_to_pass": {"passed": 0, "total": 2},
+      "pass_to_pass": {"passed": 12, "total": 12},
+      "tokens": {"input": 1500, "output": 9000, "thinking": 500, "cached": 300, "skill": 0},
+      "correction_turns": 2,
+      "execution_time_ms": 700000
+    },
+    {
+      "instance_id": "django__django-11099",
+      "repo": "django/django",
+      "group": "B",
+      "resolved": true,
+      "fail_to_pass": {"passed": 2, "total": 2},
+      "pass_to_pass": {"passed": 12, "total": 12},
+      "tokens": {"input": 1200, "output": 5000, "thinking": 300, "cached": 300, "skill": 0},
+      "correction_turns": 1,
+      "execution_time_ms": 600000
+    },
+    {
+      "instance_id": "django__django-11099",
+      "repo": "django/django",
+      "group": "C",
+      "resolved": true,
+      "fail_to_pass": {"passed": 2, "total": 2},
+      "pass_to_pass": {"passed": 12, "total": 12},
+      "tokens": {"input": 700, "output": 2200, "thinking": 200, "cached": 300, "skill": 0},
+      "correction_turns": 0,
+      "execution_time_ms": 400000
+    },
+    {
+      "instance_id": "django__django-11099",
+      "repo": "django/django",
+      "group": "D",
+      "resolved": true,
+      "fail_to_pass": {"passed": 2, "total": 2},
+      "pass_to_pass": {"passed": 12, "total": 12},
+      "tokens": {"input": 700, "output": 2200, "thinking": 200, "cached": 300, "skill": 1200},
+      "correction_turns": 0,
+      "execution_time_ms": 420000
+    }
+  ]
+}

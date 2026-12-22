@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "urn:forge-kit:data-spec:1",
-  "title": "forge-kit data spec",
+  "$id": "urn:whiplash:data-spec:1",
+  "title": "whiplash data spec",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "studio", "created_at", "selections"],

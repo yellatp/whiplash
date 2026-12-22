@@ -45,14 +45,14 @@ function loadSpecs(root) {
   } catch (_) {
     validate = null;
   }
-  let specsDir = '.forge-kit/specs';
+  let specsDir = '.whiplash/specs';
   try {
     const brand = JSON.parse(
-      fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'brand.json'), 'utf8')
+      fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'project.json'), 'utf8')
     );
     if (brand.specs_dir) specsDir = brand.specs_dir;
   } catch (_) {
-    // Default specs directory when brand.json is unavailable.
+    // Default specs directory when project.json is unavailable.
   }
   const defs = [
     ['ui', 'ui-spec.json', 'ui-spec.schema.json'],

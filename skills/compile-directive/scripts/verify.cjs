@@ -10,10 +10,10 @@ const { validateSchema, loadSchema: loadDirectiveSchema } = require('./lint-dire
 
 const HELP = `Usage: verify.cjs [--root <dir>] [--directive <file>] [--report <file>] [--baseline <file>] [--update-baseline]
 
-Verify .forge-kit/report.json against git reality, schema, scope, budget,
+Verify .whiplash/report.json against git reality, schema, scope, budget,
 authority, acceptance commands and credentials. Exit 0 = pass.
 Checks the directive scope plus approved scope amendments from the mission
-store; pending amendments fail. A passing run writes .forge-kit/baseline.json
+store; pending amendments fail. A passing run writes .whiplash/baseline.json
 (changed files and SHA-256 content ids). Writes verify-result.json beside the
 directive. Options: --state <file>, --mission <id>, --update-baseline.`;
 
@@ -87,7 +87,7 @@ function changedFiles(root) {
     file = file.trim();
     if (file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
     file = normalizePath(file);
-    if (!file || file === '.forge-kit' || file.startsWith('.forge-kit/')) continue;
+    if (!file || file === '.whiplash' || file.startsWith('.whiplash/')) continue;
     files.add(file);
   }
   return { files, error: null };
@@ -137,7 +137,7 @@ function checkRegression(root, report, failures) {
     failures.push(`regression base_ref does not resolve: ${baseRef}`);
     return;
   }
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-regression-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-regression-'));
   const worktree = path.join(tempDir, 'wt');
   const add = spawnSync('git', ['worktree', 'add', '--detach', worktree, rev.stdout.trim()], {
     cwd: root,
@@ -198,8 +198,8 @@ function loadSchema() {
 function loadStateFile(options) {
   const file =
     options.state ||
-    process.env.FORGE_KIT_STATE_FILE ||
-    path.join(os.homedir(), '.forge-kit', 'state.json');
+    process.env.WHIPLASH_STATE_FILE ||
+    path.join(os.homedir(), '.whiplash', 'state.json');
   if (!fs.existsSync(file)) return { missions: [] };
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -218,7 +218,7 @@ function findMissionForVerify(state, options, root, directivePath) {
   }
   return (
     state.missions.find((mission) => normalizePath(mission.directive_path || '') === relative) ||
-    state.missions.find((mission) => mission.id === dirBase && relative.startsWith('.forge-kit/missions/')) ||
+    state.missions.find((mission) => mission.id === dirBase && relative.startsWith('.whiplash/missions/')) ||
     null
   );
 }
@@ -226,10 +226,10 @@ function findMissionForVerify(state, options, root, directivePath) {
 function verify(options) {
   const root = path.resolve(options.root || process.cwd());
   const directivePath =
-    options.directive || path.join(root, '.forge-kit', 'directive.json');
-  const reportPath = options.report || path.join(root, '.forge-kit', 'report.json');
+    options.directive || path.join(root, '.whiplash', 'directive.json');
+  const reportPath = options.report || path.join(root, '.whiplash', 'report.json');
   const baselinePath =
-    options.baseline || path.join(root, '.forge-kit', 'baseline.json');
+    options.baseline || path.join(root, '.whiplash', 'baseline.json');
   const failures = [];
   const acceptance = [];
 

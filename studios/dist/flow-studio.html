@@ -41,7 +41,7 @@ button:hover { border-color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
 header.top h1 { font-size: 18px; margin: 0; }
-header.top .brand { color: var(--muted); font-size: 13px; }
+header.top .project-tag { color: var(--muted); font-size: 13px; }
 header.top .spacer { flex: 1; }
 .layout { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
@@ -130,15 +130,15 @@ svg.diagram .edge { stroke: var(--muted); stroke-width: 1.2; fill: none; marker-
 <div id="app"></div>
 <noscript>This studio needs JavaScript. Open this offline HTML file in a browser with scripting enabled.</noscript>
 <script>
-window.FK_BRAND = {"name":"forge-kit","tagline":"Forged in real builds. Lean by design.","specs_dir":".forge-kit/specs","state_dir":".forge-kit"};
-window.FK_STUDIO = "flow";
-window.FK_CATALOG = {"dimensions":[{"id":"blocks","kind":"palette","label":"Block palette","description":"Rough wireframe blocks for each screen. No styling.","options":[{"id":"header","label":"Header","definition":"Top bar with title and primary action.","preview":{"type":"wireframe","blocks":["header","header"]},"tags":["structure","top"]},{"id":"nav","label":"Nav","definition":"Navigation links or tabs between areas.","preview":{"type":"wireframe","blocks":["nav","nav","nav"]},"tags":["navigation"]},{"id":"hero","label":"Hero","definition":"Large opening block with headline and call to action.","preview":{"type":"wireframe","blocks":["hero","hero","hero"]},"tags":["opening","marketing"]},{"id":"list","label":"List","definition":"Repeating row list for scanned content.","preview":{"type":"wireframe","blocks":["list","list","list","list"]},"tags":["content","rows"]},{"id":"form","label":"Form","definition":"Labeled fields with submit action.","preview":{"type":"wireframe","blocks":["form","form","form"]},"tags":["input","submit"]},{"id":"table","label":"Table","definition":"Column headers over dense rows.","preview":{"type":"wireframe","blocks":["table","table","table"]},"tags":["data","dense"]},{"id":"chart","label":"Chart","definition":"Visual metric or trend block with a text alternative.","preview":{"type":"chart","bars":[2,5,3,7]},"tags":["metric","visual"]},{"id":"card-grid","label":"Card grid","definition":"Grid of cards for repeatable items.","preview":{"type":"wireframe","blocks":["card-grid","card-grid"]},"tags":["grid","items"]},{"id":"modal","label":"Modal","definition":"Overlay dialog that focuses on one task.","preview":{"type":"wireframe","blocks":["modal"]},"tags":["overlay","focus"]},{"id":"empty-state","label":"Empty state","definition":"Message and next action when no data exists.","preview":{"type":"wireframe","blocks":["empty-state","empty-state"]},"tags":["empty","guidance"]}]},{"id":"features","kind":"palette","label":"Feature catalog","description":"Common product features. Add one to the feature map or extend this JSON file.","options":[{"id":"authentication","label":"Authentication","definition":"Sign up, sign in, sessions and password recovery.","preview":{"type":"badge","label":"Auth"},"tags":["account","must"]},{"id":"profile","label":"Profile","definition":"User profile viewing and editing.","preview":{"type":"badge","label":"Profile"},"tags":["account","should"]},{"id":"search","label":"Search","definition":"Query input, results list and empty result state.","preview":{"type":"badge","label":"Search"},"tags":["discovery","must"]},{"id":"crud","label":"CRUD","definition":"Create, read, update and delete a primary record.","preview":{"type":"badge","label":"CRUD"},"tags":["core","must"]},{"id":"file-upload","label":"File upload","definition":"Upload, validate, store and retrieve files.","preview":{"type":"badge","label":"Upload"},"tags":["files","should"]},{"id":"payments","label":"Payments","definition":"Checkout, payment confirmation and receipts.","preview":{"type":"badge","label":"Payments"},"tags":["revenue","should"]},{"id":"notifications","label":"Notifications","definition":"In-app, email or push notices with preferences.","preview":{"type":"badge","label":"Notify"},"tags":["messaging","could"]},{"id":"settings","label":"Settings","definition":"User or workspace preferences.","preview":{"type":"badge","label":"Settings"},"tags":["preferences","should"]},{"id":"admin","label":"Admin","definition":"Privileged management screens and roles.","preview":{"type":"badge","label":"Admin"},"tags":["operations","could"]},{"id":"onboarding","label":"Onboarding","definition":"First-run steps that lead to the first value moment.","preview":{"type":"badge","label":"Onboarding"},"tags":["growth","should"]},{"id":"analytics","label":"Analytics","definition":"KPI cards, charts and dashboard views.","preview":{"type":"chart","bars":[3,6,4,8]},"tags":["metrics","could"]},{"id":"i18n","label":"Internationalization","definition":"Translated copy, locale formats and right-to-left support.","preview":{"type":"badge","label":"i18n"},"tags":["locale","could"]},{"id":"offline","label":"Offline","definition":"Local cache, sync queue and conflict messaging.","preview":{"type":"badge","label":"Offline"},"tags":["resilience","could"]}]},{"id":"roles","kind":"palette","label":"Role catalog","description":"Starting personas or roles. Edit reach after adding one.","options":[{"id":"guest","label":"Guest","definition":"Unauthenticated visitor with public access only.","preview":{"type":"node","nodeType":"screen","label":"Guest"},"tags":["persona","public"]},{"id":"member","label":"Member","definition":"Signed-in user acting on their own data.","preview":{"type":"node","nodeType":"screen","label":"Member"},"tags":["persona","user"]},{"id":"editor","label":"Editor","definition":"User who can create and change shared content.","preview":{"type":"node","nodeType":"screen","label":"Editor"},"tags":["persona","content"]},{"id":"admin","label":"Admin","definition":"Operator with management and configuration access.","preview":{"type":"node","nodeType":"start","label":"Admin"},"tags":["persona","operations"]},{"id":"viewer","label":"Viewer","definition":"Read-only user for reports and shared views.","preview":{"type":"node","nodeType":"end","label":"Viewer"},"tags":["persona","read-only"]}]}],"defaults":{"screens":[{"id":"home","name":"Home","type":"start","blocks":["header","hero","list"]},{"id":"search","name":"Search","type":"screen","blocks":["header","nav","form","list"]},{"id":"detail","name":"Detail","type":"screen","blocks":["header","card-grid","form"]},{"id":"error","name":"Error","type":"error","blocks":["header","empty-state"]},{"id":"empty","name":"No results","type":"empty","blocks":["header","form","empty-state"]}],"transitions":[{"from":"home","to":"search","trigger":"tap search","condition":""},{"from":"search","to":"detail","trigger":"select result","condition":"results exist"},{"from":"search","to":"empty","trigger":"no matches","condition":"zero results"},{"from":"search","to":"error","trigger":"request fails","condition":"network error"},{"from":"detail","to":"home","trigger":"back","condition":""}],"features":[{"id":"search","label":"Search","priority":"must","phase":"1","screens":["home","search","empty"]},{"id":"authentication","label":"Authentication","priority":"must","phase":"1","screens":["home"]},{"id":"crud","label":"CRUD","priority":"should","phase":"2","screens":["search","detail"]}],"roles":[{"id":"guest","name":"Guest","reach":["home","search"]},{"id":"member","name":"Member","reach":["home","search","detail"]},{"id":"admin","name":"Admin","reach":["home","search","detail","error"]}]},"rules":[]};
-window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"urn:forge-kit:flow-spec:1","title":"forge-kit flow spec","type":"object","additionalProperties":false,"required":["schema_version","studio","created_at","selections"],"properties":{"schema_version":{"const":1},"studio":{"const":"flow"},"created_at":{"type":"string","minLength":1},"selections":{"type":"object","additionalProperties":false,"required":["screens","transitions","features","roles"],"properties":{"screens":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","name","type","blocks"],"properties":{"id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},"type":{"enum":["start","screen","end","error","empty"]},"blocks":{"type":"array","items":{"type":"string","minLength":1}}}}},"transitions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["from","to","trigger","condition"],"properties":{"from":{"type":"string","minLength":1},"to":{"type":"string","minLength":1},"trigger":{"type":"string"},"condition":{"type":"string"}}}},"features":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","label","priority","phase","screens"],"properties":{"id":{"type":"string","minLength":1},"label":{"type":"string","minLength":1},"priority":{"enum":["must","should","could","not now"]},"phase":{"type":"string"},"screens":{"type":"array","items":{"type":"string","minLength":1}}}}},"roles":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","name","reach"],"properties":{"id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},"reach":{"type":"array","items":{"type":"string","minLength":1}}}}}}}}};
+window.WH_PROJECT = {"name":"whiplash","tagline":"Harsh commands. Decisive execution.","specs_dir":".whiplash/specs","state_dir":".whiplash"};
+window.WH_STUDIO = "flow";
+window.WH_CATALOG = {"dimensions":[{"id":"blocks","kind":"palette","label":"Block palette","description":"Rough wireframe blocks for each screen. No styling.","options":[{"id":"header","label":"Header","definition":"Top bar with title and primary action.","preview":{"type":"wireframe","blocks":["header","header"]},"tags":["structure","top"]},{"id":"nav","label":"Nav","definition":"Navigation links or tabs between areas.","preview":{"type":"wireframe","blocks":["nav","nav","nav"]},"tags":["navigation"]},{"id":"hero","label":"Hero","definition":"Large opening block with headline and call to action.","preview":{"type":"wireframe","blocks":["hero","hero","hero"]},"tags":["opening","marketing"]},{"id":"list","label":"List","definition":"Repeating row list for scanned content.","preview":{"type":"wireframe","blocks":["list","list","list","list"]},"tags":["content","rows"]},{"id":"form","label":"Form","definition":"Labeled fields with submit action.","preview":{"type":"wireframe","blocks":["form","form","form"]},"tags":["input","submit"]},{"id":"table","label":"Table","definition":"Column headers over dense rows.","preview":{"type":"wireframe","blocks":["table","table","table"]},"tags":["data","dense"]},{"id":"chart","label":"Chart","definition":"Visual metric or trend block with a text alternative.","preview":{"type":"chart","bars":[2,5,3,7]},"tags":["metric","visual"]},{"id":"card-grid","label":"Card grid","definition":"Grid of cards for repeatable items.","preview":{"type":"wireframe","blocks":["card-grid","card-grid"]},"tags":["grid","items"]},{"id":"modal","label":"Modal","definition":"Overlay dialog that focuses on one task.","preview":{"type":"wireframe","blocks":["modal"]},"tags":["overlay","focus"]},{"id":"empty-state","label":"Empty state","definition":"Message and next action when no data exists.","preview":{"type":"wireframe","blocks":["empty-state","empty-state"]},"tags":["empty","guidance"]}]},{"id":"features","kind":"palette","label":"Feature catalog","description":"Common product features. Add one to the feature map or extend this JSON file.","options":[{"id":"authentication","label":"Authentication","definition":"Sign up, sign in, sessions and password recovery.","preview":{"type":"badge","label":"Auth"},"tags":["account","must"]},{"id":"profile","label":"Profile","definition":"User profile viewing and editing.","preview":{"type":"badge","label":"Profile"},"tags":["account","should"]},{"id":"search","label":"Search","definition":"Query input, results list and empty result state.","preview":{"type":"badge","label":"Search"},"tags":["discovery","must"]},{"id":"crud","label":"CRUD","definition":"Create, read, update and delete a primary record.","preview":{"type":"badge","label":"CRUD"},"tags":["core","must"]},{"id":"file-upload","label":"File upload","definition":"Upload, validate, store and retrieve files.","preview":{"type":"badge","label":"Upload"},"tags":["files","should"]},{"id":"payments","label":"Payments","definition":"Checkout, payment confirmation and receipts.","preview":{"type":"badge","label":"Payments"},"tags":["revenue","should"]},{"id":"notifications","label":"Notifications","definition":"In-app, email or push notices with preferences.","preview":{"type":"badge","label":"Notify"},"tags":["messaging","could"]},{"id":"settings","label":"Settings","definition":"User or workspace preferences.","preview":{"type":"badge","label":"Settings"},"tags":["preferences","should"]},{"id":"admin","label":"Admin","definition":"Privileged management screens and roles.","preview":{"type":"badge","label":"Admin"},"tags":["operations","could"]},{"id":"onboarding","label":"Onboarding","definition":"First-run steps that lead to the first value moment.","preview":{"type":"badge","label":"Onboarding"},"tags":["growth","should"]},{"id":"analytics","label":"Analytics","definition":"KPI cards, charts and dashboard views.","preview":{"type":"chart","bars":[3,6,4,8]},"tags":["metrics","could"]},{"id":"i18n","label":"Internationalization","definition":"Translated copy, locale formats and right-to-left support.","preview":{"type":"badge","label":"i18n"},"tags":["locale","could"]},{"id":"offline","label":"Offline","definition":"Local cache, sync queue and conflict messaging.","preview":{"type":"badge","label":"Offline"},"tags":["resilience","could"]}]},{"id":"roles","kind":"palette","label":"Role catalog","description":"Starting personas or roles. Edit reach after adding one.","options":[{"id":"guest","label":"Guest","definition":"Unauthenticated visitor with public access only.","preview":{"type":"node","nodeType":"screen","label":"Guest"},"tags":["persona","public"]},{"id":"member","label":"Member","definition":"Signed-in user acting on their own data.","preview":{"type":"node","nodeType":"screen","label":"Member"},"tags":["persona","user"]},{"id":"editor","label":"Editor","definition":"User who can create and change shared content.","preview":{"type":"node","nodeType":"screen","label":"Editor"},"tags":["persona","content"]},{"id":"admin","label":"Admin","definition":"Operator with management and configuration access.","preview":{"type":"node","nodeType":"start","label":"Admin"},"tags":["persona","operations"]},{"id":"viewer","label":"Viewer","definition":"Read-only user for reports and shared views.","preview":{"type":"node","nodeType":"end","label":"Viewer"},"tags":["persona","read-only"]}]}],"defaults":{"screens":[{"id":"home","name":"Home","type":"start","blocks":["header","hero","list"]},{"id":"search","name":"Search","type":"screen","blocks":["header","nav","form","list"]},{"id":"detail","name":"Detail","type":"screen","blocks":["header","card-grid","form"]},{"id":"error","name":"Error","type":"error","blocks":["header","empty-state"]},{"id":"empty","name":"No results","type":"empty","blocks":["header","form","empty-state"]}],"transitions":[{"from":"home","to":"search","trigger":"tap search","condition":""},{"from":"search","to":"detail","trigger":"select result","condition":"results exist"},{"from":"search","to":"empty","trigger":"no matches","condition":"zero results"},{"from":"search","to":"error","trigger":"request fails","condition":"network error"},{"from":"detail","to":"home","trigger":"back","condition":""}],"features":[{"id":"search","label":"Search","priority":"must","phase":"1","screens":["home","search","empty"]},{"id":"authentication","label":"Authentication","priority":"must","phase":"1","screens":["home"]},{"id":"crud","label":"CRUD","priority":"should","phase":"2","screens":["search","detail"]}],"roles":[{"id":"guest","name":"Guest","reach":["home","search"]},{"id":"member","name":"Member","reach":["home","search","detail"]},{"id":"admin","name":"Admin","reach":["home","search","detail","error"]}]},"rules":[]};
+window.WH_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"urn:whiplash:flow-spec:1","title":"whiplash flow spec","type":"object","additionalProperties":false,"required":["schema_version","studio","created_at","selections"],"properties":{"schema_version":{"const":1},"studio":{"const":"flow"},"created_at":{"type":"string","minLength":1},"selections":{"type":"object","additionalProperties":false,"required":["screens","transitions","features","roles"],"properties":{"screens":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","name","type","blocks"],"properties":{"id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},"type":{"enum":["start","screen","end","error","empty"]},"blocks":{"type":"array","items":{"type":"string","minLength":1}}}}},"transitions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["from","to","trigger","condition"],"properties":{"from":{"type":"string","minLength":1},"to":{"type":"string","minLength":1},"trigger":{"type":"string"},"condition":{"type":"string"}}}},"features":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","label","priority","phase","screens"],"properties":{"id":{"type":"string","minLength":1},"label":{"type":"string","minLength":1},"priority":{"enum":["must","should","could","not now"]},"phase":{"type":"string"},"screens":{"type":"array","items":{"type":"string","minLength":1}}}}},"roles":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","name","reach"],"properties":{"id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},"reach":{"type":"array","items":{"type":"string","minLength":1}}}}}}}}};
 /* core/models.js */
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory();
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
@@ -301,7 +301,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory();
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
@@ -385,11 +385,11 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
         require('./tokens.js'),
         require('./models.js')
       )
-    : root.FK || {};
+    : root.WH || {};
   const api = factory(deps);
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (FK) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (WH) {
   'use strict';
 
   function buildSpec(studio, state, catalog, options) {
@@ -404,7 +404,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
         created_at: createdAt,
         selections: values,
       };
-      base.tokens = FK.deriveTokens(values, catalog || { dimensions: [] });
+      base.tokens = WH.deriveTokens(values, catalog || { dimensions: [] });
       return base;
     }
     if (studio === 'flow') {
@@ -429,7 +429,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
         apiStyle: custom.apiStyle || 'REST',
         nonFunctional: custom.nonFunctional || {},
       };
-      selections.recommendation = FK.recommendStorage(selections, catalog || { rules: [] });
+      selections.recommendation = WH.recommendStorage(selections, catalog || { rules: [] });
       return {
         schema_version: 1,
         studio: 'data',
@@ -452,7 +452,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory();
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
@@ -555,9 +555,9 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 /* core/tokens.js */
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
-  const deps = isNode ? require('./state.js') : root.FK || {};
+  const deps = isNode ? require('./state.js') : root.WH || {};
   const api = factory(deps);
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (stateApi) {
   'use strict';
@@ -805,7 +805,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory();
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
@@ -959,15 +959,15 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 (function () {
   'use strict';
 
-  const brand = window.FK_BRAND || { name: 'forge-kit', tagline: '' };
-  const studio = window.FK_STUDIO || 'ui';
-  const catalog = window.FK_CATALOG || { dimensions: [], defaults: {}, rules: [] };
-  const schema = window.FK_SCHEMA || {};
-  const FK = window.FK;
-  const e = FK.escapeHtml;
+  const project = window.WH_PROJECT || { name: 'whiplash', tagline: '' };
+  const studio = window.WH_STUDIO || 'ui';
+  const catalog = window.WH_CATALOG || { dimensions: [], defaults: {}, rules: [] };
+  const schema = window.WH_SCHEMA || {};
+  const WH = window.WH;
+  const e = WH.escapeHtml;
   const app = document.getElementById('app');
 
-  let state = FK.createState(catalog, studio);
+  let state = WH.createState(catalog, studio);
   let compareValues = null;
   let importMessage = '';
   const createdAt = new Date().toISOString();
@@ -1011,7 +1011,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function currentSpec() {
-    return FK.buildSpec(studio, state, catalog, { now: createdAt });
+    return WH.buildSpec(studio, state, catalog, { now: createdAt });
   }
 
   function dimension(id) {
@@ -1041,7 +1041,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
     return `<div class="tile">
       ${lockBtn}
       <button type="button" class="tile-btn" data-action="${action}" ${fieldAttr} ${valueAttr} aria-pressed="${selected ? 'true' : 'false'}" ${opts.extra || ''} style="background:transparent;border:0;padding:0;text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:4px" ${vocabAttrs(option.label, option.definition, option.tags)}>
-        ${FK.renderPreview(option.preview, option.label)}
+        ${WH.renderPreview(option.preview, option.label)}
         <span class="tile-label">${e(option.label)}</span>
         ${typeChip}
         <span class="tile-def">${e(option.definition || '')}</span>
@@ -1080,7 +1080,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function styleVars(tokens) {
-    const vars = FK.tokensToVars(tokens);
+    const vars = WH.tokensToVars(tokens);
     return Object.entries(vars).map(([key, value]) => `--${key}: ${String(value).replace(/"/g, '')}`).join('; ');
   }
 
@@ -1103,12 +1103,12 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function renderUi() {
-    const tokens = FK.deriveTokens(state.values, catalog);
-    const dims = FK.selectionDimensions(catalog).map(renderSelectionDim).join('');
+    const tokens = WH.deriveTokens(state.values, catalog);
+    const dims = WH.selectionDimensions(catalog).map(renderSelectionDim).join('');
     const compare = compareValues
       ? `<section class="panel"><h2>Compare directions</h2><div class="compare">
           <div><h3>Current</h3>${renderUiSample(tokens)}</div>
-          <div><h3>Alternative</h3>${renderUiSample(FK.deriveTokens(compareValues, catalog))}</div>
+          <div><h3>Alternative</h3>${renderUiSample(WH.deriveTokens(compareValues, catalog))}</div>
         </div><button type="button" data-action="clear-compare">Clear compare</button></section>`
       : '';
     return `<div class="layout">
@@ -1129,7 +1129,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function renderFlowSvg(custom) {
-    const model = FK.flowModel(custom);
+    const model = WH.flowModel(custom);
     const colWidth = 170;
     const rowHeight = 110;
     const positions = {};
@@ -1239,7 +1239,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   function renderFlowFeatures(custom) {
     const features = custom.features || [];
     const screens = (custom.screens || []).map((screen) => screen.id);
-    const matrix = FK.featureScreenMatrix(features, screens);
+    const matrix = WH.featureScreenMatrix(features, screens);
     const tableRows = features.map((feature) => `<tr><td>${e(feature.label || feature.id)}</td><td>${e(feature.priority || '')}</td><td>${e(feature.phase || '')}</td><td>${e((feature.screens || []).join(', '))}</td></tr>`).join('');
     const matrixHead = `<tr><th>Feature</th>${matrix.columns.map((col) => `<th>${e(col)}</th>`).join('')}</tr>`;
     const matrixRows = matrix.rows.map((row) => `<tr><td>${e(row.label)} (${e(row.priority)})</td>${row.cells.map((cell) => `<td>${cell ? 'yes' : '-'}</td>`).join('')}</tr>`).join('');
@@ -1265,7 +1265,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 
   function renderFlow() {
     const custom = state.custom;
-    const palettes = FK.paletteDimensions(catalog)
+    const palettes = WH.paletteDimensions(catalog)
       .filter((dim) => dim.id !== 'blocks')
       .map((dim) => {
         const action = dim.id === 'features' ? 'add-catalog-feature' : dim.id === 'roles' ? 'add-catalog-role' : 'add-block';
@@ -1297,7 +1297,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
           action: 'set-storage',
         })).join('')
       : '';
-    const rec = FK.recommendStorage(custom, catalog);
+    const rec = WH.recommendStorage(custom, catalog);
     return `<section class="panel"><h2>Storage choice</h2>
       <p class="muted">Each tile states plain-language strengths and costs. Engine names are examples, not endorsements.</p>
       <div class="tiles">${tiles}</div>
@@ -1336,7 +1336,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function renderDataEr(custom) {
-    const layout = FK.erLayout(custom.entities || []);
+    const layout = WH.erLayout(custom.entities || []);
     const height = Math.max(160, Math.max(0, ...layout.map((item) => item.y + item.height)) + 20);
     const boxes = layout.map((item) => `<g>
       <rect class="nodebox" x="${item.x}" y="${item.y}" width="${item.width}" height="${item.height}" rx="8"></rect>
@@ -1387,7 +1387,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function renderDataApi(custom) {
-    const surface = FK.deriveApiSurface(custom);
+    const surface = WH.deriveApiSurface(custom);
     const rows = surface.endpoints.map((endpoint) => `<tr><td>${e(endpoint.method)}</td><td><code>${e(endpoint.path)}</code></td><td>${e(endpoint.label)}</td></tr>`).join('');
     return `<section class="panel"><h2>API surface</h2>
       <label class="label" for="api-style">Style</label>
@@ -1411,8 +1411,8 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
   }
 
   function renderDataPreview(custom) {
-    const rec = FK.recommendStorage(custom, catalog);
-    const surface = FK.deriveApiSurface(custom);
+    const rec = WH.recommendStorage(custom, catalog);
+    const surface = WH.deriveApiSurface(custom);
     return `<section class="panel"><h2>Live preview</h2>
       <p><strong>Storage:</strong> ${e(optionLabel('storage', custom.storage || rec.storage))} <span class="muted">(catalog rule ${e(rec.rule_id)}; heuristic)</span></p>
       <p><strong>Entities:</strong> ${e((custom.entities || []).map((entity) => entity.name || entity.id).join(', ') || 'none')}</p>
@@ -1447,14 +1447,14 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
     } catch (error) {
       spec = { error: String(error) };
     }
-    const errors = FK.validateSchema(schema, spec);
+    const errors = WH.validateSchema(schema, spec);
     const status = errors.length === 0
       ? `<p class="msg good">Valid against the ${e(studio)} spec schema.</p>`
       : `<p class="msg bad">Schema errors: ${e(errors.join('; '))}</p>`;
-    const css = studio === 'ui' ? FK.toCssVariables(spec.tokens || {}) : '';
+    const css = studio === 'ui' ? WH.toCssVariables(spec.tokens || {}) : '';
     return `<section class="panel" id="export-panel">
       <h2>Export</h2>
-      <p class="muted">Save the JSON into <code>${e((brand && brand.specs_dir) || '.forge-kit/specs')}/${e(studio)}-spec.json</code>. Everything runs offline in this file.</p>
+      <p class="muted">Save the JSON into <code>${e((project && project.specs_dir) || '.whiplash/specs')}/${e(studio)}-spec.json</code>. Everything runs offline in this file.</p>
       ${status}
       ${importMessage ? `<p class="msg">${e(importMessage)}</p>` : ''}
       <div class="row">
@@ -1476,7 +1476,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
     else if (studio === 'flow') main = renderFlow();
     else main = renderData();
     app.innerHTML = `<header class="top">
-        <div><h1>${e(title)}</h1><div class="brand">${e(brand.name || 'forge-kit')} · ${e(brand.tagline || '')}</div></div>
+        <div><h1>${e(title)}</h1><div class="project-tag">${e(project.name || 'whiplash')} · ${e(project.tagline || '')}</div></div>
         <span class="spacer"></span>
         <button type="button" data-action="theme">Toggle theme</button>
       </header>
@@ -1486,7 +1486,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
 
   function setSpecToState(spec) {
     if (studio === 'ui') {
-      for (const dim of FK.selectionDimensions(catalog)) {
+      for (const dim of WH.selectionDimensions(catalog)) {
         if (spec.selections && Object.prototype.hasOwnProperty.call(spec.selections, dim.id)) {
           state.values[dim.id] = spec.selections[dim.id];
         }
@@ -1518,14 +1518,14 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
     if (!target) return;
     const action = target.dataset.action;
     if (action === 'set') {
-      FK.setValue(state, catalog, target.dataset.field, target.dataset.value);
+      WH.setValue(state, catalog, target.dataset.field, target.dataset.value);
     } else if (action === 'lock') {
-      FK.toggleLock(state, target.dataset.field);
+      WH.toggleLock(state, target.dataset.field);
     } else if (action === 'shuffle') {
-      state = FK.shuffleState(state, catalog);
+      state = WH.shuffleState(state, catalog);
       compareValues = null;
     } else if (action === 'compare') {
-      const next = FK.shuffleState(state, catalog);
+      const next = WH.shuffleState(state, catalog);
       compareValues = next.values;
     } else if (action === 'clear-compare') {
       compareValues = null;
@@ -1557,7 +1557,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
     } else if (action === 'download') {
       download(`${studio}-spec.json`, JSON.stringify(currentSpec(), null, 2), 'application/json');
     } else if (action === 'download-css') {
-      download('tokens.css', FK.toCssVariables(currentSpec().tokens || {}), 'text/css');
+      download('tokens.css', WH.toCssVariables(currentSpec().tokens || {}), 'text/css');
     } else if (action === 'set-storage') {
       state.custom.storage = target.dataset.value;
     } else if (action === 'select-screen') {
@@ -1660,7 +1660,7 @@ window.FK_SCHEMA = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"u
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          const errors = FK.validateSchema(schema, parsed);
+          const errors = WH.validateSchema(schema, parsed);
           if (errors.length > 0) {
             importMessage = `Import rejected: ${errors.join('; ')}`;
           } else {

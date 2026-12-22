@@ -1,5 +1,5 @@
 {
-  "name": "forge-kit",
+  "name": "whiplash",
   "version": "0.2.0",
   "description": "Compile messy coding requests into short, imperative, verifiable directives grounded in repository facts.",
   "license": "MIT",
@@ -15,33 +15,34 @@
   ],
   "pi": {
     "extensions": [
-      "./.pi/extensions/forge-kit.ts"
+      "./.pi/extensions/whiplash.ts"
     ],
     "skills": [
       "./skills"
     ]
   },
   "scripts": {
-    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs tests/rename.test.cjs tests/studio-shared.test.cjs tests/studios-ui.test.cjs tests/studios-flow.test.cjs tests/studios-data.test.cjs tests/blueprint.test.cjs tests/compiler-integration.test.cjs tests/analytics.test.cjs tests/audit.test.cjs tests/regression.test.cjs tests/docs.test.cjs tests/lint-terms.test.cjs tests/check-scope.test.cjs tests/scope-enforcement.test.cjs",
+    "test": "node --test tests/advise.test.cjs tests/bump-version.test.cjs tests/gather-context.test.cjs tests/hooks.test.cjs tests/lint-directive.test.cjs tests/lint-tone.test.cjs tests/manifests.test.cjs tests/package.test.cjs tests/reference-manifest.test.cjs tests/state.test.cjs tests/validate-skills.test.cjs tests/verify.test.cjs tests/release.test.cjs tests/rename.test.cjs tests/studio-shared.test.cjs tests/studios-ui.test.cjs tests/studios-flow.test.cjs tests/studios-data.test.cjs tests/blueprint.test.cjs tests/compiler-integration.test.cjs tests/analytics.test.cjs tests/audit.test.cjs tests/regression.test.cjs tests/docs.test.cjs tests/lint-terms.test.cjs tests/check-scope.test.cjs tests/scope-enforcement.test.cjs benchmark/tests/grade-benchmark.test.cjs benchmark/tests/swebench-adapter.test.cjs benchmark/tests/openai-driver.test.cjs benchmark/tests/loadenv.test.cjs benchmark/tests/token-model.test.cjs benchmark/tests/skill-loader.test.cjs",
     "validate": "node scripts/validate-skills.cjs",
     "lint-tone": "node scripts/lint-tone.cjs",
     "bump": "node scripts/bump-version.cjs",
     "check": "npm test && npm run validate && npm run lint-tone && node scripts/lint-terms.cjs && node scripts/check-scope.cjs"
   },
   "files": [
-    "skills",
-    "agents",
-    "commands",
-    "hooks",
     ".claude-plugin",
     ".codex-plugin",
     ".pi",
-    "README.md",
     "LICENSE",
     "NOTICE.md",
-    "studios",
-    "scripts",
+    "README.md",
+    "agents",
+    "assets",
+    "project.json",
+    "commands",
+    "hooks",
     "schemas",
-    "brand.json"
+    "scripts",
+    "skills",
+    "studios"
   ]
 }

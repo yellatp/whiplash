@@ -12,12 +12,12 @@ const STUDIO = path.join(ROOT, 'studios', 'ui');
 const SCRIPTS = path.join(ROOT, 'scripts');
 
 function loadFK() {
-  const FK = {};
+  const WH = {};
   const base = path.join(ROOT, 'studios', 'shared', 'core');
   for (const name of ['validate.js', 'state.js', 'tokens.js', 'models.js', 'preview.js', 'spec.js']) {
-    Object.assign(FK, require(path.join(base, name)));
+    Object.assign(WH, require(path.join(base, name)));
   }
-  return FK;
+  return WH;
 }
 
 function loadCatalog() {
@@ -26,10 +26,10 @@ function loadCatalog() {
 }
 
 function defaultSpec() {
-  const FK = loadFK();
+  const WH = loadFK();
   const catalog = loadCatalog();
-  const state = FK.createState(catalog, 'ui');
-  return { FK, catalog, spec: FK.buildSpec('ui', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
+  const state = WH.createState(catalog, 'ui');
+  return { WH, catalog, spec: WH.buildSpec('ui', state, catalog, { now: '2026-12-20T00:00:00.000Z' }) };
 }
 
 test('UI catalog covers all twelve dimensions and required vocabulary', () => {
@@ -70,20 +70,20 @@ test('UI catalog covers all twelve dimensions and required vocabulary', () => {
 });
 
 test('every UI catalog option preview renders', () => {
-  const FK = loadFK();
+  const WH = loadFK();
   const catalog = loadCatalog();
   for (const dim of catalog.dimensions) {
     for (const option of dim.options) {
-      const markup = FK.renderPreview(option.preview, option.label);
+      const markup = WH.renderPreview(option.preview, option.label);
       assert.ok(typeof markup === 'string' && markup.includes('<'), `${dim.id}/${option.id}`);
     }
   }
 });
 
 test('default UI export validates against the schema', () => {
-  const { FK, spec } = defaultSpec();
+  const { WH, spec } = defaultSpec();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'ui-spec.schema.json'), 'utf8'));
-  assert.deepEqual(FK.validateSchema(schema, spec), []);
+  assert.deepEqual(WH.validateSchema(schema, spec), []);
   assert.equal(spec.schema_version, 1);
   assert.equal(spec.studio, 'ui');
   assert.ok(spec.tokens.color.primary);
@@ -91,7 +91,7 @@ test('default UI export validates against the schema', () => {
 });
 
 test('UI valid and invalid fixtures match the schema', () => {
-  const FK = loadFK();
+  const WH = loadFK();
   const schema = JSON.parse(fs.readFileSync(path.join(STUDIO, 'schema', 'ui-spec.schema.json'), 'utf8'));
   const valid = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'ui', 'valid.json'), 'utf8')
@@ -99,12 +99,12 @@ test('UI valid and invalid fixtures match the schema', () => {
   const invalid = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'evals', 'studio-specs', 'ui', 'invalid.json'), 'utf8')
   );
-  assert.deepEqual(FK.validateSchema(schema, valid), []);
-  assert.ok(FK.validateSchema(schema, invalid).length > 0);
+  assert.deepEqual(WH.validateSchema(schema, valid), []);
+  assert.ok(WH.validateSchema(schema, invalid).length > 0);
 });
 
 test('UI studio builds deterministically and has no external requests', () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-ui-build-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-ui-build-'));
   try {
     const first = spawnSync(process.execPath, [path.join(SCRIPTS, 'build-studio.cjs'), '--studio', 'ui', '--out-dir', out], { encoding: 'utf8' });
     assert.equal(first.status, 0, first.stderr);
@@ -125,17 +125,17 @@ test('UI studio builds deterministically and has no external requests', () => {
 });
 
 test('check-tokens passes matching CSS and fails a mismatch', () => {
-  const { FK, spec } = defaultSpec();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-tokens-'));
+  const { WH, spec } = defaultSpec();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-tokens-'));
   try {
     const specFile = path.join(dir, 'ui-spec.json');
     const cssFile = path.join(dir, 'tokens.css');
     fs.writeFileSync(specFile, JSON.stringify(spec));
-    fs.writeFileSync(cssFile, FK.toCssVariables(spec.tokens));
+    fs.writeFileSync(cssFile, WH.toCssVariables(spec.tokens));
     const ok = spawnSync(process.execPath, [path.join(SCRIPTS, 'check-tokens.cjs'), '--spec', specFile, '--css', cssFile], { encoding: 'utf8' });
     assert.equal(ok.status, 0, ok.stdout);
     assert.equal(JSON.parse(ok.stdout).pass, true);
-    fs.writeFileSync(cssFile, FK.toCssVariables(spec.tokens).replace(/--color-primary: #[0-9a-f]+;/, '--color-primary: #ff0000;'));
+    fs.writeFileSync(cssFile, WH.toCssVariables(spec.tokens).replace(/--color-primary: #[0-9a-f]+;/, '--color-primary: #ff0000;'));
     const bad = spawnSync(process.execPath, [path.join(SCRIPTS, 'check-tokens.cjs'), '--spec', specFile, '--css', cssFile], { encoding: 'utf8' });
     assert.equal(bad.status, 1);
     assert.equal(JSON.parse(bad.stdout).pass, false);

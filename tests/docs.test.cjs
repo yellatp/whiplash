@@ -59,14 +59,17 @@ test('built studios are current and offline', () => {
   }
 });
 
-test('documentation covers brand, scope, vocabulary sources and catalog', () => {
+test('documentation covers name, scope, vocabulary sources and catalog', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.match(readme, /forge-kit/);
-  assert.match(readme, /Forged in real builds\. Lean by design\./);
-  assert.match(readme, /What the repository ships/);
+  assert.match(readme, /whiplash/);
+  assert.match(readme, /Harsh commands\. Decisive execution\./);
+  // The README is a non-technical summary; technical details moved to docs.
+  assert.match(readme, /experiment/i);
+  assert.match(readme, /docs\/benchmark-results\.md/);
   assert.match(readme, /SCOPE\.md/);
-  assert.match(readme, /not browser-tested/i);
-  assert.match(readme, /not yet run/i);
+  const guide = fs.readFileSync(path.join(ROOT, 'docs', 'technical-guide.md'), 'utf8');
+  assert.match(guide, /not browser-tested/i);
+  assert.match(guide, /What the repository ships|Repository layout/);
   const vocab = fs.readFileSync(path.join(ROOT, 'docs', 'design-vocabulary-sources.md'), 'utf8');
   assert.match(vocab, /https:\/\/www\.w3\.org\/TR\/WCAG22\//);
   assert.match(vocab, /https:\/\/tr\.designtokens\.org\/format\//);

@@ -28,7 +28,7 @@ test('audit fixtures match the findings schema', () => {
 });
 
 test('gate passes valid findings and fails closed on malformed files', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-audit-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-audit-'));
   try {
     const validFile = path.join(dir, 'valid.json');
     fs.writeFileSync(validFile, JSON.stringify(VALID));
@@ -70,14 +70,14 @@ test('gate rejects verified findings without an independent verifier', () => {
 });
 
 test('gate records a baseline and reports unchanged audited files on the next run', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-audit-base-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-audit-base-'));
   try {
     fs.mkdirSync(path.join(dir, 'src', 'auth'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'src', 'auth', 'session.js'), 'console.log(token);\n');
     fs.writeFileSync(path.join(dir, 'src', 'app.js'), 'export const app = 1;\n');
     const findings = path.join(dir, 'findings.json');
     fs.writeFileSync(findings, JSON.stringify(VALID));
-    const baseline = path.join(dir, '.forge-kit', 'audit-baseline.json');
+    const baseline = path.join(dir, '.whiplash', 'audit-baseline.json');
     const first = run([GATE, '--findings', findings, '--root', dir, '--baseline', baseline, '--audited-file', 'src/app.js']);
     assert.equal(first.status, 0, first.stdout);
     const firstJson = JSON.parse(first.stdout);
@@ -95,9 +95,9 @@ test('gate records a baseline and reports unchanged audited files on the next ru
 });
 
 test('advise prints plan, questions and not measured estimates before an audit', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-audit-advise-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-audit-advise-'));
   try {
-    fs.mkdirSync(path.join(dir, '.forge-kit'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.whiplash'), { recursive: true });
     const directive = {
       schema_version: 1,
       directive_id: '20261220-audit-security',
@@ -118,7 +118,7 @@ test('advise prints plan, questions and not measured estimates before an audit',
       acceptance_commands: [],
       assumptions: [],
     };
-    const file = path.join(dir, '.forge-kit', 'directive.json');
+    const file = path.join(dir, '.whiplash', 'directive.json');
     fs.writeFileSync(file, JSON.stringify(directive));
     const result = run([ADVISE, '--root', dir]);
     assert.equal(result.status, 0, result.stderr);

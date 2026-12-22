@@ -1,7 +1,7 @@
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory();
-  root.FK = Object.assign(root.FK || {}, api);
+  root.WH = Object.assign(root.WH || {}, api);
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';

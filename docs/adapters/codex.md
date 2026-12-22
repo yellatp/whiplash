@@ -14,7 +14,7 @@ Ask Codex to read `skills/compile-directive/SKILL.md` and follow the request, or
 the command wrappers if your host loads `commands/`.
 
 - First run per repository: setup skill (`skills/setup-project/SKILL.md`).
-- Compile and execute: core skill with `/forge-kit:compile-directive <request>`.
+- Compile and execute: core skill with `/whiplash:compile-directive <request>`.
 - Show only: preview skill.
 - Reprint last: last skill.
 - `//raw` bypasses compilation.

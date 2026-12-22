@@ -58,9 +58,9 @@ function makeReport(overrides = {}) {
 }
 
 function withRepo(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-kit-verify-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whiplash-verify-'));
   try {
-    fs.writeFileSync(path.join(dir, '.gitignore'), '.forge-kit/\n');
+    fs.writeFileSync(path.join(dir, '.gitignore'), '.whiplash/\n');
     fs.mkdirSync(path.join(dir, 'src'));
     fs.writeFileSync(path.join(dir, 'src', 'app.py'), 'x = 1\n');
     fs.writeFileSync(path.join(dir, 'src', 'forbidden.py'), 'y = 2\n');
@@ -68,7 +68,7 @@ function withRepo(fn) {
     git(dir, ['init', '-q']);
     git(dir, ['add', '-A']);
     git(dir, ['commit', '-q', '-m', 'init']);
-    fs.mkdirSync(path.join(dir, '.forge-kit'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.whiplash'), { recursive: true });
     return fn(dir);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -76,8 +76,8 @@ function withRepo(fn) {
 }
 
 function runVerify(dir, directive, report, extraArgs = []) {
-  fs.writeFileSync(path.join(dir, '.forge-kit', 'directive.json'), JSON.stringify(directive));
-  fs.writeFileSync(path.join(dir, '.forge-kit', 'report.json'), JSON.stringify(report));
+  fs.writeFileSync(path.join(dir, '.whiplash', 'directive.json'), JSON.stringify(directive));
+  fs.writeFileSync(path.join(dir, '.whiplash', 'report.json'), JSON.stringify(report));
   const result = spawnSync(
     process.execPath,
     [SCRIPT, '--root', dir, ...extraArgs],
@@ -105,7 +105,7 @@ test('passing case writes baseline and later run matches', () => {
     assert.equal(first.json.pass, true);
     assert.equal(first.json.baseline.status, 'written');
     const baseline = JSON.parse(
-      fs.readFileSync(path.join(dir, '.forge-kit', 'baseline.json'), 'utf8')
+      fs.readFileSync(path.join(dir, '.whiplash', 'baseline.json'), 'utf8')
     );
     assert.equal(baseline.schema_version, 1);
     assert.equal(baseline.directive_id, 'd1');
@@ -262,16 +262,16 @@ test('report schema and status are enforced', () => {
   });
 });
 
-test('.forge-kit files are ignored by the diff check', () => {
+test('.whiplash files are ignored by the diff check', () => {
   withRepo((dir) => {
     modify(dir, 'src/app.py');
-    fs.writeFileSync(path.join(dir, '.forge-kit', 'report.json'), '{}\n');
+    fs.writeFileSync(path.join(dir, '.whiplash', 'report.json'), '{}\n');
     const result = runVerify(
       dir,
       makeDirective(),
       makeReport({ files_modified: ['src/app.py'] })
     );
     assert.equal(result.status, 0, JSON.stringify(result.json));
-    assert.ok(!result.json.changed_files.includes('.forge-kit/report.json'));
+    assert.ok(!result.json.changed_files.includes('.whiplash/report.json'));
   });
 });

@@ -26,8 +26,8 @@ Statuses: compiled, approved, running, verified, failed, blocked.
 Legal transitions: compiled -> approved|blocked; approved -> running|blocked;
 running -> verified|failed|blocked; failed -> running (retries remaining)|blocked;
 blocked -> compiled; verified -> none.
-State file: ~/.forge-kit/state.json (override with FORGE_KIT_STATE_FILE).
-Directives and reports stay under <repo>/.forge-kit/missions/<id>/; the store keeps paths, status, scope and history.`;
+State file: ~/.whiplash/state.json (override with WHIPLASH_STATE_FILE).
+Directives and reports stay under <repo>/.whiplash/missions/<id>/; the store keeps paths, status, scope and history.`;
 
 const STATUSES = ['compiled', 'approved', 'running', 'verified', 'failed', 'blocked'];
 const ROLES = ['investigator', 'builder', 'qa'];
@@ -44,8 +44,8 @@ const BOOLEAN_FLAGS = new Set(['confirmedByHuman']);
 const ARRAY_FLAGS = new Set(['scopeIn', 'scopeOut', 'addIn', 'removeOut']);
 
 function statePath() {
-  if (process.env.FORGE_KIT_STATE_FILE) return path.resolve(process.env.FORGE_KIT_STATE_FILE);
-  return path.join(os.homedir(), '.forge-kit', 'state.json');
+  if (process.env.WHIPLASH_STATE_FILE) return path.resolve(process.env.WHIPLASH_STATE_FILE);
+  return path.join(os.homedir(), '.whiplash', 'state.json');
 }
 
 function lockPath() {
@@ -59,7 +59,7 @@ function sleep(ms) {
 function withLock(fn) {
   const file = lockPath();
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const timeout = Number(process.env.FORGE_KIT_LOCK_TIMEOUT_MS || 2000);
+  const timeout = Number(process.env.WHIPLASH_LOCK_TIMEOUT_MS || 2000);
   const started = Date.now();
   let handle = null;
   while (handle === null) {
@@ -155,9 +155,9 @@ function ensureGitignore(root) {
   const file = path.join(root, '.gitignore');
   let lines = [];
   if (fs.existsSync(file)) lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-  if (lines.some((line) => line.trim() === '.forge-kit/')) return;
+  if (lines.some((line) => line.trim() === '.whiplash/')) return;
   const content = lines.join('\n').trimEnd();
-  fs.writeFileSync(file, `${content ? `${content}\n` : ''}.forge-kit/\n`);
+  fs.writeFileSync(file, `${content ? `${content}\n` : ''}.whiplash/\n`);
 }
 
 function currentProjectId(root) {
@@ -256,7 +256,7 @@ function cmdNew(argv) {
   return withLock(() => {
     const state = loadState();
     const id = newMissionId(state);
-    const relDir = path.posix.join('.forge-kit', 'missions', id);
+    const relDir = path.posix.join('.whiplash', 'missions', id);
     fs.mkdirSync(path.join(root, relDir), { recursive: true });
     ensureGitignore(root);
     const timestamp = nowIso();
@@ -318,7 +318,7 @@ function locateVerifyResult(root, mission, explicit) {
   if (mission.directive_path) {
     candidates.push(path.join(root, path.dirname(mission.directive_path), 'verify-result.json'));
   }
-  candidates.push(path.join(root, '.forge-kit', 'verify-result.json'));
+  candidates.push(path.join(root, '.whiplash', 'verify-result.json'));
   for (const file of candidates) {
     if (fs.existsSync(file)) return file;
   }

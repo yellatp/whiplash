@@ -10,7 +10,7 @@ Open the offline data studio, guide the user and save `data-spec.json`.
 ## Overview
 
 Open the offline data studio, work through its seven views, and save
-`data-spec.json` under `.forge-kit/specs/`. Every recommendation comes from an
+`data-spec.json` under `.whiplash/specs/`. Every recommendation comes from an
 explicit catalog rule with a stated rationale and a heuristic label. The studio
 produces specs only.
 
@@ -47,7 +47,7 @@ produces specs only.
    endpoint list, labeled heuristic.
 8. UPDATE non-functional needs. Set consistency, scale, retention, backup,
    multi-tenancy, auth model, caching, file storage and migration approach.
-9. EXPORT the spec. Save as `.forge-kit/specs/data-spec.json`. The export panel
+9. EXPORT the spec. Save as `.whiplash/specs/data-spec.json`. The export panel
    validates against `data-spec.schema.json`; fix errors before handoff.
 10. ROUTE to the next skill or command. Report the spec path, chosen storage, rule id, heuristic
     label and next step: compile a builder directive citing the data spec.

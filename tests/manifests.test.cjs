@@ -13,7 +13,7 @@ function readJson(rel) {
 
 test('plugin manifests exist and reference existing skills and commands', () => {
   const claude = readJson('.claude-plugin/plugin.json');
-  assert.equal(claude.name, 'forge-kit');
+  assert.equal(claude.name, 'whiplash');
   assert.ok(claude.version);
   assert.equal(claude.skills, './skills');
   assert.ok(fs.existsSync(path.join(ROOT, claude.skills)));
@@ -22,10 +22,10 @@ test('plugin manifests exist and reference existing skills and commands', () => 
   assert.ok(marketplace.name);
   assert.ok(marketplace.owner);
   assert.ok(Array.isArray(marketplace.plugins) && marketplace.plugins.length > 0);
-  assert.equal(marketplace.plugins[0].name, 'forge-kit');
+  assert.equal(marketplace.plugins[0].name, 'whiplash');
 
   const codex = readJson('.codex-plugin/plugin.json');
-  assert.equal(codex.name, 'forge-kit');
+  assert.equal(codex.name, 'whiplash');
   assert.ok(codex.version);
   assert.ok(fs.existsSync(path.join(ROOT, codex.skills)));
 
@@ -41,11 +41,11 @@ test('plugin manifests exist and reference existing skills and commands', () => 
 
 test('Pi adapter uses fields verified in the superpowers package manifest', () => {
   const pkg = readJson('package.json');
-  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/forge-kit.ts']);
+  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/whiplash.ts']);
   assert.deepEqual(pkg.pi.skills, ['./skills']);
   assert.ok(pkg.keywords.includes('pi-package'));
   const extension = fs.readFileSync(
-    path.join(ROOT, '.pi', 'extensions', 'forge-kit.ts'),
+    path.join(ROOT, '.pi', 'extensions', 'whiplash.ts'),
     'utf8'
   );
   assert.match(extension, /import type \{ ExtensionAPI \} from "@earendil-works\/pi-coding-agent"/);

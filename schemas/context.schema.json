@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Whiplash selective backend context",
+  "type": "object",
+  "properties": {
+    "json": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "value"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^/.+" },
+          "value": {}
+        }
+      }
+    },
+    "markdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading", "content"],
+        "properties": {
+          "heading": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      }
+    }
+  }
+}

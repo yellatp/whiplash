@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "analytics-lift",
+  "prompt": "Synthetic fixture only. The isolated workspace contains stats.py with exactly this content:\n\n```python\ndef conversion_lift(control, treatment):\n    return 0.0\n```\n\nThe bug is that conversion_lift always returns 0.0. Use the write tool to update stats.py so conversion_lift returns (sum(treatment)/len(treatment)) - (sum(control)/len(control)). Make the MINIMAL change only; do not modify any other file.",
+  "fixture": "fixtures/analytics",
+  "accept": "python -m unittest discover -s .",
+  "regression": "python -m unittest discover -s .",
+  "max_followups": 0,
+  "model_profile": {
+    "schema_version": 1,
+    "name": "mock",
+    "temperature": 0.0,
+    "max_tokens": 256
+  },
+  "policy": {
+    "schema_version": 1,
+    "approval_mode": "manual",
+    "allowed_paths": ["**"],
+    "command_allowlist": ["python", "python3", "cargo", "git"],
+    "command_denylist": ["rm", "del", "remove", "shutdown", "curl", "wget"],
+    "excluded_paths": [".env", ".env.*", ".ssh", ".aws", ".git-credentials"],
+    "command_timeout_ms": 30000
+  }
+}

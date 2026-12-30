@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Whiplash policy configuration",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "approval_mode",
+    "allowed_paths",
+    "command_allowlist",
+    "command_denylist",
+    "excluded_paths",
+    "command_timeout_ms"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "approval_mode": { "enum": ["manual", "risk_based"] },
+    "allowed_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "command_allowlist": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "command_denylist": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "excluded_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "command_timeout_ms": { "type": "integer", "minimum": 1 }
+  }
+}

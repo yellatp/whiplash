@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Whiplash Git snapshot",
+  "type": "object",
+  "required": ["schema_version", "is_repo", "status", "diff", "error"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "is_repo": { "type": "boolean" },
+    "branch": { "type": ["string", "null"] },
+    "status": { "type": "string" },
+    "diff": { "type": "string" },
+    "error": { "type": ["string", "null"] }
+  }
+}

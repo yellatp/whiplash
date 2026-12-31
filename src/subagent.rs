@@ -34,8 +34,8 @@ pub struct SubagentResult {
 }
 
 /// Run a subagent with an isolated prompt. Fails closed when the depth cap is
-/// exceeded. The returned patches are applied by the *parent* under the same
-/// `policy.rs` checks as any other patch (policy inheritance).
+/// exceeded. The returned patches are advisory: callers decide whether to apply
+/// them under `policy.rs` (the swarm/flow orchestrators currently do not).
 pub fn run_subagent(
     backend: &mut dyn Backend,
     prompt: &str,

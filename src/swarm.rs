@@ -1,10 +1,10 @@
 //! Future work — supervised agent swarm coordinator (ADR-003).
 //!
 //! A coordinator that dispatches a task to role-scoped workers, each running in
-//! an isolated context via `run_subagent` with recursion depth capped at 2 and
-//! mandatory policy inheritance (patches are applied by the parent under the
-//! same `policy.rs` checks). Single-agent mode remains the default; a swarm is
-//! opt-in.
+//! an isolated context via `run_subagent` with recursion depth capped at 2.
+//! Single-agent mode remains the default; a swarm is opt-in. Swarms are
+//! **advisory/non-mutating**: they collect role text + usage only and do not
+//! apply patches to any workspace.
 
 use crate::backend::{Backend, TokenUsage};
 use crate::cancellation::CancellationToken;
@@ -46,6 +46,7 @@ fn role_prompt(role: &Role, coordinator_prompt: &str) -> String {
 
 /// Run a supervised swarm: dispatch the coordinator prompt to each role in
 /// turn, collecting isolated results. Depth is capped by `limits.max_depth`.
+/// Advisory: role patches are intentionally not applied to any workspace.
 pub fn run_swarm(
     backend: &mut dyn Backend,
     coordinator_prompt: &str,

@@ -14,8 +14,6 @@ use std::time::{Duration, Instant};
 pub struct PiConfig {
     pub binary: PathBuf,
     pub timeout_ms: u64,
-    pub allow_inner_tools: bool,
-    pub allowed_tools: Vec<String>,
     pub provider: Option<String>,
     pub model: Option<String>,
 }
@@ -25,8 +23,6 @@ impl Default for PiConfig {
         Self {
             binary: PathBuf::from("pi"),
             timeout_ms: 30_000,
-            allow_inner_tools: false,
-            allowed_tools: vec!["read".to_string(), "write".to_string()],
             provider: None,
             model: None,
         }
@@ -40,18 +36,6 @@ impl PiConfig {
         }
         if self.timeout_ms == 0 {
             return Err("Pi timeout must be greater than zero".to_string());
-        }
-        if self.allow_inner_tools {
-            if self.allowed_tools.is_empty() {
-                return Err("Pi inner tools require an explicit read/write allowlist".to_string());
-            }
-            if self
-                .allowed_tools
-                .iter()
-                .any(|tool| tool != "read" && tool != "write")
-            {
-                return Err("Pi inner tools are restricted to read and write".to_string());
-            }
         }
         for value in [&self.provider, &self.model] {
             if value.as_deref().is_some_and(|item| item.trim().is_empty()) {
@@ -96,9 +80,11 @@ impl Backend for PiBackend {
 
     fn capabilities(&self) -> BackendCapabilities {
         BackendCapabilities {
-            // With tools disabled there are no inner tools to intercept. If they
-            // are enabled, Pi executes them outside the host policy boundary.
-            inner_tools_host_intercepted: !self.config.allow_inner_tools,
+            // The Pi backend is non-mutating: it runs with `--no-tools`, so it
+            // never executes tools on the host and never needs approval for its
+            // read-only advice. All file mutation flows through Whiplash's own
+            // policy-checked patch application.
+            inner_tools_host_intercepted: true,
             supports_streaming: false,
         }
     }
@@ -114,8 +100,8 @@ impl Backend for PiBackend {
     ) -> Result<BackendResponse, String> {
         self.config.validate()?;
         let output = self.transport.run(&self.config, &request, cancellation)?;
-        let response = parse_events_with_options(&output, self.config.allow_inner_tools)?;
-        redact_response(response)
+        let response = parse_events(&output)?;
+        crate::redact::redact_response(response)
     }
 }
 
@@ -139,11 +125,7 @@ impl PiTransport for PiCommandTransport {
             .arg("--no-extensions")
             .arg("--no-skills")
             .arg("--no-context-files");
-        if config.allow_inner_tools {
-            command.arg("--tools").arg(config.allowed_tools.join(","));
-        } else {
-            command.arg("--no-tools");
-        }
+        command.arg("--no-tools");
         if let Some(provider) = &config.provider {
             command.arg("--provider").arg(provider);
         }
@@ -212,13 +194,6 @@ fn request_prompt(request: &BackendRequest) -> Result<String, String> {
 }
 
 pub fn parse_events(input: &str) -> Result<BackendResponse, String> {
-    parse_events_with_options(input, false)
-}
-
-fn parse_events_with_options(
-    input: &str,
-    allow_multiple_assistant_messages: bool,
-) -> Result<BackendResponse, String> {
     let mut content = String::new();
     let mut tool_calls = Vec::new();
     let mut patches = Vec::new();
@@ -258,10 +233,9 @@ fn parse_events_with_options(
                 if message.get("role").and_then(Value::as_str) != Some("assistant") {
                     continue;
                 }
-                if saw_assistant_message && !allow_multiple_assistant_messages {
+                if saw_assistant_message {
                     return Err(
-                        "multiple assistant message_end events are not supported without inner tools"
-                            .to_string(),
+                        "multiple assistant message_end events are not supported".to_string()
                     );
                 }
                 saw_assistant_message = true;
@@ -423,6 +397,9 @@ fn parse_message_content(message: &Value) -> Result<String, String> {
     }
 }
 
+/// Host-intercepts tool calls. With `--no-tools` Pi emits no tool calls, but if
+/// a host-intercepted stream ever reports a `write`, it is converted to a patch
+/// and applied by the runner under `policy.rs` — never executed by Pi itself.
 fn parse_tool_calls(message: &Value) -> Result<(Vec<ToolCall>, Vec<Patch>), String> {
     let mut calls = Vec::new();
     let mut patches = Vec::new();
@@ -494,34 +471,6 @@ fn usage_number(value: &Value, key: &str) -> Result<u32, String> {
         .as_u64()
         .and_then(|number| u32::try_from(number).ok())
         .ok_or_else(|| format!("Pi usage field {key} is invalid"))
-}
-
-fn redact_response(mut response: BackendResponse) -> Result<BackendResponse, String> {
-    let redactor = Redactor::new();
-    response.content = redactor.redact_text(&response.content);
-    for call in &mut response.tool_calls {
-        call.arguments = redactor.redact_json(call.arguments.clone());
-    }
-    for patch in &mut response.patches {
-        patch.content = redactor.redact_text(&patch.content);
-    }
-    let mut findings = redactor.scan_text(&response.content);
-    for call in &response.tool_calls {
-        findings.extend(redactor.scan_json(&call.arguments));
-    }
-    for patch in &response.patches {
-        findings.extend(redactor.scan_text(&patch.content));
-    }
-    if findings.is_empty() {
-        Ok(response)
-    } else {
-        findings.sort();
-        findings.dedup();
-        Err(format!(
-            "secret scan blocked Pi response: {}",
-            findings.join(", ")
-        ))
-    }
 }
 
 #[cfg(test)]
@@ -635,12 +584,9 @@ mod tests {
             })),
             event_line(json!({"type": "agent_settled", "aborted": false}))
         );
-        let config = PiConfig {
-            allow_inner_tools: true,
-            ..PiConfig::default()
-        };
+        let config = PiConfig::default();
         let mut backend = PiBackend::with_transport(config, Box::new(MockTransport { output }));
-        assert!(!backend.capabilities().inner_tools_host_intercepted);
+        assert!(backend.capabilities().inner_tools_host_intercepted);
         let response = backend.respond(request()).unwrap();
         assert!(!response.content.contains("dummy-secret"));
         assert!(!response.patches[0].content.contains("dummy-secret"));

@@ -158,7 +158,7 @@ impl Backend for GatewayBackend {
             }
         }
 
-        redact_response(response)
+        crate::redact::redact_response(response)
     }
 }
 
@@ -428,34 +428,6 @@ fn cost_f64(value: &Value) -> Option<f64> {
 
 fn to_u32(value: u64, field: &str) -> Result<u32, String> {
     u32::try_from(value).map_err(|_| format!("gateway usage {field} is out of range"))
-}
-
-fn redact_response(mut response: BackendResponse) -> Result<BackendResponse, String> {
-    let redactor = Redactor::new();
-    response.content = redactor.redact_text(&response.content);
-    for call in &mut response.tool_calls {
-        call.arguments = redactor.redact_json(call.arguments.clone());
-    }
-    for patch in &mut response.patches {
-        patch.content = redactor.redact_text(&patch.content);
-    }
-    let mut findings = redactor.scan_text(&response.content);
-    for call in &response.tool_calls {
-        findings.extend(redactor.scan_json(&call.arguments));
-    }
-    for patch in &response.patches {
-        findings.extend(redactor.scan_text(&patch.content));
-    }
-    if findings.is_empty() {
-        Ok(response)
-    } else {
-        findings.sort();
-        findings.dedup();
-        Err(format!(
-            "secret scan blocked gateway response: {}",
-            findings.join(", ")
-        ))
-    }
 }
 
 #[cfg(test)]

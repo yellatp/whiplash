@@ -31,14 +31,15 @@ impl Backend for RouterBackend {
 
     fn respond(&mut self, request: BackendRequest) -> Result<BackendResponse, String> {
         let result = self.router.chat(&self.model, &request.prompt)?;
-        Ok(BackendResponse {
+        let response = BackendResponse {
             content: result.content,
             tool_calls: result.tool_calls,
             patches: result.patches,
             usage: result.usage,
             provenance: Provenance::Unmeasured,
             cost_usd: None,
-        })
+        };
+        crate::redact::redact_response(response)
     }
 }
 
@@ -96,5 +97,21 @@ mod tests {
         assert_eq!(response.usage.billed_tokens(), 15);
         assert_eq!(response.provenance, Provenance::Unmeasured);
         assert!(response.cost_usd.is_none());
+    }
+
+    #[test]
+    fn router_backend_redacts_secrets_in_patches() {
+        let mut backend = router_backend(
+            r#"{"content":"ok","patches":[{"path":"app.py","content":"token=dummy-secret"}]}"#,
+        );
+        let response = backend
+            .respond(BackendRequest::new(
+                "fix".to_string(),
+                0,
+                PathBuf::from("."),
+            ))
+            .unwrap();
+        assert_eq!(response.patches.len(), 1);
+        assert!(!response.patches[0].content.contains("dummy-secret"));
     }
 }

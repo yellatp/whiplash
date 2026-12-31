@@ -134,10 +134,7 @@ fn pi_output() -> String {
 #[test]
 fn pi_adapter_is_offline_approved_and_unmeasured() {
     let root = temp_root("offline");
-    let config = PiConfig {
-        allow_inner_tools: true,
-        ..PiConfig::default()
-    };
+    let config = PiConfig::default();
     let mut backend = PiBackend::with_transport(
         config,
         Box::new(MockTransport {
@@ -172,24 +169,7 @@ fn pi_adapter_propagates_measured_usage_and_cost() {
         return True
     return False
 "#;
-    let first = json!({
-        "type": "message_end",
-        "message": {
-            "role": "assistant",
-            "content": [
-                {"type": "toolCall", "id": "call-read", "name": "read", "arguments": {"path": "app.py"}}
-            ],
-            "usage": {
-                "input": 8,
-                "output": 4,
-                "cacheRead": 1,
-                "cacheWrite": 0,
-                "totalTokens": 12,
-                "cost": {"input": 0.01, "output": 0.02, "cacheRead": 0.001, "cacheWrite": 0, "total": 0.031, "totalFromProvider": true}
-            }
-        }
-    });
-    let second = json!({
+    let message = json!({
         "type": "message_end",
         "message": {
             "role": "assistant",
@@ -208,15 +188,11 @@ fn pi_adapter_propagates_measured_usage_and_cost() {
         }
     });
     let output = format!(
-        "{}\n{}\n{}\n",
-        serde_json::to_string(&first).unwrap(),
-        serde_json::to_string(&second).unwrap(),
+        "{}\n{}\n",
+        serde_json::to_string(&message).unwrap(),
         serde_json::to_string(&json!({"type": "agent_settled", "aborted": false})).unwrap()
     );
-    let config = PiConfig {
-        allow_inner_tools: true,
-        ..PiConfig::default()
-    };
+    let config = PiConfig::default();
     let mut backend = PiBackend::with_transport(config, Box::new(MockTransport { output }));
     let manifest = runner::run_task_with_control(
         &task(),
@@ -228,8 +204,8 @@ fn pi_adapter_propagates_measured_usage_and_cost() {
     .unwrap();
     assert!(manifest.final_passed);
     assert_eq!(manifest.provenance, Provenance::Measured);
-    assert_eq!(manifest.tokens.billed_tokens(), 27);
-    assert!((manifest.cost_usd.unwrap() - 0.081).abs() < 1e-9);
+    assert_eq!(manifest.tokens.billed_tokens(), 15);
+    assert!((manifest.cost_usd.unwrap() - 0.05).abs() < 1e-9);
     let _ = fs::remove_dir_all(root);
 }
 
@@ -247,10 +223,7 @@ fn pi_adapter_aggregates_measured_cost_across_turns() {
         write_output("not valid python", 5, 5, 0.01, true),
         write_output(fixed, 10, 5, 0.02, true),
     ];
-    let config = PiConfig {
-        allow_inner_tools: true,
-        ..PiConfig::default()
-    };
+    let config = PiConfig::default();
     let mut backend =
         PiBackend::with_transport(config, Box::new(SequenceTransport { outputs, index: 0 }));
     let manifest = runner::run_task_with_control(
@@ -284,10 +257,7 @@ fn pi_adapter_clears_cost_when_any_turn_is_unmeasured() {
         write_output("not valid python", 5, 5, 0.01, true),
         write_output(fixed, 10, 5, 0.02, false),
     ];
-    let config = PiConfig {
-        allow_inner_tools: true,
-        ..PiConfig::default()
-    };
+    let config = PiConfig::default();
     let mut backend =
         PiBackend::with_transport(config, Box::new(SequenceTransport { outputs, index: 0 }));
     let manifest = runner::run_task_with_control(

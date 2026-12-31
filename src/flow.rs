@@ -5,6 +5,8 @@
 //! full-stack build follows a deliberate order (requirements → design → data →
 //! backend → frontend → deployment → testing → supporting). The first step is
 //! interactive requirements gathering (`ProjectBrief`), not jumping into code.
+//! Flows are **advisory/non-mutating**: stage output is text + usage, and
+//! patches are not applied to any workspace.
 
 use crate::backend::{Backend, TokenUsage};
 use crate::cancellation::CancellationToken;
@@ -90,7 +92,8 @@ pub struct StageResult {
 }
 
 /// Run the ordered flow: each stage receives the brief plus all prior stage
-/// outputs, so later stages build on earlier decisions.
+/// outputs, so later stages build on earlier decisions. Advisory: stage patches
+/// are intentionally not applied to any workspace.
 pub fn run_flow(
     backend: &mut dyn Backend,
     brief: &ProjectBrief,

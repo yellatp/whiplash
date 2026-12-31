@@ -75,15 +75,17 @@ whiplash status --run /tmp/demo-run
 Run `whiplash <command>` (with no arguments) for that command's usage.
 Highlights:
 
-- **Backends** — `run --backend mock|pi|gateway|cassette|router`.
+- **Backends** — `run --backend mock|pi|gateway|cassette|router`. `pi` is a
+  non-mutating advisor (`--no-tools`, text + token usage only); `gateway`,
+  `router`, `mock`, and `cassette` are the patch-producing backends.
 - **Selective retrieval** — `run --selective` sends only the files relevant to
   the task, not the whole fixture.
 - **Parallel checks** — `run --parallel`.
 - **Cassettes** — record a run (`--record-cassette`) and replay it offline with
   no token spend.
 - **Ablation** — `ablate` compares 5 context-assembly strategies by input tokens.
-- **Swarm / flow** — supervised role workers (`swarm run`) and an ordered
-  design→build pipeline (`flow run`).
+- **Swarm / flow** — advisory role workers (`swarm run`) and an ordered planning
+  pipeline (`flow run`); both produce text/plans, not file changes.
 
 ## Configuration
 
@@ -144,8 +146,8 @@ src/
 ├── selective.rs    # score-based relevant-file selection
 ├── providers.rs    # BYOK multi-provider orchestration
 ├── router.rs       # MCP router client
-├── swarm.rs        # supervised role workers
-├── flow.rs         # ordered design→build pipeline
+├── swarm.rs        # supervised role workers (advisory)
+├── flow.rs         # ordered planning pipeline (advisory)
 ├── mcp.rs          # approval-gated MCP client (JSON-RPC 2.0)
 ├── sandbox.rs      # container sandbox execution backend
 ├── skill.rs        # versioned Markdown skills (untrusted instructions)
@@ -153,7 +155,7 @@ src/
 └── backend/
     ├── mod.rs      # Backend trait + Provenance/TokenUsage
     ├── mock.rs     # deterministic offline backend
-    ├── pi.rs       # Pi JSONL adapter (live gated)
+    ├── pi.rs       # Pi JSONL adapter (non-mutating advisor)
     ├── gateway.rs  # OpenAI-compatible HTTP adapter (measured cost)
     ├── router.rs   # MCP router backend
     └── cassette.rs # redacted request/response cassettes for replay

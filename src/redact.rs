@@ -1,3 +1,4 @@
+use crate::backend::BackendResponse;
 use crate::policy::is_sensitive_env_name;
 use serde_json::Value;
 
@@ -208,6 +209,37 @@ pub fn bounded_text(text: &str, max_chars: usize) -> String {
     let mut out = String::from("...[truncated]...\n");
     out.extend(chars[start..].iter());
     out
+}
+
+/// Redact a backend response and fail closed if any secret survives. Applied
+/// consistently by every backend before patches/outputs reach the workspace or
+/// evidence.
+pub fn redact_response(mut response: BackendResponse) -> Result<BackendResponse, String> {
+    let redactor = Redactor::new();
+    response.content = redactor.redact_text(&response.content);
+    for call in &mut response.tool_calls {
+        call.arguments = redactor.redact_json(call.arguments.clone());
+    }
+    for patch in &mut response.patches {
+        patch.content = redactor.redact_text(&patch.content);
+    }
+    let mut findings = redactor.scan_text(&response.content);
+    for call in &response.tool_calls {
+        findings.extend(redactor.scan_json(&call.arguments));
+    }
+    for patch in &response.patches {
+        findings.extend(redactor.scan_text(&patch.content));
+    }
+    if findings.is_empty() {
+        Ok(response)
+    } else {
+        findings.sort();
+        findings.dedup();
+        Err(format!(
+            "secret scan blocked response: {}",
+            findings.join(", ")
+        ))
+    }
 }
 
 #[cfg(test)]

@@ -4,10 +4,14 @@
 //! discovery and invocation behind a `policy.rs`-style allow/deny gate. No
 //! bespoke per-server protocol: this is the standard MCP client flow.
 
+use crate::cancellation::CancellationToken;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Write};
-use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+use std::process::{Child, ChildStdin, Command, Stdio};
+use std::sync::mpsc;
+use std::thread;
+use std::time::{Duration, Instant};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct McpTool {
@@ -65,12 +69,32 @@ pub trait McpTransport {
 pub struct StdioMcpTransport {
     child: Child,
     stdin: ChildStdin,
-    stdout: BufReader<ChildStdout>,
+    rx: mpsc::Receiver<(u64, Result<Value, String>)>,
     next_id: u64,
+    timeout_ms: u64,
+    cancellation: CancellationToken,
 }
+
+const DEFAULT_MCP_TIMEOUT_MS: u64 = 30_000;
+const MCP_POLL_INTERVAL_MS: u64 = 50;
 
 impl StdioMcpTransport {
     pub fn spawn(command: &str, args: &[String]) -> Result<Self, String> {
+        Self::spawn_with(
+            command,
+            args,
+            DEFAULT_MCP_TIMEOUT_MS,
+            CancellationToken::new(),
+        )
+    }
+
+    /// Spawn with an explicit per-request timeout and cancellation token.
+    pub fn spawn_with(
+        command: &str,
+        args: &[String],
+        timeout_ms: u64,
+        cancellation: CancellationToken,
+    ) -> Result<Self, String> {
         let mut child = Command::new(command)
             .args(args)
             .stdin(Stdio::piped())
@@ -86,11 +110,48 @@ impl StdioMcpTransport {
             .stdout
             .take()
             .ok_or_else(|| "no MCP stdout".to_string())?;
+        // A dedicated reader thread performs the blocking reads and forwards
+        // each response by id, so `request` can bound its wait with a timeout
+        // and observe cancellation.
+        let (tx, rx) = mpsc::channel();
+        thread::spawn(move || {
+            let mut reader = BufReader::new(stdout);
+            let mut line = String::new();
+            loop {
+                line.clear();
+                match reader.read_line(&mut line) {
+                    Ok(0) | Err(_) => break,
+                    Ok(_) => {
+                        if line.trim().is_empty() {
+                            continue;
+                        }
+                        let value: Value = match serde_json::from_str(&line) {
+                            Ok(value) => value,
+                            Err(_) => continue,
+                        };
+                        // Notifications have no id; skip them.
+                        let Some(id) = value.get("id").and_then(Value::as_u64) else {
+                            continue;
+                        };
+                        let result = if let Some(error) = value.get("error") {
+                            Err(format!("MCP error: {error}"))
+                        } else {
+                            Ok(value.get("result").cloned().unwrap_or(Value::Null))
+                        };
+                        if tx.send((id, result)).is_err() {
+                            break;
+                        }
+                    }
+                }
+            }
+        });
         Ok(Self {
             child,
             stdin,
-            stdout: BufReader::new(stdout),
+            rx,
             next_id: 1,
+            timeout_ms,
+            cancellation,
         })
     }
 }
@@ -108,29 +169,29 @@ impl McpTransport for StdioMcpTransport {
             .flush()
             .map_err(|error| format!("cannot flush MCP request: {error}"))?;
 
-        let mut response_line = String::new();
+        let deadline = Instant::now() + Duration::from_millis(self.timeout_ms);
         loop {
-            response_line.clear();
-            let read = self
-                .stdout
-                .read_line(&mut response_line)
-                .map_err(|error| format!("cannot read MCP response: {error}"))?;
-            if read == 0 {
-                return Err("MCP server closed stdout".to_string());
+            if self.cancellation.is_cancelled() {
+                return Err("MCP request cancelled".to_string());
             }
-            if response_line.trim().is_empty() {
-                continue;
+            if Instant::now() >= deadline {
+                return Err("MCP request timed out".to_string());
             }
-            let value: Value = serde_json::from_str(&response_line)
-                .map_err(|error| format!("invalid MCP response JSON: {error}"))?;
-            // Skip notifications (no id).
-            if value.get("id").and_then(Value::as_u64) != Some(id) {
-                continue;
+            match self
+                .rx
+                .recv_timeout(Duration::from_millis(MCP_POLL_INTERVAL_MS))
+            {
+                Ok((resp_id, result)) => {
+                    if resp_id == id {
+                        return result;
+                    }
+                    // A response for a different request id; keep waiting.
+                }
+                Err(mpsc::RecvTimeoutError::Timeout) => continue,
+                Err(mpsc::RecvTimeoutError::Disconnected) => {
+                    return Err("MCP server closed stdout".to_string());
+                }
             }
-            if let Some(error) = value.get("error") {
-                return Err(format!("MCP error: {error}"));
-            }
-            return Ok(value.get("result").cloned().unwrap_or(Value::Null));
         }
     }
 }
@@ -296,5 +357,45 @@ mod tests {
     fn empty_allowlist_denies_all() {
         let gate = McpGate::default();
         assert!(!gate.allows("anything"));
+    }
+
+    fn python() -> &'static str {
+        if cfg!(windows) { "python" } else { "python3" }
+    }
+
+    #[test]
+    fn transport_times_out_on_hung_server() {
+        let mut transport = StdioMcpTransport::spawn_with(
+            python(),
+            &["-c".to_string(), "import time; time.sleep(60)".to_string()],
+            100,
+            CancellationToken::new(),
+        )
+        .unwrap();
+        let start = Instant::now();
+        let error = transport.request("tools/list", json!({})).unwrap_err();
+        assert!(error.contains("timed out"), "unexpected error: {error}");
+        assert!(start.elapsed() < Duration::from_secs(5));
+    }
+
+    #[test]
+    fn transport_cancels_promptly() {
+        let token = CancellationToken::new();
+        let mut transport = StdioMcpTransport::spawn_with(
+            python(),
+            &["-c".to_string(), "import time; time.sleep(60)".to_string()],
+            60_000,
+            token.clone(),
+        )
+        .unwrap();
+        let canceller = token.clone();
+        thread::spawn(move || {
+            thread::sleep(Duration::from_millis(100));
+            canceller.cancel();
+        });
+        let start = Instant::now();
+        let error = transport.request("tools/list", json!({})).unwrap_err();
+        assert!(error.contains("cancelled"), "unexpected error: {error}");
+        assert!(start.elapsed() < Duration::from_secs(5));
     }
 }

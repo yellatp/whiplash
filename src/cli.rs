@@ -139,18 +139,11 @@ fn run_command(args: &[String]) -> Result<(), WhiplashError> {
                 })
                 .transpose()?
                 .unwrap_or(task.policy.command_timeout_ms);
-            let allowed_tools = if optional(args, "--pi-tools").is_some() {
-                list_option(args, "--pi-tools")
-            } else {
-                PiConfig::default().allowed_tools
-            };
             let config = PiConfig {
                 binary: PathBuf::from(
                     optional(args, "--pi-binary").unwrap_or_else(|| "pi".to_string()),
                 ),
                 timeout_ms,
-                allow_inner_tools: has_flag(args, "--pi-allow-inner-tools"),
-                allowed_tools,
                 provider: optional(args, "--pi-provider"),
                 model: optional(args, "--pi-model"),
             };
@@ -833,7 +826,7 @@ fn has_flag(args: &[String], name: &str) -> bool {
 }
 
 fn usage() -> String {
-    "usage: whiplash <task|plan|run|verify|status|export|progress|profile|ablate|index|mcp|sandbox|provider|router|swarm|flow> [options]\nrun accepts --backend mock|pi|gateway|cassette|router, --approve, --parallel, and Pi options (--pi-binary, --pi-provider, --pi-model, --pi-tools, --pi-allow-inner-tools, --pi-timeout-ms) or gateway options (--gateway-base-url, --gateway-api-key, --gateway-model, --gateway-run-id, --gateway-agent-name, --gateway-timeout-ms, --profile, --record-cassette) or cassette option (--cassette <path>) or router options (--server <cmd> --args <a,b> --model <m> --allow <tools> --deny <tools>)\nprogress accepts init|show|update|export\nprofile accepts init|set|get|show|remove\nablate: --fixture <path> [--out <dir>]\nindex accepts add|list\nmcp accepts tools|call\nsandbox accepts run\nprovider accepts add|list|remove|connect\nrouter accepts list-models|chat|usage\nswarm accepts run (--coordinator <prompt> --roles name=scope,...)\nflow accepts requirements|run".to_string()
+    "usage: whiplash <task|plan|run|verify|status|export|progress|profile|ablate|index|mcp|sandbox|provider|router|swarm|flow> [options]\nrun accepts --backend mock|pi|gateway|cassette|router, --approve, --parallel, and Pi options (--pi-binary, --pi-provider, --pi-model, --pi-timeout-ms) or gateway options (--gateway-base-url, --gateway-api-key, --gateway-model, --gateway-run-id, --gateway-agent-name, --gateway-timeout-ms, --profile, --record-cassette) or cassette option (--cassette <path>) or router options (--server <cmd> --args <a,b> --model <m> --allow <tools> --deny <tools>)\nprogress accepts init|show|update|export\nprofile accepts init|set|get|show|remove\nablate: --fixture <path> [--out <dir>]\nindex accepts add|list\nmcp accepts tools|call\nsandbox accepts run\nprovider accepts add|list|remove|connect\nrouter accepts list-models|chat|usage\nswarm accepts run (--coordinator <prompt> --roles name=scope,...)\nflow accepts requirements|run".to_string()
 }
 
 fn profile_usage() -> String {
